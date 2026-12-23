@@ -1,0 +1,16 @@
+node_modules/
+dist/
+build/
+coverage/
+*.log
+.turbo/
+.vitest/
+.DS_Store
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Original raw dataset drop (keep the cleaned data/ copy instead)
+twiggy_genie_v1/
