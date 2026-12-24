@@ -125,6 +125,29 @@ export const SEAFOOD_CUISINES: readonly string[] = ["seafood", "coastal", "goan"
 /** Words that mean "fish" to a customer, none of which the data tracks. */
 const FISH_LIKE_WORDS: readonly string[] = ["fish", "seafood", "sea food"];
 
+/**
+ * Meats that are plainly *not* fish. A non-veg dish whose name says one of these
+ * is clear enough to allow for a fish allergy; anything else is "unclear" and
+ * gets blocked.
+ */
+const NON_FISH_MEAT_KEYWORDS: readonly string[] = [
+  "chicken",
+  "mutton",
+  "lamb",
+  "goat",
+  "beef",
+  "pork",
+  "keema",
+  "bacon",
+  "ham",
+  "sausage",
+  "turkey",
+  "duck",
+  "quail",
+  "egg",
+  "paneer"
+];
+
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
@@ -208,13 +231,26 @@ export function checkAllergens(
     violations.push({ code, detail, message });
   };
 
-  // 1. What the data declares.
+  // Fish and seafood have no token, so a fish allergy also has to cover
+  // shellfish, which the data *can* declare.
+  const fishWords = unknown.filter((word) => FISH_LIKE_WORDS.includes(word));
+  const treatsShellfishAsFish = fishWords.length > 0;
+
+  // 1. What the data declares. A declared token always blocks, even when the
+  //    name claims to be "dairy-free", "vegan" or "gluten-free" — the data wins.
   for (const declared of dish.allergens) {
-    if ((KNOWN_ALLERGEN_TOKENS as readonly string[]).includes(declared) && known.includes(declared as KnownAllergen)) {
+    if (!(KNOWN_ALLERGEN_TOKENS as readonly string[]).includes(declared)) continue;
+    if (known.includes(declared as KnownAllergen)) {
       block(
         "ALLERGEN_BLOCKED",
         declared,
         `This dish is listed as containing ${declared}, which is one of your allergens. Choose another dish.`
+      );
+    } else if (treatsShellfishAsFish && declared === "shellfish") {
+      block(
+        "ALLERGEN_BLOCKED",
+        "shellfish",
+        "This dish is listed as shellfish, which counts as seafood. Choose another dish."
       );
     }
   }
@@ -229,31 +265,57 @@ export function checkAllergens(
           token,
           `"${hit.keyword}" in this dish name points to ${token}. Choose another dish.`
         );
+      } else if (treatsShellfishAsFish && token === "shellfish") {
+        block(
+          "ALLERGEN_BLOCKED",
+          "shellfish",
+          `"${hit.keyword}" in this dish name is seafood. Choose another dish.`
+        );
       }
     }
   }
 
-  // 3. Allergens the data does not track: never assume safe. Because there is
-  //    no rule we can verify, the dish is always refused; we only vary the
-  //    message so the agent can explain *why* it is unsure.
-  for (const word of unknown) {
-    const fishLike = FISH_LIKE_WORDS.includes(word);
-    const nameMatch =
-      wholeWord(word).test(dish.name) || (fishLike && nameHits.some((hit) => hit.untracked));
+  // 3a. Fish. There is no fish token, so we judge by the name and the
+  //     restaurant: an explicit fish word always blocks; a non-veg or egg dish
+  //     blocks at a seafood restaurant or when the name does not tell us what
+  //     the meat is. A clearly vegetarian dish is fine.
+  if (fishWords.length > 0) {
+    const word = fishWords[0] ?? "fish";
+    const nameSaysFish = nameHits.some((hit) => hit.untracked);
     const cuisine = restaurant?.cuisine ?? "";
-    const seafoodCuisine = fishLike && SEAFOOD_CUISINES.includes(cuisine.toLowerCase());
+    const seafoodCuisine = SEAFOOD_CUISINES.includes(cuisine.toLowerCase());
+    const clearlyVeg = dish.vegType === "veg";
+    const namesNonFishMeat = NON_FISH_MEAT_KEYWORDS.some((keyword) => wholeWord(keyword).test(dish.name));
+
+    if (nameSaysFish) {
+      block(
+        "UNKNOWN_ALLERGEN",
+        word,
+        `This dish name says it contains ${word}. We do not track "${word}" as a token, so we will not add it.`
+      );
+    } else if (!clearlyVeg && (seafoodCuisine || !namesNonFishMeat)) {
+      block(
+        "UNKNOWN_ALLERGEN",
+        word,
+        seafoodCuisine
+          ? `This is a non-vegetarian dish from a ${cuisine} restaurant, where ${word} is likely. Our data cannot confirm it is ${word}-free, so we will not add it.`
+          : `This dish is not vegetarian and its name does not say which meat it is. Our data cannot confirm it is ${word}-free, so we will not add it. Choose a clearly vegetarian dish.`
+      );
+    }
+  }
+
+  // 3b. Every other allergen the data does not track (sesame, mustard, ...):
+  //     never assume safe. Because there is no rule we can verify, the dish is
+  //     always refused; we only vary the message so the agent can explain why.
+  for (const word of unknown) {
+    if (FISH_LIKE_WORDS.includes(word)) continue;
+    const nameMatch = wholeWord(word).test(dish.name);
 
     if (nameMatch) {
       block(
         "UNKNOWN_ALLERGEN",
         word,
         `This dish looks like it contains ${word}. We do not track "${word}" in our data, so we cannot clear it. Choose another dish.`
-      );
-    } else if (seafoodCuisine) {
-      block(
-        "UNKNOWN_ALLERGEN",
-        word,
-        `This restaurant serves ${cuisine}, which often uses ${word}. Our data cannot confirm a dish is free of it, so we will not add it.`
       );
     } else {
       block(

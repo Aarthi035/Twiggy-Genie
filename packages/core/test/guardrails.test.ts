@@ -126,22 +126,85 @@ describe("unknown allergens are never treated as safe", () => {
     expect(verdict.safe).toBe(false);
     expect(verdict.violations[0]?.code).toBe("UNKNOWN_ALLERGEN");
   });
+});
 
-  it("blocks a fish allergy on a fish dish that carries no token", () => {
-    const verdict = evaluateDish(dish({ name: "Fish Fry", vegType: "nonveg" }), {
-      diet: "nonveg",
-      allergens: ["fish"]
-    });
+describe("fish allergy blocks by name and restaurant, not everything", () => {
+  const fish = { diet: "nonveg", allergens: ["fish"] } as const;
+
+  it("blocks a fish dish that carries no token", () => {
+    const verdict = evaluateDish(dish({ name: "Fish Fry", vegType: "nonveg" }), fish);
     expect(verdict.safe).toBe(false);
     expect(verdict.violations[0]?.detail).toBe("fish");
   });
 
-  it("blocks a fish allergy at a seafood restaurant even for a plain dish", () => {
-    const verdict = evaluateDish(
-      dish({ name: "Steamed Rice" }),
-      { diet: "nonveg", allergens: ["fish"] },
-      seafoodRestaurant
-    );
+  it("blocks a non-veg dish whose name does not say which meat it is", () => {
+    const verdict = evaluateDish(dish({ name: "Chef's Special Curry", vegType: "nonveg" }), fish);
+    expect(verdict.safe).toBe(false);
+    expect(verdict.violations[0]?.code).toBe("UNKNOWN_ALLERGEN");
+  });
+
+  it("blocks a non-veg dish from a seafood restaurant regardless of the name", () => {
+    const verdict = evaluateDish(dish({ name: "Catch Of The Day", vegType: "nonveg" }), fish, seafoodRestaurant);
+    expect(verdict.safe).toBe(false);
+  });
+
+  it("allows a clearly vegetarian dish, even at a seafood restaurant", () => {
+    expect(evaluateDish(dish({ name: "Paneer Tikka" }), fish, seafoodRestaurant).safe).toBe(true);
+    expect(evaluateDish(dish({ name: "Steamed Rice" }), fish, seafoodRestaurant).safe).toBe(true);
+  });
+
+  it("allows a non-veg dish whose name names a clearly non-fish meat", () => {
+    expect(evaluateDish(dish({ name: "Chettinad Chicken", vegType: "nonveg" }), fish, southIndian).safe).toBe(true);
+  });
+
+  it("blocks shellfish for a seafood allergy because seafood covers shellfish", () => {
+    const verdict = evaluateDish(dish({ name: "Plain Khichdi", allergens: ["shellfish"] }), {
+      diet: "nonveg",
+      allergens: ["seafood"]
+    });
+    expect(verdict.safe).toBe(false);
+  });
+
+  it("still blocks prawn and crab dishes by name", () => {
+    expect(evaluateDish(dish({ name: "Prawn Curry", vegType: "nonveg" }), fish).safe).toBe(false);
+    expect(evaluateDish(dish({ name: "Crab Masala", vegType: "nonveg" }), fish).safe).toBe(false);
+  });
+});
+
+describe("a declared token beats a reassuring name", () => {
+  it("blocks declared dairy even though the name says 'dairy-free'", () => {
+    const verdict = evaluateDish(dish({ name: "Dairy-Free Paneer Tikka", allergens: ["dairy"] }), {
+      diet: "nonveg",
+      allergens: ["dairy"]
+    });
+    expect(verdict.safe).toBe(false);
+    expect(verdict.violations[0]?.code).toBe("ALLERGEN_BLOCKED");
+    expect(verdict.violations[0]?.detail).toBe("dairy");
+  });
+
+  it("blocks declared egg even though the name says 'vegan'", () => {
+    const verdict = evaluateDish(dish({ name: "Vegan Chocolate Cake", allergens: ["egg"] }), {
+      diet: "nonveg",
+      allergens: ["egg"]
+    });
+    expect(verdict.safe).toBe(false);
+    expect(verdict.violations[0]?.detail).toBe("egg");
+  });
+
+  it("blocks declared gluten even though the name says 'gluten-free'", () => {
+    const verdict = evaluateDish(dish({ name: "Gluten-Free Roti", allergens: ["gluten"] }), {
+      diet: "nonveg",
+      allergens: ["gluten"]
+    });
+    expect(verdict.safe).toBe(false);
+    expect(verdict.violations[0]?.detail).toBe("gluten");
+  });
+
+  it("blocks a declared peanut even though the name says 'nut-free'", () => {
+    const verdict = evaluateDish(dish({ name: "Nut-Free Chikki", allergens: ["peanut"] }), {
+      diet: "nonveg",
+      allergens: ["peanut"]
+    });
     expect(verdict.safe).toBe(false);
   });
 });

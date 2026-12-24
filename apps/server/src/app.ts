@@ -2,6 +2,7 @@ import cookieParser from "cookie-parser";
 import express, { type ErrorRequestHandler, type Express } from "express";
 import type { AppDeps } from "./deps";
 import { createRateLimiter } from "./http/rateLimit";
+import { createMcpRouter } from "./mcp/http";
 import { createAuthRouter } from "./routes/authRoutes";
 import { createEvalRouter } from "./routes/evalRoutes";
 
@@ -18,6 +19,7 @@ export function createApp(deps: AppDeps): Express {
 
   app.use("/api/auth", createAuthRouter(deps));
   app.use("/api/eval", createEvalRouter(deps));
+  app.use("/mcp", createMcpRouter(deps));
 
   app.use((_req, res) => {
     res.status(404).json({ error: "not_found" });

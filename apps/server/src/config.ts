@@ -22,6 +22,10 @@ export interface AppConfig {
   mcpTokenTtlHours: number;
   rateLimitWindowMs: number;
   rateLimitMax: number;
+  /** IANA zone used for restaurant opening hours (the dataset is Asia/Kolkata). */
+  timezone: string;
+  /** Average delivery speed, used to turn distance into travel minutes. */
+  deliverySpeedKmph: number;
 }
 
 function readInt(env: Record<string, string | undefined>, name: string, fallback: number): number {
@@ -50,7 +54,9 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
     sessionTtlHours: readInt(env, "SESSION_TTL_HOURS", 24 * 7),
     mcpTokenTtlHours: readInt(env, "MCP_TOKEN_TTL_HOURS", 24 * 30),
     rateLimitWindowMs: readInt(env, "RATE_LIMIT_WINDOW_MS", 60_000),
-    rateLimitMax: readInt(env, "RATE_LIMIT_MAX", 1000)
+    rateLimitMax: readInt(env, "RATE_LIMIT_MAX", 1000),
+    timezone: env.TIMEZONE ?? "Asia/Kolkata",
+    deliverySpeedKmph: readInt(env, "DELIVERY_SPEED_KMPH", 20)
   };
 }
 
