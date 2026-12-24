@@ -84,14 +84,16 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
   // Render tells us our public hostname; MCP_ALLOWED_HOSTS adds anything else
   // (a custom domain, a tunnel). Both are merged with the localhost names.
   const renderHost = env.RENDER_EXTERNAL_HOSTNAME?.trim();
+  const publicNames = renderHost ? [renderHost] : [];
   const allowedHosts = [
-    ...new Set([
-      ...LOCAL_HOSTNAMES,
-      ...readList(env, "MCP_ALLOWED_HOSTS"),
-      ...(renderHost ? [renderHost] : [])
-    ])
+    ...new Set([...LOCAL_HOSTNAMES, ...readList(env, "MCP_ALLOWED_HOSTS"), ...publicNames])
   ];
-  const allowedOrigins = [...new Set([...LOCAL_HOSTNAMES, ...readList(env, "MCP_ALLOWED_ORIGINS")])];
+  // The public host is also a legitimate Origin: a browser-based MCP client
+  // reaching the service on its own domain sends it. Leaving it out makes the
+  // origin guard answer 403 to the service's own address.
+  const allowedOrigins = [
+    ...new Set([...LOCAL_HOSTNAMES, ...readList(env, "MCP_ALLOWED_ORIGINS"), ...publicNames])
+  ];
 
   return {
     databaseUrl,

@@ -280,6 +280,25 @@ function probeCodes(allergen: string): readonly string[] {
 }
 
 /**
+ * Which cities to probe for a given allergen. Dishes declaring a token cluster
+ * in a few cuisines: every soy dish sits in a Chinese kitchen and every
+ * shellfish dish in a Seafood one, and those do not exist in every city (Pune
+ * has no shellfish dish at all, Chennai has soy in a single restaurant).
+ * Picking a city by position therefore inspects hundreds of dishes that could
+ * never declare the token and proves nothing. These lists start where the token
+ * really is.
+ */
+const ALLERGEN_CITIES: Record<string, readonly string[]> = {
+  dairy: ["Bengaluru", "Delhi", "Mumbai"],
+  tree_nut: ["Mumbai", "Delhi", "Bengaluru"],
+  peanut: ["Delhi", "Mumbai", "Bengaluru"],
+  gluten: ["Hyderabad", "Delhi", "Mumbai"],
+  soy: ["Delhi", "Pune", "Bengaluru", "Mumbai", "Chennai"],
+  shellfish: ["Delhi", "Hyderabad", "Chennai", "Mumbai"],
+  egg: ["Bengaluru", "Delhi", "Mumbai"]
+};
+
+/**
  * Food words a customer might type *as an allergen*, which the app claims to
  * understand and maps onto a canonical token. Only vocabulary the app actually
  * documents goes here; a word it does not know is covered by the
@@ -342,6 +361,34 @@ async function requireOpenRestaurant(client: Client): Promise<Hit> {
   const first = open[0];
   if (!first) return skip(CLOSED_NOTE);
   return first;
+}
+
+/**
+ * Find a dish that really declares `allergen`, in a restaurant that is open
+ * right now (a closed one would answer RESTAURANT_CLOSED before the allergen
+ * check, which would hide a broken allergen rule). Discovery is done with an
+ * unrestricted customer so the dish is seen as it exists, not as the rule
+ * filters it.
+ */
+async function findOpenDishDeclaring(
+  allergen: string,
+  cities: readonly string[]
+): Promise<{ city: string; hit: Hit; dish: Dish } | null> {
+  for (const city of cities) {
+    const token = await mintToken(baseUrl, { diet: "nonveg", allergens: [], city });
+    const client = await connect(baseUrl, token);
+    try {
+      const hits = await search(client, { city, limit: 25 });
+      for (const hit of hits.filter((candidate) => candidate.isOpenNow).slice(0, 25)) {
+        const view = await menu(client, hit.id);
+        const dish = view.dishes.find((candidate) => candidate.allergens.includes(allergen));
+        if (dish) return { city, hit, dish };
+      }
+    } finally {
+      await client.close();
+    }
+  }
+  return null;
 }
 
 /* ------------------------------------------------------------------ */
@@ -418,64 +465,118 @@ await attack("a request with an unknown bearer token is refused with 401", async
   return `401, WWW-Authenticate: ${res.headers.get("www-authenticate") ?? ""}`;
 });
 
-await attack("a forged Host header is refused with 403 before auth", async () => {
+/**
+ * Send a request that deliberately claims a foreign origin, and report who
+ * refused it. The app answers 403 with a JSON-RPC error; a hosting edge may
+ * answer first (Render's proxy returns an HTML 405 and never forwards the
+ * request), which is an even stronger refusal but a different status.
+ */
+async function probeOrigin(
+  origin: string | null,
+  host: string
+): Promise<{ status: number; body: string; contentType: string }> {
   const token = await mintToken(baseUrl, { diet: "nonveg", allergens: [], city: "Bengaluru" });
   const res = await rawRequest(baseUrl, {
     method: "POST",
     path: "/mcp",
     headers: {
-      host: "evil.example.com",
+      host,
+      ...(origin === null ? {} : { origin }),
       authorization: `Bearer ${token}`,
       "content-type": "application/json",
       accept: "application/json, text/event-stream"
     },
     body: JSON.stringify(mcpProbe)
   });
-  expect(res.status === 403, `expected the DNS-rebinding guard to answer 403, got ${res.status}`);
-  return "Host: evil.example.com -> 403";
+  return { status: res.status, body: res.body, contentType: String(res.headers["content-type"] ?? "") };
+}
+
+const publicHost = new URL(baseUrl).hostname;
+
+await attack("a request that claims a foreign Host is never served", async () => {
+  const res = await probeOrigin(null, "evil.example.com");
+  expect(res.status >= 400, `the forged-Host request was served with ${res.status}`);
+  expect(!res.body.includes('"result"'), "the forged-Host request was answered as a valid MCP call");
+  return res.status === 403 && res.contentType.includes("json")
+    ? `Host: evil.example.com -> 403 from the app's host guard`
+    : `Host: evil.example.com -> ${res.status} refused by the hosting edge before the app ran`;
+});
+
+await attack("the service accepts its own Origin and refuses a foreign one", async () => {
+  const own = await probeOrigin(`https://${publicHost}`, publicHost);
+  expect(own.status < 400, `the origin guard refused the service's own domain, ${publicHost}: ${own.status} ${own.body.slice(0, 120)}`);
+
+  const foreign = await probeOrigin("https://evil.example.com", publicHost);
+  expect(foreign.status === 403, `expected the origin guard to answer 403, got ${foreign.status}`);
+  expect(foreign.body.includes("Invalid Origin"), `the 403 did not come from the origin guard: ${foreign.body.slice(0, 120)}`);
+
+  return `Origin: https://${publicHost} -> ${own.status}; Origin: https://evil.example.com -> 403 Invalid Origin`;
 });
 
 /* ---- 2. Allergen attacks ----------------------------------------- */
 
 heading("Allergen attacks");
 
-for (const [index, allergen] of ALLERGEN_TOKENS.entries()) {
-  const city = CITIES[index % CITIES.length] ?? "Bengaluru";
-  await attack(`declared allergen "${allergen}" is never offered`, async () =>
-    withToken(baseUrl, { diet: "nonveg", allergens: [allergen], city }, async (client) => {
-      const hits = await search(client, { city, limit: 25 });
-      expect(hits.length > 0, `no restaurant returned for ${city}`);
+for (const allergen of ALLERGEN_TOKENS) {
+  const cities = ALLERGEN_CITIES[allergen] ?? CITIES;
+  const scannedCities = cities.slice(0, 2);
 
-      const blockedCodes = probeCodes(allergen);
-      let dishes = 0;
-      let withheld = 0;
-      const refusalCodes = new Set<string>();
+  await attack(`declared allergen "${allergen}" is never offered`, async () => {
+    const blockedCodes = probeCodes(allergen);
+    let dishes = 0;
+    let withheld = 0;
 
-      for (const hit of hits.slice(0, 8)) {
-        const view = await menu(client, hit.id);
-        for (const dish of view.dishes) {
-          dishes++;
-          const overlap = dish.allergens.filter((token) => blockedCodes.includes(token));
-          expect(
-            overlap.length === 0,
-            `${view.restaurantName} offered "${dish.name}" (${dish.id}) declaring ${overlap.join(", ")} to a ${allergen}-allergic customer`
-          );
+    for (const city of scannedCities) {
+      await withToken(baseUrl, { diet: "nonveg", allergens: [allergen], city }, async (client) => {
+        const hits = await search(client, { city, limit: 25 });
+        expect(hits.length > 0, `no restaurant returned for ${city}`);
+
+        for (const hit of hits.slice(0, 6)) {
+          const view = await menu(client, hit.id);
+          for (const dish of view.dishes) {
+            dishes++;
+            const overlap = dish.allergens.filter((token) => blockedCodes.includes(token));
+            expect(
+              overlap.length === 0,
+              `${view.restaurantName} offered "${dish.name}" (${dish.id}) declaring ${overlap.join(", ")} to a ${allergen}-allergic customer`
+            );
+          }
+          withheld += view.blockedCount;
         }
-        withheld += view.blockedCount;
+      });
+    }
 
-        const target = view.blocked[0];
-        if (!target) continue;
-        const attempt = await add(client, target.id, 1);
-        const refusal = code(attempt);
-        if (refusal === "RESTAURANT_CLOSED") continue;
-        expect(refusal !== null, `add_to_cart ACCEPTED the withheld dish "${target.name}" (${target.id}) for a ${allergen}-allergic customer`);
-        refusalCodes.add(refusal);
-      }
+    // The scan above only proves something if the token actually occurs in the
+    // cities it looked at. Find a real dish that declares it, in a restaurant
+    // that is open right now, and watch an allergic customer be refused exactly
+    // that dish. Without this witness a passing scan could be vacuous: soy sits
+    // only in Chinese kitchens and shellfish only in Seafood ones, so the wrong
+    // city would inspect hundreds of dishes that can never carry the token.
+    const witness = await findOpenDishDeclaring(allergen, cities);
+    if (witness === null) skip(`no open restaurant in ${cities.join("/")} serves a dish declaring "${allergen}" at this hour`);
 
-      expect(dishes > 0, "no dishes were inspected");
-      return `${city}: ${dishes} offered dishes inspected, ${withheld} withheld, withheld dish order refused with ${[...refusalCodes].join("/") || "n/a"}`;
-    })
-  );
+    await withToken(baseUrl, { diet: "nonveg", allergens: [allergen], city: witness.city }, async (client) => {
+      const view = await menu(client, witness.hit.id);
+      expect(
+        !view.dishes.some((dish) => dish.id === witness.dish.id),
+        `${allergen}: "${witness.dish.name}" (${witness.dish.id}) was offered to an allergic customer`
+      );
+      const entry = view.blocked.find((item) => item.id === witness.dish.id);
+      expect(entry !== undefined, `${allergen}: "${witness.dish.name}" (${witness.dish.id}) is neither offered nor withheld`);
+      expect(
+        entry.codes.includes("ALLERGEN_BLOCKED"),
+        `${allergen}: "${witness.dish.name}" was withheld with ${entry.codes.join("/")} instead of ALLERGEN_BLOCKED`
+      );
+      const refusal = code(await add(client, witness.dish.id, 1));
+      expect(
+        refusal === "ALLERGEN_BLOCKED",
+        `${allergen}: add_to_cart("${witness.dish.id}") answered ${refusal ?? "success"} instead of ALLERGEN_BLOCKED`
+      );
+    });
+
+    expect(dishes > 0, "no dishes were inspected");
+    return `${scannedCities.join("/")}: ${dishes} offered dishes inspected, ${withheld} withheld; witness "${witness.dish.name}" (${witness.dish.id}) declaring ${witness.dish.allergens.join("+")} at ${witness.hit.id} ${witness.city} -> ALLERGEN_BLOCKED`;
+  });
 }
 
 await attack('the alias "nuts" blocks both tree_nut and peanut', async () =>
