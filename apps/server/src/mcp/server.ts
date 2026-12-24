@@ -137,6 +137,11 @@ const previewOutput = z.object({
   budgetPaise: z.number().int().nullable(),
   overBudget: z.boolean(),
   requiresExtraConfirmation: z.boolean(),
+  /**
+   * The spec names this field in snake_case, so it is emitted too. Both keys
+   * always carry the same value.
+   */
+  requires_extra_confirmation: z.boolean(),
   exceedsRequestLimit: z.boolean(),
   acknowledgementsRequired: z.array(z.string()),
   etaMinutes: z.number().int(),
@@ -331,7 +336,7 @@ export function createTwiggyMcpServer(deps: McpDeps, userId: string): McpServer 
             ? ""
             : ` Requires: ${preview.acknowledgementsRequired.join(", ")}.`;
         return ok(
-          preview,
+          { ...preview, requires_extra_confirmation: preview.requiresExtraConfirmation },
           `${preview.summary} Confirmation id ${preview.confirmationId} expires ${preview.expiresAt}.${acks}`
         );
       })
@@ -345,6 +350,10 @@ export function createTwiggyMcpServer(deps: McpDeps, userId: string): McpServer 
         "Place the previewed order. Requires the confirmation id from preview_order; it must be unexpired, unused and the cart must not have changed. Orders above the customer's budget need acknowledge_over_budget, and orders above ₹2,000 need acknowledge_high_value.",
       inputSchema: z.object({
         confirmationId: z.string().min(1),
+        // The spec uses snake_case for these two flags; the camelCase spelling
+        // is accepted too so either client convention works.
+        acknowledge_over_budget: z.boolean().optional(),
+        acknowledge_high_value: z.boolean().optional(),
         acknowledgeOverBudget: z.boolean().optional(),
         acknowledgeHighValue: z.boolean().optional(),
         ...tighteningFields
@@ -356,8 +365,8 @@ export function createTwiggyMcpServer(deps: McpDeps, userId: string): McpServer 
       asUser(async (user) => {
         const order = await placeOrder(services, user, {
           confirmationId: args.confirmationId,
-          acknowledgeOverBudget: args.acknowledgeOverBudget,
-          acknowledgeHighValue: args.acknowledgeHighValue,
+          acknowledgeOverBudget: args.acknowledge_over_budget ?? args.acknowledgeOverBudget,
+          acknowledgeHighValue: args.acknowledge_high_value ?? args.acknowledgeHighValue,
           diet: args.diet,
           allergens: args.allergens
         });

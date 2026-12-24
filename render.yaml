@@ -1,0 +1,42 @@
+# Render blueprint for the Twiggy Genie API + MCP server.
+#
+# The build installs dev dependencies on purpose: the service runs TypeScript
+# directly through `tsx`, and `tsx` is a dev dependency. Without `--prod=false`
+# a production `NODE_ENV` would strip `tsx` and the service would not start.
+#
+# Secrets are marked `sync: false`, so Render prompts for them in the dashboard
+# and never stores them in git. Set them once on first deploy:
+#   DATABASE_URL       the Neon connection string, including ?sslmode=require
+#   MCP_ALLOWED_HOSTS  optional; only needed for a custom domain (see README)
+#   MCP_ALLOWED_ORIGINS optional; only needed if a browser calls /mcp
+services:
+  - type: web
+    name: twiggy-genie
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    autoDeploy: true
+    healthCheckPath: /health
+    buildCommand: corepack enable && corepack prepare pnpm@12.15.0 --activate && pnpm install --frozen-lockfile --prod=false
+    startCommand: pnpm --filter @twiggy/server start
+    envVars:
+      - key: NODE_VERSION
+        value: 22.19.0
+      - key: NODE_ENV
+        value: production
+      # The dataset is Asia/Kolkata; production uses the real system clock.
+      - key: TIMEZONE
+        value: Asia/Kolkata
+      - key: DELIVERY_SPEED_KMPH
+        value: "20"
+      # Migrate + seed on every boot. Both steps are idempotent (they only add
+      # or upsert), so a redeploy never wipes data.
+      - key: RUN_DB_BOOTSTRAP
+        value: "true"
+      - key: DATABASE_URL
+        sync: false
+      - key: MCP_ALLOWED_HOSTS
+        sync: false
+      - key: MCP_ALLOWED_ORIGINS
+        sync: false

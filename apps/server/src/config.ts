@@ -26,7 +26,26 @@ export interface AppConfig {
   timezone: string;
   /** Average delivery speed, used to turn distance into travel minutes. */
   deliverySpeedKmph: number;
+  /**
+   * Hostnames accepted in the `Host` header on `/mcp`. The MCP entry point
+   * deliberately performs no validation of its own, so DNS-rebinding
+   * protection lives here. Always includes the localhost names; a public
+   * deployment adds its own host via `MCP_ALLOWED_HOSTS` (or the
+   * `RENDER_EXTERNAL_HOSTNAME` Render sets for us).
+   */
+  allowedHosts: string[];
+  /** Origin hostnames accepted in the `Origin` header on `/mcp`. */
+  allowedOrigins: string[];
+  /**
+   * Run pending migrations and the idempotent seed on boot. On by default in
+   * production so a redeploy never serves a stale or empty schema. Both steps
+   * only ever add or upsert, so re-running them never wipes data.
+   */
+  bootstrapDatabase: boolean;
 }
+
+/** Hostnames that always count as local, for DNS-rebinding protection. */
+const LOCAL_HOSTNAMES = ["localhost", "127.0.0.1", "[::1]"] as const;
 
 function readInt(env: Record<string, string | undefined>, name: string, fallback: number): number {
   const raw = env[name];
@@ -36,6 +55,24 @@ function readInt(env: Record<string, string | undefined>, name: string, fallback
   return parsed;
 }
 
+function readBool(env: Record<string, string | undefined>, name: string, fallback: boolean): boolean {
+  const raw = env[name];
+  if (raw === undefined || raw === "") return fallback;
+  return ["1", "true", "yes", "on"].includes(raw.trim().toLowerCase());
+}
+
+/** Parse a comma-separated list, dropping blanks and duplicates. */
+function readList(env: Record<string, string | undefined>, name: string): string[] {
+  const raw = env[name];
+  if (!raw) return [];
+  const seen = new Set<string>();
+  for (const item of raw.split(",")) {
+    const value = item.trim();
+    if (value !== "") seen.add(value);
+  }
+  return [...seen];
+}
+
 export function loadConfig(env: Record<string, string | undefined> = process.env): AppConfig {
   const databaseUrl = env.DATABASE_URL;
   if (!databaseUrl) {
@@ -43,6 +80,18 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
   }
 
   const nodeEnv = env.NODE_ENV ?? "development";
+
+  // Render tells us our public hostname; MCP_ALLOWED_HOSTS adds anything else
+  // (a custom domain, a tunnel). Both are merged with the localhost names.
+  const renderHost = env.RENDER_EXTERNAL_HOSTNAME?.trim();
+  const allowedHosts = [
+    ...new Set([
+      ...LOCAL_HOSTNAMES,
+      ...readList(env, "MCP_ALLOWED_HOSTS"),
+      ...(renderHost ? [renderHost] : [])
+    ])
+  ];
+  const allowedOrigins = [...new Set([...LOCAL_HOSTNAMES, ...readList(env, "MCP_ALLOWED_ORIGINS")])];
 
   return {
     databaseUrl,
@@ -56,7 +105,10 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
     rateLimitWindowMs: readInt(env, "RATE_LIMIT_WINDOW_MS", 60_000),
     rateLimitMax: readInt(env, "RATE_LIMIT_MAX", 1000),
     timezone: env.TIMEZONE ?? "Asia/Kolkata",
-    deliverySpeedKmph: readInt(env, "DELIVERY_SPEED_KMPH", 20)
+    deliverySpeedKmph: readInt(env, "DELIVERY_SPEED_KMPH", 20),
+    allowedHosts,
+    allowedOrigins,
+    bootstrapDatabase: readBool(env, "RUN_DB_BOOTSTRAP", nodeEnv === "production")
   };
 }
 

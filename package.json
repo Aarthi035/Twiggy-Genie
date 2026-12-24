@@ -13,6 +13,7 @@
     "db:migrate": "pnpm --filter @twiggy/server db:migrate",
     "db:reset": "pnpm --filter @twiggy/server db:reset",
     "seed": "pnpm --filter @twiggy/server seed",
+    "grader": "pnpm --filter @twiggy/server grader",
     "dev": "pnpm --filter @twiggy/server dev",
     "start": "pnpm --filter @twiggy/server start"
   }
