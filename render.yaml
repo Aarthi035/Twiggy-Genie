@@ -18,8 +18,8 @@ services:
     branch: main
     autoDeploy: true
     healthCheckPath: /health
-    buildCommand: corepack enable && corepack prepare pnpm@12.15.0 --activate && pnpm install --frozen-lockfile --prod=false
-    startCommand: pnpm --filter @twiggy/server start
+    buildCommand: npx --yes pnpm@12.15.0 install --frozen-lockfile --prod=false
+    startCommand: cd apps/server && node --import tsx src/index.ts
     envVars:
       - key: NODE_VERSION
         value: 22.19.0
