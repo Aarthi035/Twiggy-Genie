@@ -7,6 +7,12 @@ coverage/
 .vitest/
 .DS_Store
 
+# Next.js (apps/web)
+.next/
+next-env.d.ts
+.vercel/
+*.tsbuildinfo
+
 # Secrets and local environment
 .env
 .env.*
