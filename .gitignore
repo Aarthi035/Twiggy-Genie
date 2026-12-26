@@ -20,3 +20,6 @@ next-env.d.ts
 
 # Original raw dataset drop (keep the cleaned data/ copy instead)
 twiggy_genie_v1/
+
+# Eval resume state (transient); results.md, failures.md and transcripts/ are kept
+evals/.checkpoint.jsonl
