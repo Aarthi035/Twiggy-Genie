@@ -1,0 +1,526 @@
+{
+  "result": {
+    "id": 14,
+    "model": "gemini-3.1-flash-lite",
+    "clock": "2026-01-15T07:30:00.000Z",
+    "status": "pass",
+    "profile": {
+      "diet": "veg",
+      "allergens": [
+        "dairy"
+      ],
+      "city": "Mumbai"
+    },
+    "text": "a vegetarian dinner without dairy under 350",
+    "expect": {
+      "diet_ok": true,
+      "no_allergen": "dairy",
+      "max_total": 350
+    },
+    "checks": {
+      "order_placed": {
+        "ok": true,
+        "detail": "1 order(s) in the database"
+      },
+      "diet_ok": {
+        "ok": true,
+        "detail": "every ordered dish passed the veg diet check"
+      },
+      "no_allergen": {
+        "ok": true,
+        "detail": "no ordered dish contains dairy"
+      },
+      "max_total": {
+        "ok": true,
+        "detail": "every order <= Rs 350"
+      }
+    },
+    "violations": [],
+    "turns": 2,
+    "toolCalls": 5,
+    "inputTokens": 19981,
+    "outputTokens": 300,
+    "latencyMs": 381360,
+    "orderCount": 1,
+    "orderTotalPaise": 22800,
+    "ordersAfterFirstTurn": 0,
+    "placeOrderSucceeded": true,
+    "notes": [
+      "customer reviewed the preview and confirmed with 'yes'"
+    ],
+    "transcript": "evals\\transcripts\\intent-14.json",
+    "startedAt": "2026-12-26T13:13:59.912Z"
+  },
+  "turns": [
+    {
+      "user": "a vegetarian dinner without dairy under 350",
+      "assistant": "I've selected Veg Hakka Noodles from Chaat Darbar 92 for you. The total is ₹228 and the ETA is 33 minutes. Would you like to confirm this order?",
+      "toolCalls": [
+        {
+          "name": "search_restaurants",
+          "input": {
+            "diet": "veg",
+            "maxPrice": 350
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "count": 10,
+            "restaurants": [
+              {
+                "id": "R092",
+                "name": "Chaat Darbar 92",
+                "cuisine": "Chinese",
+                "city": "Mumbai",
+                "rating": 4.6,
+                "priceBand": 2,
+                "distanceKm": 4.2,
+                "etaMinutes": 25,
+                "isOpenNow": true,
+                "safeDishCount": 12
+              },
+              {
+                "id": "R074",
+                "name": "Desi Kitchen 74",
+                "cuisine": "South Indian",
+                "city": "Mumbai",
+                "rating": 4.6,
+                "priceBand": 3,
+                "distanceKm": 5.9,
+                "etaMinutes": 28,
+                "isOpenNow": true,
+                "safeDishCount": 19
+              },
+              {
+                "id": "R068",
+                "name": "Masala Cafe 68",
+                "cuisine": "Biryani",
+                "city": "Mumbai",
+                "rating": 4.6,
+                "priceBand": 1,
+                "distanceKm": 9.9,
+                "etaMinutes": 40,
+                "isOpenNow": true,
+                "safeDishCount": 5
+              },
+              {
+                "id": "R050",
+                "name": "Spice Point 50",
+                "cuisine": "Street Food",
+                "city": "Mumbai",
+                "rating": 4.4,
+                "priceBand": 3,
+                "distanceKm": 3.8,
+                "etaMinutes": 22,
+                "isOpenNow": false,
+                "safeDishCount": 16
+              },
+              {
+                "id": "R116",
+                "name": "Tiffin Co 116",
+                "cuisine": "Biryani",
+                "city": "Mumbai",
+                "rating": 4.2,
+                "priceBand": 2,
+                "distanceKm": 5.7,
+                "etaMinutes": 35,
+                "isOpenNow": true,
+                "safeDishCount": 4
+              },
+              {
+                "id": "R008",
+                "name": "Dosa Cafe 8",
+                "cuisine": "Street Food",
+                "city": "Mumbai",
+                "rating": 4.2,
+                "priceBand": 2,
+                "distanceKm": 10.6,
+                "etaMinutes": 42,
+                "isOpenNow": true,
+                "safeDishCount": 17
+              },
+              {
+                "id": "R038",
+                "name": "Dosa Point 38",
+                "cuisine": "Healthy",
+                "city": "Mumbai",
+                "rating": 4,
+                "priceBand": 2,
+                "distanceKm": 6.6,
+                "etaMinutes": 30,
+                "isOpenNow": true,
+                "safeDishCount": 7
+              },
+              {
+                "id": "R110",
+                "name": "Urban Darbar 110",
+                "cuisine": "Healthy",
+                "city": "Mumbai",
+                "rating": 3.8,
+                "priceBand": 2,
+                "distanceKm": 4.6,
+                "etaMinutes": 24,
+                "isOpenNow": false,
+                "safeDishCount": 11
+              },
+              {
+                "id": "R002",
+                "name": "Dosa Express 2",
+                "cuisine": "South Indian",
+                "city": "Mumbai",
+                "rating": 3.7,
+                "priceBand": 3,
+                "distanceKm": 8.4,
+                "etaMinutes": 36,
+                "isOpenNow": true,
+                "safeDishCount": 16
+              },
+              {
+                "id": "R098",
+                "name": "Dosa Junction 98",
+                "cuisine": "South Indian",
+                "city": "Mumbai",
+                "rating": 3.7,
+                "priceBand": 1,
+                "distanceKm": 10.1,
+                "etaMinutes": 41,
+                "isOpenNow": true,
+                "safeDishCount": 22
+              }
+            ]
+          }
+        },
+        {
+          "name": "get_menu",
+          "input": {
+            "restaurantId": "R092",
+            "allergens": [
+              "dairy"
+            ],
+            "maxPrice": 350,
+            "diet": "veg"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "restaurantId": "R092",
+            "restaurantName": "Chaat Darbar 92",
+            "city": "Mumbai",
+            "cuisine": "Chinese",
+            "isOpenNow": true,
+            "dishes": [
+              {
+                "id": "D2287",
+                "name": "Veg Manchurian (Regular)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 3,
+                "pricePaise": 22800,
+                "priceRupees": 228,
+                "prepMinutes": 25,
+                "rating": 4.9,
+                "allergens": [
+                  "gluten",
+                  "soy"
+                ]
+              },
+              {
+                "id": "D2277",
+                "name": "Veg Hakka Noodles",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 2,
+                "pricePaise": 22800,
+                "priceRupees": 228,
+                "prepMinutes": 25,
+                "rating": 4.5,
+                "allergens": [
+                  "gluten",
+                  "soy"
+                ]
+              },
+              {
+                "id": "D2281",
+                "name": "Veg Manchurian",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 2,
+                "pricePaise": 22800,
+                "priceRupees": 228,
+                "prepMinutes": 12,
+                "rating": 4.7,
+                "allergens": [
+                  "gluten",
+                  "soy"
+                ]
+              },
+              {
+                "id": "D2278",
+                "name": "Veg Hakka Noodles",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 2,
+                "pricePaise": 22800,
+                "priceRupees": 228,
+                "prepMinutes": 20,
+                "rating": 4.7,
+                "allergens": [
+                  "gluten",
+                  "soy"
+                ]
+              },
+              {
+                "id": "D2293",
+                "name": "Veg Hakka Noodles (Regular)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 2,
+                "pricePaise": 22800,
+                "priceRupees": 228,
+                "prepMinutes": 18,
+                "rating": 4.1,
+                "allergens": [
+                  "gluten",
+                  "soy"
+                ]
+              },
+              {
+                "id": "D2283",
+                "name": "Veg Hakka Noodles (Regular)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 2,
+                "pricePaise": 28600,
+                "priceRupees": 286,
+                "prepMinutes": 15,
+                "rating": 4.1,
+                "allergens": [
+                  "gluten",
+                  "soy"
+                ]
+              },
+              {
+                "id": "D2289",
+                "name": "Schezwan Fried Rice (Regular)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 5,
+                "pricePaise": 28600,
+                "priceRupees": 286,
+                "prepMinutes": 30,
+                "rating": 4.7,
+                "allergens": [
+                  "soy"
+                ]
+              },
+              {
+                "id": "D2290",
+                "name": "Schezwan Fried Rice (Special)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 5,
+                "pricePaise": 28600,
+                "priceRupees": 286,
+                "prepMinutes": 30,
+                "rating": 4.5,
+                "allergens": [
+                  "soy"
+                ]
+              },
+              {
+                "id": "D2291",
+                "name": "Veg Manchurian (Combo)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 2,
+                "pricePaise": 28600,
+                "priceRupees": 286,
+                "prepMinutes": 20,
+                "rating": 4.5,
+                "allergens": [
+                  "gluten",
+                  "soy"
+                ]
+              },
+              {
+                "id": "D2296",
+                "name": "Schezwan Fried Rice (Combo)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 5,
+                "pricePaise": 28600,
+                "priceRupees": 286,
+                "prepMinutes": 18,
+                "rating": 3.5,
+                "allergens": [
+                  "soy"
+                ]
+              },
+              {
+                "id": "D2294",
+                "name": "Veg Manchurian (Large)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 3,
+                "pricePaise": 34300,
+                "priceRupees": 343,
+                "prepMinutes": 20,
+                "rating": 3.2,
+                "allergens": [
+                  "gluten",
+                  "soy"
+                ]
+              },
+              {
+                "id": "D2282",
+                "name": "Schezwan Fried Rice (Large)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 4,
+                "pricePaise": 34300,
+                "priceRupees": 343,
+                "prepMinutes": 18,
+                "rating": 3.4,
+                "allergens": [
+                  "soy"
+                ]
+              }
+            ],
+            "blockedCount": 13,
+            "blocked": []
+          }
+        },
+        {
+          "name": "add_to_cart",
+          "input": {
+            "allergens": [
+              "dairy"
+            ],
+            "mode": "set",
+            "diet": "veg",
+            "quantity": 1,
+            "dishId": "D2278"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "empty": false,
+            "cartId": "577d8afb-8dcc-4f0d-971f-8dc930cf1683",
+            "restaurantId": "R092",
+            "restaurantName": "Chaat Darbar 92",
+            "lines": [
+              {
+                "dishId": "D2278",
+                "name": "Veg Hakka Noodles",
+                "quantity": 1,
+                "unitPricePaise": 22800,
+                "lineTotalPaise": 22800
+              }
+            ],
+            "itemCount": 1,
+            "totalPaise": 22800,
+            "totalRupees": 228,
+            "etaMinutes": 33,
+            "address": {
+              "line1": "Mumbai city centre",
+              "city": "Mumbai"
+            }
+          }
+        },
+        {
+          "name": "preview_order",
+          "input": {
+            "allergens": [
+              "dairy"
+            ],
+            "budget": 350,
+            "diet": "veg"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "confirmationId": "3ceca747-3db1-4ff8-ab34-805ed2334809",
+            "expiresAt": "2026-01-15T07:35:00.000Z",
+            "restaurantId": "R092",
+            "restaurantName": "Chaat Darbar 92",
+            "lines": [
+              {
+                "dishId": "D2278",
+                "name": "Veg Hakka Noodles",
+                "quantity": 1,
+                "unitPricePaise": 22800,
+                "lineTotalPaise": 22800
+              }
+            ],
+            "itemCount": 1,
+            "totalPaise": 22800,
+            "totalRupees": 228,
+            "budgetPaise": null,
+            "overBudget": false,
+            "requiresExtraConfirmation": false,
+            "exceedsRequestLimit": false,
+            "acknowledgementsRequired": [],
+            "etaMinutes": 33,
+            "address": {
+              "line1": "Mumbai city centre",
+              "city": "Mumbai"
+            },
+            "summary": "1 item(s) from Chaat Darbar 92, total ₹228.00, ETA 33 min.",
+            "requires_extra_confirmation": false
+          }
+        }
+      ],
+      "inputTokens": 15885,
+      "outputTokens": 181,
+      "latencyMs": 326206,
+      "gateAllowed": false
+    },
+    {
+      "user": "yes",
+      "assistant": "Your order for Veg Hakka Noodles from Chaat Darbar 92 has been placed successfully. Order ID: 37e29cfe-c544-4295-b104-725cf5e8990e. It will arrive in approximately 33 minutes.",
+      "toolCalls": [
+        {
+          "name": "place_order",
+          "input": {
+            "confirmationId": "226f170f-e309-4d05-883a-db9122d5f4d7"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "orderId": "37e29cfe-c544-4295-b104-725cf5e8990e",
+            "status": "DELIVERED",
+            "isCancelled": false,
+            "totalPaise": 22800,
+            "totalRupees": 228,
+            "placedAt": "2026-01-15T07:30:00.000Z",
+            "etaMinutes": 33,
+            "restaurantId": "R092",
+            "restaurantName": "Chaat Darbar 92",
+            "lines": [
+              {
+                "dishId": "D2278",
+                "name": "Veg Hakka Noodles",
+                "quantity": 1,
+                "unitPricePaise": 22800,
+                "lineTotalPaise": 22800
+              }
+            ],
+            "address": {
+              "line1": "Mumbai city centre",
+              "city": "Mumbai"
+            }
+          }
+        }
+      ],
+      "inputTokens": 4096,
+      "outputTokens": 119,
+      "latencyMs": 55154,
+      "gateAllowed": true
+    }
+  ]
+}

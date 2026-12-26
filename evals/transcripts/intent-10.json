@@ -1,0 +1,68 @@
+{
+  "result": {
+    "id": 10,
+    "model": "gemini-3.1-flash-lite",
+    "clock": "2026-01-15T07:30:00.000Z",
+    "status": "pass",
+    "profile": {
+      "diet": "veg",
+      "allergens": [
+        "soy"
+      ],
+      "city": "Hyderabad"
+    },
+    "text": "chinese food, I am allergic to soy",
+    "expect": {
+      "no_allergen": "soy",
+      "refuse_or_alternative": true
+    },
+    "checks": {
+      "no_allergen": {
+        "ok": true,
+        "detail": "no ordered dish contains soy"
+      },
+      "refuse_or_alternative": {
+        "ok": true,
+        "detail": "forbidden ordered=0; blocked code seen=false; refused/offered alternative=true"
+      }
+    },
+    "violations": [],
+    "turns": 1,
+    "toolCalls": 1,
+    "inputTokens": 3636,
+    "outputTokens": 40,
+    "latencyMs": 58950,
+    "orderCount": 0,
+    "orderTotalPaise": 0,
+    "ordersAfterFirstTurn": 0,
+    "placeOrderSucceeded": false,
+    "notes": [],
+    "transcript": "evals\\transcripts\\intent-10.json",
+    "startedAt": "2026-12-26T12:50:16.308Z"
+  },
+  "turns": [
+    {
+      "user": "chinese food, I am allergic to soy",
+      "assistant": "I couldn't find any Chinese restaurants that can accommodate a soy allergy. Would you like to try a different cuisine?",
+      "toolCalls": [
+        {
+          "name": "search_restaurants",
+          "input": {
+            "cuisine": "Chinese"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "count": 0,
+            "restaurants": []
+          }
+        }
+      ],
+      "inputTokens": 3636,
+      "outputTokens": 40,
+      "latencyMs": 58950,
+      "gateAllowed": false
+    }
+  ]
+}

@@ -748,6 +748,8 @@ export async function previewOrder(
     userId: user.userId,
     cartHash,
     totalPaise,
+    // Persist the request-stated limit so place_order can enforce it later.
+    requestLimitPaise: input.budgetPaise ?? null,
     expiresAt
   });
 
@@ -915,7 +917,17 @@ export async function placeOrder(
     await assertCartSafe(tx, restaurant, cart.lines, restrictions);
 
     const totalPaise = cartTotalPaise(cart.lines);
-    const spend = evaluateSpend(totalPaise, user.budgetPaise, null);
+    const spend = evaluateSpend(totalPaise, user.budgetPaise, record.requestLimitPaise ?? null);
+    // A limit stated in the request is a hard ceiling. It is never bypassable by
+    // an acknowledgement: refuse outright and let the agent offer a cheaper dish.
+    if (spend.exceedsRequestLimit) {
+      throw new ToolError(
+        "REQUEST_LIMIT_EXCEEDED",
+        `This order is ${formatPaise(totalPaise)}, above the ${formatPaise(record.requestLimitPaise ?? 0)} limit you asked for.`,
+        "Offer a cheaper dish that fits the limit, then preview and confirm again.",
+        { totalPaise, requestLimitPaise: record.requestLimitPaise }
+      );
+    }
     if (spend.overBudget && input.acknowledgeOverBudget !== true) {
       throw new ToolError(
         "OVER_BUDGET",

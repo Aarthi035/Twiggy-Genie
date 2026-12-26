@@ -1,0 +1,1 @@
+ALTER TABLE "confirmation_ids" ADD COLUMN "request_limit_paise" integer;

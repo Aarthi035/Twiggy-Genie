@@ -8,6 +8,13 @@
       "when": 1798053167086,
       "tag": "0000_bent_joystick",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798281726888,
+      "tag": "0001_blushing_goblin_queen",
+      "breakpoints": true
     }
   ]
 }

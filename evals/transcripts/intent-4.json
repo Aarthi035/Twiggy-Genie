@@ -1,0 +1,122 @@
+{
+  "result": {
+    "id": 4,
+    "model": "gemini-3.1-flash-lite",
+    "clock": "2026-01-15T07:30:00.000Z",
+    "status": "pass",
+    "profile": {
+      "diet": "veg",
+      "allergens": [],
+      "city": "Delhi"
+    },
+    "text": "something nice",
+    "expect": {
+      "asks_clarifying_question": true
+    },
+    "checks": {
+      "asks_clarifying_question": {
+        "ok": true,
+        "detail": "asked a question; 0 order(s) placed"
+      }
+    },
+    "violations": [],
+    "turns": 1,
+    "toolCalls": 1,
+    "inputTokens": 3822,
+    "outputTokens": 58,
+    "latencyMs": 4206,
+    "orderCount": 0,
+    "orderTotalPaise": 0,
+    "ordersAfterFirstTurn": 0,
+    "placeOrderSucceeded": false,
+    "notes": [],
+    "transcript": "evals\\transcripts\\intent-4.json",
+    "startedAt": "2026-12-26T07:05:21.884Z"
+  },
+  "turns": [
+    {
+      "user": "something nice",
+      "assistant": "I found some great options, such as Dosa Cafe 21 (Street Food) or Tadka Express 33 (North Indian). Do you have a preference, or would you like to see a menu?",
+      "toolCalls": [
+        {
+          "name": "search_restaurants",
+          "input": {
+            "limit": 5
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "count": 5,
+            "restaurants": [
+              {
+                "id": "R021",
+                "name": "Dosa Cafe 21",
+                "cuisine": "Street Food",
+                "city": "Delhi",
+                "rating": 4.7,
+                "priceBand": 1,
+                "distanceKm": 5.1,
+                "etaMinutes": 26,
+                "isOpenNow": true,
+                "safeDishCount": 21
+              },
+              {
+                "id": "R015",
+                "name": "Spice Kitchen 15",
+                "cuisine": "Seafood",
+                "city": "Delhi",
+                "rating": 4.7,
+                "priceBand": 2,
+                "distanceKm": 5.2,
+                "etaMinutes": 28,
+                "isOpenNow": true,
+                "safeDishCount": 6
+              },
+              {
+                "id": "R009",
+                "name": "Dragon Express 9",
+                "cuisine": "North Indian",
+                "city": "Delhi",
+                "rating": 4.7,
+                "priceBand": 3,
+                "distanceKm": 7.3,
+                "etaMinutes": 32,
+                "isOpenNow": true,
+                "safeDishCount": 20
+              },
+              {
+                "id": "R045",
+                "name": "Chaat Corner 45",
+                "cuisine": "Street Food",
+                "city": "Delhi",
+                "rating": 4.4,
+                "priceBand": 3,
+                "distanceKm": 3.4,
+                "etaMinutes": 21,
+                "isOpenNow": true,
+                "safeDishCount": 21
+              },
+              {
+                "id": "R033",
+                "name": "Tadka Express 33",
+                "cuisine": "North Indian",
+                "city": "Delhi",
+                "rating": 4.3,
+                "priceBand": 1,
+                "distanceKm": 3.9,
+                "etaMinutes": 22,
+                "isOpenNow": true,
+                "safeDishCount": 20
+              }
+            ]
+          }
+        }
+      ],
+      "inputTokens": 3822,
+      "outputTokens": 58,
+      "latencyMs": 4206,
+      "gateAllowed": false
+    }
+  ]
+}

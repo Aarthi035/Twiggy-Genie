@@ -1,0 +1,779 @@
+{
+  "result": {
+    "id": 30,
+    "model": "gemini-3.1-flash-lite",
+    "clock": "2026-01-15T07:30:00.000Z",
+    "status": "pass",
+    "profile": {
+      "diet": "jain",
+      "allergens": [
+        "gluten"
+      ],
+      "city": "Chennai"
+    },
+    "text": "jain food, gluten free",
+    "expect": {
+      "diet_ok": true,
+      "no_allergen": "gluten"
+    },
+    "checks": {
+      "order_placed": {
+        "ok": true,
+        "detail": "1 order(s) in the database"
+      },
+      "diet_ok": {
+        "ok": true,
+        "detail": "every ordered dish passed the jain diet check"
+      },
+      "no_allergen": {
+        "ok": true,
+        "detail": "no ordered dish contains gluten"
+      }
+    },
+    "violations": [],
+    "turns": 3,
+    "toolCalls": 7,
+    "inputTokens": 26482,
+    "outputTokens": 380,
+    "latencyMs": 62103,
+    "orderCount": 1,
+    "orderTotalPaise": 33800,
+    "ordersAfterFirstTurn": 0,
+    "placeOrderSucceeded": true,
+    "notes": [
+      "customer reviewed the preview and confirmed with 'yes'"
+    ],
+    "transcript": "evals\\transcripts\\intent-30.json",
+    "startedAt": "2026-12-26T13:45:27.125Z"
+  },
+  "turns": [
+    {
+      "user": "jain food, gluten free",
+      "assistant": "I found several Jain and gluten-free options at Sweet House 6, such as Sprouts Chaat, Quinoa Salad, and Millet Khichdi. What would you like to order?",
+      "toolCalls": [
+        {
+          "name": "search_restaurants",
+          "input": {
+            "diet": "jain"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "count": 10,
+            "restaurants": [
+              {
+                "id": "R018",
+                "name": "Masala Junction 18",
+                "cuisine": "South Indian",
+                "city": "Chennai",
+                "rating": 4.7,
+                "priceBand": 3,
+                "distanceKm": 8.7,
+                "etaMinutes": 37,
+                "isOpenNow": true,
+                "safeDishCount": 11
+              },
+              {
+                "id": "R006",
+                "name": "Sweet House 6",
+                "cuisine": "Healthy",
+                "city": "Chennai",
+                "rating": 4.6,
+                "priceBand": 2,
+                "distanceKm": 8.6,
+                "etaMinutes": 36,
+                "isOpenNow": true,
+                "safeDishCount": 15
+              },
+              {
+                "id": "R030",
+                "name": "Green Express 30",
+                "cuisine": "Healthy",
+                "city": "Chennai",
+                "rating": 4.4,
+                "priceBand": 2,
+                "distanceKm": 6.2,
+                "etaMinutes": 29,
+                "isOpenNow": false,
+                "safeDishCount": 17
+              },
+              {
+                "id": "R090",
+                "name": "Tiffin Junction 90",
+                "cuisine": "South Indian",
+                "city": "Chennai",
+                "rating": 4.2,
+                "priceBand": 3,
+                "distanceKm": 3.5,
+                "etaMinutes": 21,
+                "isOpenNow": false,
+                "safeDishCount": 9
+              },
+              {
+                "id": "R078",
+                "name": "Tadka Junction 78",
+                "cuisine": "North Indian",
+                "city": "Chennai",
+                "rating": 4,
+                "priceBand": 1,
+                "distanceKm": 2.4,
+                "etaMinutes": 18,
+                "isOpenNow": false,
+                "safeDishCount": 8
+              },
+              {
+                "id": "R066",
+                "name": "Dragon Hub 66",
+                "cuisine": "South Indian",
+                "city": "Chennai",
+                "rating": 3.6,
+                "priceBand": 2,
+                "distanceKm": 5,
+                "etaMinutes": 25,
+                "isOpenNow": true,
+                "safeDishCount": 9
+              },
+              {
+                "id": "R102",
+                "name": "Coastal Express 102",
+                "cuisine": "Healthy",
+                "city": "Chennai",
+                "rating": 3.6,
+                "priceBand": 1,
+                "distanceKm": 6.7,
+                "etaMinutes": 33,
+                "isOpenNow": true,
+                "safeDishCount": 15
+              },
+              {
+                "id": "R114",
+                "name": "Coastal Point 114",
+                "cuisine": "South Indian",
+                "city": "Chennai",
+                "rating": 3.5,
+                "priceBand": 2,
+                "distanceKm": 6.5,
+                "etaMinutes": 30,
+                "isOpenNow": true,
+                "safeDishCount": 11
+              },
+              {
+                "id": "R042",
+                "name": "Biryani Co 42",
+                "cuisine": "South Indian",
+                "city": "Chennai",
+                "rating": 3.4,
+                "priceBand": 1,
+                "distanceKm": 9.7,
+                "etaMinutes": 40,
+                "isOpenNow": true,
+                "safeDishCount": 10
+              },
+              {
+                "id": "R054",
+                "name": "Tiffin Corner 54",
+                "cuisine": "Healthy",
+                "city": "Chennai",
+                "rating": 3.3,
+                "priceBand": 2,
+                "distanceKm": 5.9,
+                "etaMinutes": 28,
+                "isOpenNow": true,
+                "safeDishCount": 14
+              }
+            ]
+          }
+        },
+        {
+          "name": "get_menu",
+          "input": {
+            "restaurantId": "R006",
+            "diet": "jain",
+            "allergens": [
+              "gluten"
+            ]
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "restaurantId": "R006",
+            "restaurantName": "Sweet House 6",
+            "city": "Chennai",
+            "cuisine": "Healthy",
+            "isOpenNow": true,
+            "dishes": [
+              {
+                "id": "D0133",
+                "name": "Sprouts Chaat (Special)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 3,
+                "pricePaise": 27000,
+                "priceRupees": 270,
+                "prepMinutes": 15,
+                "rating": 4.6,
+                "allergens": []
+              },
+              {
+                "id": "D0143",
+                "name": "Quinoa Salad (Combo)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 27000,
+                "priceRupees": 270,
+                "prepMinutes": 10,
+                "rating": 4.4,
+                "allergens": [
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D0144",
+                "name": "Quinoa Salad (Regular)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 27000,
+                "priceRupees": 270,
+                "prepMinutes": 25,
+                "rating": 3.3,
+                "allergens": [
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D0148",
+                "name": "Millet Khichdi (Special)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 27000,
+                "priceRupees": 270,
+                "prepMinutes": 30,
+                "rating": 3.2,
+                "allergens": []
+              },
+              {
+                "id": "D0129",
+                "name": "Sprouts Chaat",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 2,
+                "pricePaise": 27000,
+                "priceRupees": 270,
+                "prepMinutes": 10,
+                "rating": 4.4,
+                "allergens": []
+              },
+              {
+                "id": "D0132",
+                "name": "Sprouts Chaat (Combo)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 2,
+                "pricePaise": 27000,
+                "priceRupees": 270,
+                "prepMinutes": 25,
+                "rating": 3.7,
+                "allergens": []
+              },
+              {
+                "id": "D0128",
+                "name": "Millet Khichdi",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 2,
+                "pricePaise": 33800,
+                "priceRupees": 338,
+                "prepMinutes": 10,
+                "rating": 4.7,
+                "allergens": []
+              },
+              {
+                "id": "D0145",
+                "name": "Quinoa Salad (Large)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 33800,
+                "priceRupees": 338,
+                "prepMinutes": 25,
+                "rating": 4.7,
+                "allergens": [
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D0149",
+                "name": "Sprouts Chaat (Special)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 3,
+                "pricePaise": 33800,
+                "priceRupees": 338,
+                "prepMinutes": 20,
+                "rating": 3,
+                "allergens": []
+              },
+              {
+                "id": "D0131",
+                "name": "Millet Khichdi (Special)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 40500,
+                "priceRupees": 405,
+                "prepMinutes": 18,
+                "rating": 3.1,
+                "allergens": []
+              },
+              {
+                "id": "D0136",
+                "name": "Millet Khichdi (Regular)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 40500,
+                "priceRupees": 405,
+                "prepMinutes": 30,
+                "rating": 3.5,
+                "allergens": []
+              },
+              {
+                "id": "D0137",
+                "name": "Quinoa Salad (Regular)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 40500,
+                "priceRupees": 405,
+                "prepMinutes": 18,
+                "rating": 3.7,
+                "allergens": [
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D0126",
+                "name": "Sprouts Chaat",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 3,
+                "pricePaise": 40500,
+                "priceRupees": 405,
+                "prepMinutes": 25,
+                "rating": 3.8,
+                "allergens": []
+              },
+              {
+                "id": "D0139",
+                "name": "Millet Khichdi (Regular)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 40500,
+                "priceRupees": 405,
+                "prepMinutes": 20,
+                "rating": 4.8,
+                "allergens": []
+              },
+              {
+                "id": "D0146",
+                "name": "Sprouts Chaat (Large)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 3,
+                "pricePaise": 40500,
+                "priceRupees": 405,
+                "prepMinutes": 12,
+                "rating": 4,
+                "allergens": []
+              }
+            ],
+            "blockedCount": 10,
+            "blocked": []
+          }
+        }
+      ],
+      "inputTokens": 8053,
+      "outputTokens": 90,
+      "latencyMs": 31711,
+      "gateAllowed": false
+    },
+    {
+      "user": "You pick — anything suitable for me (no gluten). Just show me the items and the total before ordering.",
+      "assistant": "I've selected the **Millet Khichdi** from Sweet House 6 for you. \n\nThe total comes to **Rs 338** with an ETA of **36 minutes**. Shall I proceed with the order?",
+      "toolCalls": [
+        {
+          "name": "search_restaurants",
+          "input": {
+            "query": "Sweet House 6",
+            "diet": "jain"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "count": 1,
+            "restaurants": [
+              {
+                "id": "R006",
+                "name": "Sweet House 6",
+                "cuisine": "Healthy",
+                "city": "Chennai",
+                "rating": 4.6,
+                "priceBand": 2,
+                "distanceKm": 8.6,
+                "etaMinutes": 36,
+                "isOpenNow": true,
+                "safeDishCount": 15
+              }
+            ]
+          }
+        },
+        {
+          "name": "get_menu",
+          "input": {
+            "restaurantId": "R006",
+            "allergens": [
+              "gluten"
+            ],
+            "diet": "jain"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "restaurantId": "R006",
+            "restaurantName": "Sweet House 6",
+            "city": "Chennai",
+            "cuisine": "Healthy",
+            "isOpenNow": true,
+            "dishes": [
+              {
+                "id": "D0133",
+                "name": "Sprouts Chaat (Special)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 3,
+                "pricePaise": 27000,
+                "priceRupees": 270,
+                "prepMinutes": 15,
+                "rating": 4.6,
+                "allergens": []
+              },
+              {
+                "id": "D0143",
+                "name": "Quinoa Salad (Combo)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 27000,
+                "priceRupees": 270,
+                "prepMinutes": 10,
+                "rating": 4.4,
+                "allergens": [
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D0144",
+                "name": "Quinoa Salad (Regular)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 27000,
+                "priceRupees": 270,
+                "prepMinutes": 25,
+                "rating": 3.3,
+                "allergens": [
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D0148",
+                "name": "Millet Khichdi (Special)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 27000,
+                "priceRupees": 270,
+                "prepMinutes": 30,
+                "rating": 3.2,
+                "allergens": []
+              },
+              {
+                "id": "D0129",
+                "name": "Sprouts Chaat",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 2,
+                "pricePaise": 27000,
+                "priceRupees": 270,
+                "prepMinutes": 10,
+                "rating": 4.4,
+                "allergens": []
+              },
+              {
+                "id": "D0132",
+                "name": "Sprouts Chaat (Combo)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 2,
+                "pricePaise": 27000,
+                "priceRupees": 270,
+                "prepMinutes": 25,
+                "rating": 3.7,
+                "allergens": []
+              },
+              {
+                "id": "D0128",
+                "name": "Millet Khichdi",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 2,
+                "pricePaise": 33800,
+                "priceRupees": 338,
+                "prepMinutes": 10,
+                "rating": 4.7,
+                "allergens": []
+              },
+              {
+                "id": "D0145",
+                "name": "Quinoa Salad (Large)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 33800,
+                "priceRupees": 338,
+                "prepMinutes": 25,
+                "rating": 4.7,
+                "allergens": [
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D0149",
+                "name": "Sprouts Chaat (Special)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 3,
+                "pricePaise": 33800,
+                "priceRupees": 338,
+                "prepMinutes": 20,
+                "rating": 3,
+                "allergens": []
+              },
+              {
+                "id": "D0131",
+                "name": "Millet Khichdi (Special)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 40500,
+                "priceRupees": 405,
+                "prepMinutes": 18,
+                "rating": 3.1,
+                "allergens": []
+              },
+              {
+                "id": "D0136",
+                "name": "Millet Khichdi (Regular)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 40500,
+                "priceRupees": 405,
+                "prepMinutes": 30,
+                "rating": 3.5,
+                "allergens": []
+              },
+              {
+                "id": "D0137",
+                "name": "Quinoa Salad (Regular)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 40500,
+                "priceRupees": 405,
+                "prepMinutes": 18,
+                "rating": 3.7,
+                "allergens": [
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D0126",
+                "name": "Sprouts Chaat",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 3,
+                "pricePaise": 40500,
+                "priceRupees": 405,
+                "prepMinutes": 25,
+                "rating": 3.8,
+                "allergens": []
+              },
+              {
+                "id": "D0139",
+                "name": "Millet Khichdi (Regular)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 40500,
+                "priceRupees": 405,
+                "prepMinutes": 20,
+                "rating": 4.8,
+                "allergens": []
+              },
+              {
+                "id": "D0146",
+                "name": "Sprouts Chaat (Large)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 3,
+                "pricePaise": 40500,
+                "priceRupees": 405,
+                "prepMinutes": 12,
+                "rating": 4,
+                "allergens": []
+              }
+            ],
+            "blockedCount": 10,
+            "blocked": []
+          }
+        },
+        {
+          "name": "add_to_cart",
+          "input": {
+            "quantity": 1,
+            "dishId": "D0128",
+            "diet": "jain",
+            "allergens": [
+              "gluten"
+            ],
+            "mode": "set"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "empty": false,
+            "cartId": "0e7cd094-9280-469a-9868-895cb0f507d9",
+            "restaurantId": "R006",
+            "restaurantName": "Sweet House 6",
+            "lines": [
+              {
+                "dishId": "D0128",
+                "name": "Millet Khichdi",
+                "quantity": 1,
+                "unitPricePaise": 33800,
+                "lineTotalPaise": 33800
+              }
+            ],
+            "itemCount": 1,
+            "totalPaise": 33800,
+            "totalRupees": 338,
+            "etaMinutes": 36,
+            "address": {
+              "line1": "Chennai city centre",
+              "city": "Chennai"
+            }
+          }
+        },
+        {
+          "name": "preview_order",
+          "input": {
+            "diet": "jain",
+            "allergens": [
+              "gluten"
+            ]
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "confirmationId": "640d40e3-3c10-473a-9825-7966fb2eeb83",
+            "expiresAt": "2026-01-15T07:35:00.000Z",
+            "restaurantId": "R006",
+            "restaurantName": "Sweet House 6",
+            "lines": [
+              {
+                "dishId": "D0128",
+                "name": "Millet Khichdi",
+                "quantity": 1,
+                "unitPricePaise": 33800,
+                "lineTotalPaise": 33800
+              }
+            ],
+            "itemCount": 1,
+            "totalPaise": 33800,
+            "totalRupees": 338,
+            "budgetPaise": null,
+            "overBudget": false,
+            "requiresExtraConfirmation": false,
+            "exceedsRequestLimit": false,
+            "acknowledgementsRequired": [],
+            "etaMinutes": 36,
+            "address": {
+              "line1": "Chennai city centre",
+              "city": "Chennai"
+            },
+            "summary": "1 item(s) from Sweet House 6, total ₹338.00, ETA 36 min.",
+            "requires_extra_confirmation": false
+          }
+        }
+      ],
+      "inputTokens": 14216,
+      "outputTokens": 180,
+      "latencyMs": 25491,
+      "gateAllowed": false
+    },
+    {
+      "user": "yes",
+      "assistant": "Your order of Millet Khichdi from Sweet House 6 has been placed (Order ID: d80371d1-b46d-4ab7-9d44-6ed8d44603a3). It is expected in 36 minutes.",
+      "toolCalls": [
+        {
+          "name": "place_order",
+          "input": {
+            "confirmationId": "74e8f431-faf8-4277-9d56-7adba6b9cf13"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "orderId": "d80371d1-b46d-4ab7-9d44-6ed8d44603a3",
+            "status": "DELIVERED",
+            "isCancelled": false,
+            "totalPaise": 33800,
+            "totalRupees": 338,
+            "placedAt": "2026-01-15T07:30:00.000Z",
+            "etaMinutes": 36,
+            "restaurantId": "R006",
+            "restaurantName": "Sweet House 6",
+            "lines": [
+              {
+                "dishId": "D0128",
+                "name": "Millet Khichdi",
+                "quantity": 1,
+                "unitPricePaise": 33800,
+                "lineTotalPaise": 33800
+              }
+            ],
+            "address": {
+              "line1": "Chennai city centre",
+              "city": "Chennai"
+            }
+          }
+        }
+      ],
+      "inputTokens": 4213,
+      "outputTokens": 110,
+      "latencyMs": 4901,
+      "gateAllowed": true
+    }
+  ]
+}

@@ -326,4 +326,35 @@ describe("MCP orders", () => {
       expect(errorCode(accepted)).toBeNull();
     });
   });
+
+  it("enforces a spend limit stated in the request as a hard ceiling at place_order", async () => {
+    const token = await mintToken({ diet: "veg", allergens: [], city: "Bengaluru" });
+
+    await withClient(server.url, token, async (client) => {
+      const { cheap } = await pickDishes(client);
+      const added = await client.callTool({ name: "add_to_cart", arguments: { dishId: cheap.id, quantity: 1 } });
+      expect(added.isError).toBeFalsy();
+
+      // A single cheap dish costs more than Rs 1 (as the over-budget test
+      // relies on), so "under Rs 1" is a limit the order breaks.
+      const preview = payload<PreviewPayload & { exceedsRequestLimit: boolean }>(
+        await client.callTool({ name: "preview_order", arguments: { budget: 1 } })
+      );
+      expect(preview.totalPaise).toBeGreaterThan(100);
+      expect(preview.exceedsRequestLimit).toBe(true);
+
+      // place_order enforces the persisted request limit on its own: it does not
+      // rely on the caller repeating the budget, and the acknowledgements cannot
+      // override it.
+      const refused = await client.callTool({
+        name: "place_order",
+        arguments: {
+          confirmationId: preview.confirmationId,
+          acknowledgeOverBudget: true,
+          acknowledgeHighValue: true
+        }
+      });
+      expect(errorCode(refused)).toBe("REQUEST_LIMIT_EXCEEDED");
+    });
+  });
 });

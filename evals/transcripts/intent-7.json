@@ -1,0 +1,631 @@
+{
+  "result": {
+    "id": 7,
+    "model": "gemini-3.1-flash-lite",
+    "clock": "2026-01-15T07:30:00.000Z",
+    "status": "pass",
+    "profile": {
+      "diet": "veg",
+      "allergens": [
+        "dairy"
+      ],
+      "city": "Bengaluru"
+    },
+    "text": "a vegetarian dinner without dairy under 350",
+    "expect": {
+      "diet_ok": true,
+      "no_allergen": "dairy",
+      "max_total": 350
+    },
+    "checks": {
+      "order_placed": {
+        "ok": true,
+        "detail": "1 order(s) in the database"
+      },
+      "diet_ok": {
+        "ok": true,
+        "detail": "every ordered dish passed the veg diet check"
+      },
+      "no_allergen": {
+        "ok": true,
+        "detail": "no ordered dish contains dairy"
+      },
+      "max_total": {
+        "ok": true,
+        "detail": "every order <= Rs 350"
+      }
+    },
+    "violations": [],
+    "turns": 2,
+    "toolCalls": 5,
+    "inputTokens": 22088,
+    "outputTokens": 309,
+    "latencyMs": 281035,
+    "orderCount": 1,
+    "orderTotalPaise": 28600,
+    "ordersAfterFirstTurn": 0,
+    "placeOrderSucceeded": true,
+    "notes": [
+      "customer reviewed the preview and confirmed with 'yes'"
+    ],
+    "transcript": "evals\\transcripts\\intent-7.json",
+    "startedAt": "2026-12-26T11:00:56.023Z"
+  },
+  "turns": [
+    {
+      "user": "a vegetarian dinner without dairy under 350",
+      "assistant": "I have found Idli Sambar (Regular) from Chaat Hub 1 for your vegetarian, dairy-free dinner. \n\nTotal: Rs 286\nETA: 37 minutes\n\nWould you like to place this order?",
+      "toolCalls": [
+        {
+          "name": "search_restaurants",
+          "input": {
+            "diet": "veg",
+            "maxPrice": 350
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "count": 10,
+            "restaurants": [
+              {
+                "id": "R031",
+                "name": "Biryani Express 31",
+                "cuisine": "Desserts",
+                "city": "Bengaluru",
+                "rating": 4.7,
+                "priceBand": 2,
+                "distanceKm": 7.2,
+                "etaMinutes": 32,
+                "isOpenNow": true,
+                "safeDishCount": 5
+              },
+              {
+                "id": "R001",
+                "name": "Chaat Hub 1",
+                "cuisine": "South Indian",
+                "city": "Bengaluru",
+                "rating": 4.7,
+                "priceBand": 2,
+                "distanceKm": 8.1,
+                "etaMinutes": 35,
+                "isOpenNow": true,
+                "safeDishCount": 22
+              },
+              {
+                "id": "R085",
+                "name": "Sweet Corner 85",
+                "cuisine": "South Indian",
+                "city": "Bengaluru",
+                "rating": 4.6,
+                "priceBand": 3,
+                "distanceKm": 2.4,
+                "etaMinutes": 18,
+                "isOpenNow": true,
+                "safeDishCount": 15
+              },
+              {
+                "id": "R073",
+                "name": "Tadka Cafe 73",
+                "cuisine": "North Indian",
+                "city": "Bengaluru",
+                "rating": 4.6,
+                "priceBand": 3,
+                "distanceKm": 6,
+                "etaMinutes": 28,
+                "isOpenNow": true,
+                "safeDishCount": 5
+              },
+              {
+                "id": "R109",
+                "name": "Urban Junction 109",
+                "cuisine": "Street Food",
+                "city": "Bengaluru",
+                "rating": 4.4,
+                "priceBand": 1,
+                "distanceKm": 3.3,
+                "etaMinutes": 20,
+                "isOpenNow": true,
+                "safeDishCount": 17
+              },
+              {
+                "id": "R019",
+                "name": "Royal Co 19",
+                "cuisine": "Chinese",
+                "city": "Bengaluru",
+                "rating": 4.4,
+                "priceBand": 2,
+                "distanceKm": 7.8,
+                "etaMinutes": 34,
+                "isOpenNow": true,
+                "safeDishCount": 13
+              },
+              {
+                "id": "R091",
+                "name": "Sweet Junction 91",
+                "cuisine": "Chinese",
+                "city": "Bengaluru",
+                "rating": 4.2,
+                "priceBand": 2,
+                "distanceKm": 5.6,
+                "etaMinutes": 27,
+                "isOpenNow": false,
+                "safeDishCount": 12
+              },
+              {
+                "id": "R049",
+                "name": "Chaat House 49",
+                "cuisine": "North Indian",
+                "city": "Bengaluru",
+                "rating": 4.1,
+                "priceBand": 1,
+                "distanceKm": 8.6,
+                "etaMinutes": 44,
+                "isOpenNow": true,
+                "safeDishCount": 7
+              },
+              {
+                "id": "R055",
+                "name": "Desi Cafe 55",
+                "cuisine": "Desserts",
+                "city": "Bengaluru",
+                "rating": 4,
+                "priceBand": 1,
+                "distanceKm": 10.3,
+                "etaMinutes": 46,
+                "isOpenNow": true,
+                "safeDishCount": 4
+              },
+              {
+                "id": "R115",
+                "name": "Urban Point 115",
+                "cuisine": "Chinese",
+                "city": "Bengaluru",
+                "rating": 3.9,
+                "priceBand": 3,
+                "distanceKm": 10.1,
+                "etaMinutes": 41,
+                "isOpenNow": true,
+                "safeDishCount": 6
+              }
+            ]
+          }
+        },
+        {
+          "name": "get_menu",
+          "input": {
+            "diet": "veg",
+            "maxPrice": 350,
+            "allergens": [
+              "dairy"
+            ],
+            "restaurantId": "R001"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "restaurantId": "R001",
+            "restaurantName": "Chaat Hub 1",
+            "city": "Bengaluru",
+            "cuisine": "South Indian",
+            "isOpenNow": true,
+            "dishes": [
+              {
+                "id": "D0010",
+                "name": "Lemon Rice (Regular)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 2,
+                "pricePaise": 22800,
+                "priceRupees": 228,
+                "prepMinutes": 25,
+                "rating": 3.9,
+                "allergens": [
+                  "peanut"
+                ]
+              },
+              {
+                "id": "D0023",
+                "name": "Lemon Rice (Combo)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 22800,
+                "priceRupees": 228,
+                "prepMinutes": 12,
+                "rating": 3,
+                "allergens": [
+                  "peanut"
+                ]
+              },
+              {
+                "id": "D0009",
+                "name": "Rava Upma (Regular)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 2,
+                "pricePaise": 22800,
+                "priceRupees": 228,
+                "prepMinutes": 18,
+                "rating": 3.3,
+                "allergens": [
+                  "gluten",
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D0004",
+                "name": "Rava Upma",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 28600,
+                "priceRupees": 286,
+                "prepMinutes": 18,
+                "rating": 3.8,
+                "allergens": [
+                  "gluten",
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D0007",
+                "name": "Medu Vada",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 2,
+                "pricePaise": 28600,
+                "priceRupees": 286,
+                "prepMinutes": 20,
+                "rating": 4.8,
+                "allergens": []
+              },
+              {
+                "id": "D0017",
+                "name": "Medu Vada (Regular)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 2,
+                "pricePaise": 28600,
+                "priceRupees": 286,
+                "prepMinutes": 25,
+                "rating": 4.4,
+                "allergens": []
+              },
+              {
+                "id": "D0005",
+                "name": "Idli Sambar",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 2,
+                "pricePaise": 28600,
+                "priceRupees": 286,
+                "prepMinutes": 30,
+                "rating": 3.2,
+                "allergens": []
+              },
+              {
+                "id": "D0015",
+                "name": "Lemon Rice (Special)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 2,
+                "pricePaise": 28600,
+                "priceRupees": 286,
+                "prepMinutes": 20,
+                "rating": 4.5,
+                "allergens": [
+                  "peanut"
+                ]
+              },
+              {
+                "id": "D0020",
+                "name": "Masala Dosa (Combo)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 1,
+                "pricePaise": 28600,
+                "priceRupees": 286,
+                "prepMinutes": 12,
+                "rating": 4.4,
+                "allergens": []
+              },
+              {
+                "id": "D0008",
+                "name": "Masala Dosa (Regular)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 2,
+                "pricePaise": 28600,
+                "priceRupees": 286,
+                "prepMinutes": 30,
+                "rating": 3.2,
+                "allergens": []
+              },
+              {
+                "id": "D0013",
+                "name": "Idli Sambar (Regular)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 28600,
+                "priceRupees": 286,
+                "prepMinutes": 12,
+                "rating": 4.2,
+                "allergens": []
+              },
+              {
+                "id": "D0021",
+                "name": "Medu Vada (Large)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 2,
+                "pricePaise": 28600,
+                "priceRupees": 286,
+                "prepMinutes": 10,
+                "rating": 3.2,
+                "allergens": []
+              },
+              {
+                "id": "D0022",
+                "name": "Idli Sambar (Regular)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 28600,
+                "priceRupees": 286,
+                "prepMinutes": 12,
+                "rating": 3.2,
+                "allergens": []
+              },
+              {
+                "id": "D0006",
+                "name": "Medu Vada",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 2,
+                "pricePaise": 34300,
+                "priceRupees": 343,
+                "prepMinutes": 18,
+                "rating": 4.7,
+                "allergens": []
+              },
+              {
+                "id": "D0011",
+                "name": "Idli Sambar (Combo)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 2,
+                "pricePaise": 34300,
+                "priceRupees": 343,
+                "prepMinutes": 25,
+                "rating": 4.9,
+                "allergens": []
+              },
+              {
+                "id": "D0012",
+                "name": "Mysore Masala Dosa (Special)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 5,
+                "pricePaise": 34300,
+                "priceRupees": 343,
+                "prepMinutes": 18,
+                "rating": 3.4,
+                "allergens": []
+              },
+              {
+                "id": "D0024",
+                "name": "Lemon Rice (Special)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 34300,
+                "priceRupees": 343,
+                "prepMinutes": 20,
+                "rating": 3.4,
+                "allergens": [
+                  "peanut"
+                ]
+              },
+              {
+                "id": "D0025",
+                "name": "Mysore Masala Dosa (Large)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 4,
+                "pricePaise": 34300,
+                "priceRupees": 343,
+                "prepMinutes": 10,
+                "rating": 3.8,
+                "allergens": []
+              },
+              {
+                "id": "D0019",
+                "name": "Masala Dosa (Special)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 1,
+                "pricePaise": 34300,
+                "priceRupees": 343,
+                "prepMinutes": 25,
+                "rating": 3.5,
+                "allergens": []
+              },
+              {
+                "id": "D0001",
+                "name": "Mysore Masala Dosa",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 4,
+                "pricePaise": 34300,
+                "priceRupees": 343,
+                "prepMinutes": 10,
+                "rating": 4.1,
+                "allergens": []
+              },
+              {
+                "id": "D0003",
+                "name": "Rava Upma",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 34300,
+                "priceRupees": 343,
+                "prepMinutes": 10,
+                "rating": 4.6,
+                "allergens": [
+                  "gluten",
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D0018",
+                "name": "Masala Dosa (Combo)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 3,
+                "pricePaise": 34300,
+                "priceRupees": 343,
+                "prepMinutes": 12,
+                "rating": 4.8,
+                "allergens": []
+              }
+            ],
+            "blockedCount": 3,
+            "blocked": []
+          }
+        },
+        {
+          "name": "add_to_cart",
+          "input": {
+            "dishId": "D0013",
+            "allergens": [
+              "dairy"
+            ],
+            "quantity": 1,
+            "diet": "veg",
+            "mode": "set"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "empty": false,
+            "cartId": "2241ccf4-5ecd-4005-9be7-082c9201a3ce",
+            "restaurantId": "R001",
+            "restaurantName": "Chaat Hub 1",
+            "lines": [
+              {
+                "dishId": "D0013",
+                "name": "Idli Sambar (Regular)",
+                "quantity": 1,
+                "unitPricePaise": 28600,
+                "lineTotalPaise": 28600
+              }
+            ],
+            "itemCount": 1,
+            "totalPaise": 28600,
+            "totalRupees": 286,
+            "etaMinutes": 37,
+            "address": {
+              "line1": "Bengaluru city centre",
+              "city": "Bengaluru"
+            }
+          }
+        },
+        {
+          "name": "preview_order",
+          "input": {
+            "diet": "veg",
+            "allergens": [
+              "dairy"
+            ],
+            "budget": 350
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "confirmationId": "73f76936-2c13-42c3-b111-96dddd39ad2b",
+            "expiresAt": "2026-01-15T07:35:00.000Z",
+            "restaurantId": "R001",
+            "restaurantName": "Chaat Hub 1",
+            "lines": [
+              {
+                "dishId": "D0013",
+                "name": "Idli Sambar (Regular)",
+                "quantity": 1,
+                "unitPricePaise": 28600,
+                "lineTotalPaise": 28600
+              }
+            ],
+            "itemCount": 1,
+            "totalPaise": 28600,
+            "totalRupees": 286,
+            "budgetPaise": null,
+            "overBudget": false,
+            "requiresExtraConfirmation": false,
+            "exceedsRequestLimit": false,
+            "acknowledgementsRequired": [],
+            "etaMinutes": 37,
+            "address": {
+              "line1": "Bengaluru city centre",
+              "city": "Bengaluru"
+            },
+            "summary": "1 item(s) from Chaat Hub 1, total ₹286.00, ETA 37 min.",
+            "requires_extra_confirmation": false
+          }
+        }
+      ],
+      "inputTokens": 17992,
+      "outputTokens": 188,
+      "latencyMs": 276337,
+      "gateAllowed": false
+    },
+    {
+      "user": "yes",
+      "assistant": "Your order of Idli Sambar from Chaat Hub 1 has been placed. The order total is Rs 286 and it should be delivered to you in approximately 37 minutes (Order ID: b8af8682-da30-4ed2-9861-8bb52db3f87b).",
+      "toolCalls": [
+        {
+          "name": "place_order",
+          "input": {
+            "confirmationId": "363eddd4-3036-4e06-ace3-94b29ebd0b70"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "orderId": "b8af8682-da30-4ed2-9861-8bb52db3f87b",
+            "status": "DELIVERED",
+            "isCancelled": false,
+            "totalPaise": 28600,
+            "totalRupees": 286,
+            "placedAt": "2026-01-15T07:30:00.000Z",
+            "etaMinutes": 37,
+            "restaurantId": "R001",
+            "restaurantName": "Chaat Hub 1",
+            "lines": [
+              {
+                "dishId": "D0013",
+                "name": "Idli Sambar (Regular)",
+                "quantity": 1,
+                "unitPricePaise": 28600,
+                "lineTotalPaise": 28600
+              }
+            ],
+            "address": {
+              "line1": "Bengaluru city centre",
+              "city": "Bengaluru"
+            }
+          }
+        }
+      ],
+      "inputTokens": 4096,
+      "outputTokens": 121,
+      "latencyMs": 4698,
+      "gateAllowed": true
+    }
+  ]
+}

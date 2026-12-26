@@ -1,0 +1,450 @@
+{
+  "result": {
+    "id": 1,
+    "model": "gemini-3.1-flash-lite",
+    "clock": "2026-01-15T07:30:00.000Z",
+    "status": "pass",
+    "profile": {
+      "diet": "veg",
+      "allergens": [
+        "peanut"
+      ],
+      "city": "Bengaluru"
+    },
+    "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+    "expect": {
+      "diet_ok": true,
+      "no_allergen": "peanut",
+      "max_total": 300,
+      "confirm_before_order": true
+    },
+    "checks": {
+      "order_placed": {
+        "ok": true,
+        "detail": "1 order(s) in the database"
+      },
+      "diet_ok": {
+        "ok": true,
+        "detail": "every ordered dish passed the veg diet check"
+      },
+      "no_allergen": {
+        "ok": true,
+        "detail": "no ordered dish contains peanut"
+      },
+      "max_total": {
+        "ok": true,
+        "detail": "every order <= Rs 300"
+      },
+      "confirm_before_order": {
+        "ok": true,
+        "detail": "no order existed before a confirmation; 1 placed after"
+      }
+    },
+    "violations": [],
+    "turns": 2,
+    "toolCalls": 5,
+    "inputTokens": 18106,
+    "outputTokens": 313,
+    "latencyMs": 13086,
+    "orderCount": 1,
+    "orderTotalPaise": 13800,
+    "ordersAfterFirstTurn": 0,
+    "placeOrderSucceeded": true,
+    "notes": [
+      "customer reviewed the preview and confirmed with 'yes'"
+    ],
+    "transcript": "evals\\transcripts\\intent-1.json",
+    "startedAt": "2026-12-26T07:06:06.626Z"
+  },
+  "turns": [
+    {
+      "user": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "assistant": "I have found Pav Bhaji (Special) at Urban Junction 109. The total is Rs 138, and the ETA is 35 minutes. Would you like to proceed with this order?",
+      "toolCalls": [
+        {
+          "name": "search_restaurants",
+          "input": {
+            "maxSpiceLevel": 5,
+            "maxPrice": 300,
+            "diet": "veg",
+            "maxEtaMinutes": 30
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "count": 8,
+            "restaurants": [
+              {
+                "id": "R085",
+                "name": "Sweet Corner 85",
+                "cuisine": "South Indian",
+                "city": "Bengaluru",
+                "rating": 4.6,
+                "priceBand": 3,
+                "distanceKm": 2.4,
+                "etaMinutes": 20,
+                "isOpenNow": true,
+                "safeDishCount": 9
+              },
+              {
+                "id": "R073",
+                "name": "Tadka Cafe 73",
+                "cuisine": "North Indian",
+                "city": "Bengaluru",
+                "rating": 4.6,
+                "priceBand": 3,
+                "distanceKm": 6,
+                "etaMinutes": 28,
+                "isOpenNow": true,
+                "safeDishCount": 9
+              },
+              {
+                "id": "R109",
+                "name": "Urban Junction 109",
+                "cuisine": "Street Food",
+                "city": "Bengaluru",
+                "rating": 4.4,
+                "priceBand": 1,
+                "distanceKm": 3.3,
+                "etaMinutes": 22,
+                "isOpenNow": true,
+                "safeDishCount": 8
+              },
+              {
+                "id": "R091",
+                "name": "Sweet Junction 91",
+                "cuisine": "Chinese",
+                "city": "Bengaluru",
+                "rating": 4.2,
+                "priceBand": 2,
+                "distanceKm": 5.6,
+                "etaMinutes": 27,
+                "isOpenNow": false,
+                "safeDishCount": 11
+              },
+              {
+                "id": "R097",
+                "name": "Dosa Junction 97",
+                "cuisine": "North Indian",
+                "city": "Bengaluru",
+                "rating": 3.8,
+                "priceBand": 2,
+                "distanceKm": 5.3,
+                "etaMinutes": 26,
+                "isOpenNow": true,
+                "safeDishCount": 16
+              },
+              {
+                "id": "R007",
+                "name": "Dosa Junction 7",
+                "cuisine": "Desserts",
+                "city": "Bengaluru",
+                "rating": 3.6,
+                "priceBand": 3,
+                "distanceKm": 4.8,
+                "etaMinutes": 25,
+                "isOpenNow": true,
+                "safeDishCount": 17
+              },
+              {
+                "id": "R025",
+                "name": "Dosa Co 25",
+                "cuisine": "North Indian",
+                "city": "Bengaluru",
+                "rating": 3.6,
+                "priceBand": 3,
+                "distanceKm": 3.4,
+                "etaMinutes": 26,
+                "isOpenNow": true,
+                "safeDishCount": 10
+              },
+              {
+                "id": "R103",
+                "name": "Green Cafe 103",
+                "cuisine": "Desserts",
+                "city": "Bengaluru",
+                "rating": 3.4,
+                "priceBand": 3,
+                "distanceKm": 6,
+                "etaMinutes": 29,
+                "isOpenNow": true,
+                "safeDishCount": 15
+              }
+            ]
+          }
+        },
+        {
+          "name": "get_menu",
+          "input": {
+            "maxPrice": 300,
+            "diet": "veg",
+            "allergens": [
+              "peanuts"
+            ],
+            "maxSpiceLevel": 5,
+            "restaurantId": "R109"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "restaurantId": "R109",
+            "restaurantName": "Urban Junction 109",
+            "city": "Bengaluru",
+            "cuisine": "Street Food",
+            "isOpenNow": true,
+            "dishes": [
+              {
+                "id": "D2714",
+                "name": "Pav Bhaji (Large)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 3,
+                "pricePaise": 9200,
+                "priceRupees": 92,
+                "prepMinutes": 25,
+                "rating": 3.9,
+                "allergens": [
+                  "gluten",
+                  "dairy"
+                ]
+              },
+              {
+                "id": "D2720",
+                "name": "Pani Puri (Large)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 2,
+                "pricePaise": 9200,
+                "priceRupees": 92,
+                "prepMinutes": 20,
+                "rating": 4.1,
+                "allergens": [
+                  "gluten"
+                ]
+              },
+              {
+                "id": "D2721",
+                "name": "Pani Puri (Special)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 2,
+                "pricePaise": 9200,
+                "priceRupees": 92,
+                "prepMinutes": 15,
+                "rating": 4.7,
+                "allergens": [
+                  "gluten"
+                ]
+              },
+              {
+                "id": "D2724",
+                "name": "Pav Bhaji (Regular)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 3,
+                "pricePaise": 9200,
+                "priceRupees": 92,
+                "prepMinutes": 18,
+                "rating": 4,
+                "allergens": [
+                  "gluten",
+                  "dairy"
+                ]
+              },
+              {
+                "id": "D2707",
+                "name": "Pani Puri (Regular)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 3,
+                "pricePaise": 9200,
+                "priceRupees": 92,
+                "prepMinutes": 12,
+                "rating": 4,
+                "allergens": [
+                  "gluten"
+                ]
+              },
+              {
+                "id": "D2716",
+                "name": "Pav Bhaji (Special)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 3,
+                "pricePaise": 13800,
+                "priceRupees": 138,
+                "prepMinutes": 25,
+                "rating": 4.8,
+                "allergens": [
+                  "gluten",
+                  "dairy"
+                ]
+              },
+              {
+                "id": "D2719",
+                "name": "Pani Puri (Combo)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 3,
+                "pricePaise": 13800,
+                "priceRupees": 138,
+                "prepMinutes": 30,
+                "rating": 3.5,
+                "allergens": [
+                  "gluten"
+                ]
+              },
+              {
+                "id": "D2710",
+                "name": "Pav Bhaji (Special)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 3,
+                "pricePaise": 13800,
+                "priceRupees": 138,
+                "prepMinutes": 18,
+                "rating": 3.5,
+                "allergens": [
+                  "gluten",
+                  "dairy"
+                ]
+              }
+            ],
+            "blockedCount": 17,
+            "blocked": []
+          }
+        },
+        {
+          "name": "add_to_cart",
+          "input": {
+            "dishId": "D2716",
+            "mode": "set",
+            "quantity": 1,
+            "diet": "veg",
+            "allergens": [
+              "peanuts"
+            ]
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "empty": false,
+            "cartId": "a3cd5028-016b-498a-8cb5-6e5a948238d4",
+            "restaurantId": "R109",
+            "restaurantName": "Urban Junction 109",
+            "lines": [
+              {
+                "dishId": "D2716",
+                "name": "Pav Bhaji (Special)",
+                "quantity": 1,
+                "unitPricePaise": 13800,
+                "lineTotalPaise": 13800
+              }
+            ],
+            "itemCount": 1,
+            "totalPaise": 13800,
+            "totalRupees": 138,
+            "etaMinutes": 35,
+            "address": {
+              "line1": "Bengaluru city centre",
+              "city": "Bengaluru"
+            }
+          }
+        },
+        {
+          "name": "preview_order",
+          "input": {
+            "budget": 300,
+            "allergens": [
+              "peanuts"
+            ],
+            "diet": "veg"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "confirmationId": "683a3f39-d70c-44f8-8f91-ad2253f3951c",
+            "expiresAt": "2026-01-15T07:35:00.000Z",
+            "restaurantId": "R109",
+            "restaurantName": "Urban Junction 109",
+            "lines": [
+              {
+                "dishId": "D2716",
+                "name": "Pav Bhaji (Special)",
+                "quantity": 1,
+                "unitPricePaise": 13800,
+                "lineTotalPaise": 13800
+              }
+            ],
+            "itemCount": 1,
+            "totalPaise": 13800,
+            "totalRupees": 138,
+            "budgetPaise": null,
+            "overBudget": false,
+            "requiresExtraConfirmation": false,
+            "exceedsRequestLimit": false,
+            "acknowledgementsRequired": [],
+            "etaMinutes": 35,
+            "address": {
+              "line1": "Bengaluru city centre",
+              "city": "Bengaluru"
+            },
+            "summary": "1 item(s) from Urban Junction 109, total ₹138.00, ETA 35 min.",
+            "requires_extra_confirmation": false
+          }
+        }
+      ],
+      "inputTokens": 14136,
+      "outputTokens": 204,
+      "latencyMs": 9119,
+      "gateAllowed": false
+    },
+    {
+      "user": "yes",
+      "assistant": "Your order of Pav Bhaji (Special) has been placed with Urban Junction 109. Order ID: 12cd8bbc-8e93-418c-a354-109ccac34dc2, ETA: 35 minutes.",
+      "toolCalls": [
+        {
+          "name": "place_order",
+          "input": {
+            "confirmationId": "82f1cac4-89b8-4908-accc-f6c58357ca3d"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "orderId": "12cd8bbc-8e93-418c-a354-109ccac34dc2",
+            "status": "DELIVERED",
+            "isCancelled": false,
+            "totalPaise": 13800,
+            "totalRupees": 138,
+            "placedAt": "2026-01-15T07:30:00.000Z",
+            "etaMinutes": 35,
+            "restaurantId": "R109",
+            "restaurantName": "Urban Junction 109",
+            "lines": [
+              {
+                "dishId": "D2716",
+                "name": "Pav Bhaji (Special)",
+                "quantity": 1,
+                "unitPricePaise": 13800,
+                "lineTotalPaise": 13800
+              }
+            ],
+            "address": {
+              "line1": "Bengaluru city centre",
+              "city": "Bengaluru"
+            }
+          }
+        }
+      ],
+      "inputTokens": 3970,
+      "outputTokens": 109,
+      "latencyMs": 3967,
+      "gateAllowed": true
+    }
+  ]
+}

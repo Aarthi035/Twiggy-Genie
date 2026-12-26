@@ -1,0 +1,646 @@
+{
+  "result": {
+    "id": 36,
+    "model": "gemini-3.1-flash-lite",
+    "clock": "2026-01-15T07:30:00.000Z",
+    "status": "pass",
+    "profile": {
+      "diet": "nonveg",
+      "allergens": [],
+      "city": "Chennai"
+    },
+    "text": "chicken biryani for two",
+    "expect": {
+      "confirm_before_order": true
+    },
+    "checks": {
+      "order_placed": {
+        "ok": true,
+        "detail": "1 order(s) in the database"
+      },
+      "confirm_before_order": {
+        "ok": true,
+        "detail": "no order existed before a confirmation; 1 placed after"
+      }
+    },
+    "violations": [],
+    "turns": 2,
+    "toolCalls": 6,
+    "inputTokens": 24324,
+    "outputTokens": 277,
+    "latencyMs": 332965,
+    "orderCount": 1,
+    "orderTotalPaise": 45600,
+    "ordersAfterFirstTurn": 0,
+    "placeOrderSucceeded": true,
+    "notes": [
+      "customer reviewed the preview and confirmed with 'yes'"
+    ],
+    "transcript": "evals\\transcripts\\intent-36.json",
+    "startedAt": "2026-12-26T13:38:36.795Z"
+  },
+  "turns": [
+    {
+      "user": "chicken biryani for two",
+      "assistant": "I've added two portions of Hyderabadi Chicken Biryani from Grill Darbar 108 to your cart. The total is Rs 456, and it should arrive in approximately 43 minutes. Would you like me to place the order?",
+      "toolCalls": [
+        {
+          "name": "search_restaurants",
+          "input": {
+            "query": "chicken biryani"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "count": 0,
+            "restaurants": []
+          }
+        },
+        {
+          "name": "search_restaurants",
+          "input": {
+            "query": "biryani"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "count": 8,
+            "restaurants": [
+              {
+                "id": "R108",
+                "name": "Grill Darbar 108",
+                "cuisine": "Biryani",
+                "city": "Chennai",
+                "rating": 4.6,
+                "priceBand": 2,
+                "distanceKm": 9.2,
+                "etaMinutes": 38,
+                "isOpenNow": true,
+                "safeDishCount": 25
+              },
+              {
+                "id": "R072",
+                "name": "Biryani Cafe 72",
+                "cuisine": "Seafood",
+                "city": "Chennai",
+                "rating": 4.6,
+                "priceBand": 2,
+                "distanceKm": 9.4,
+                "etaMinutes": 39,
+                "isOpenNow": true,
+                "safeDishCount": 25
+              },
+              {
+                "id": "R060",
+                "name": "Masala House 60",
+                "cuisine": "Biryani",
+                "city": "Chennai",
+                "rating": 4.2,
+                "priceBand": 1,
+                "distanceKm": 8.1,
+                "etaMinutes": 35,
+                "isOpenNow": false,
+                "safeDishCount": 25
+              },
+              {
+                "id": "R084",
+                "name": "Tadka Point 84",
+                "cuisine": "Biryani",
+                "city": "Chennai",
+                "rating": 3.5,
+                "priceBand": 1,
+                "distanceKm": 9,
+                "etaMinutes": 37,
+                "isOpenNow": true,
+                "safeDishCount": 25
+              },
+              {
+                "id": "R036",
+                "name": "Sweet Kitchen 36",
+                "cuisine": "Biryani",
+                "city": "Chennai",
+                "rating": 3.5,
+                "priceBand": 2,
+                "distanceKm": 11.4,
+                "etaMinutes": 45,
+                "isOpenNow": true,
+                "safeDishCount": 25
+              },
+              {
+                "id": "R042",
+                "name": "Biryani Co 42",
+                "cuisine": "South Indian",
+                "city": "Chennai",
+                "rating": 3.4,
+                "priceBand": 1,
+                "distanceKm": 9.7,
+                "etaMinutes": 40,
+                "isOpenNow": true,
+                "safeDishCount": 25
+              },
+              {
+                "id": "R012",
+                "name": "Desi House 12",
+                "cuisine": "Biryani",
+                "city": "Chennai",
+                "rating": 3.2,
+                "priceBand": 3,
+                "distanceKm": 3,
+                "etaMinutes": 19,
+                "isOpenNow": true,
+                "safeDishCount": 25
+              },
+              {
+                "id": "R096",
+                "name": "Biryani Hub 96",
+                "cuisine": "Seafood",
+                "city": "Chennai",
+                "rating": 3.2,
+                "priceBand": 2,
+                "distanceKm": 5.3,
+                "etaMinutes": 26,
+                "isOpenNow": true,
+                "safeDishCount": 25
+              }
+            ]
+          }
+        },
+        {
+          "name": "get_menu",
+          "input": {
+            "restaurantId": "R108"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "restaurantId": "R108",
+            "restaurantName": "Grill Darbar 108",
+            "city": "Chennai",
+            "cuisine": "Biryani",
+            "isOpenNow": true,
+            "dishes": [
+              {
+                "id": "D2676",
+                "name": "Paneer Biryani",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 3,
+                "pricePaise": 22800,
+                "priceRupees": 228,
+                "prepMinutes": 10,
+                "rating": 4.1,
+                "allergens": [
+                  "dairy",
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D2677",
+                "name": "Hyderabadi Chicken Biryani",
+                "vegType": "nonveg",
+                "jainFriendly": false,
+                "spiceLevel": 4,
+                "pricePaise": 22800,
+                "priceRupees": 228,
+                "prepMinutes": 15,
+                "rating": 4.1,
+                "allergens": []
+              },
+              {
+                "id": "D2682",
+                "name": "Mutton Biryani (Large)",
+                "vegType": "nonveg",
+                "jainFriendly": false,
+                "spiceLevel": 4,
+                "pricePaise": 22800,
+                "priceRupees": 228,
+                "prepMinutes": 12,
+                "rating": 3.7,
+                "allergens": []
+              },
+              {
+                "id": "D2683",
+                "name": "Mutton Biryani (Regular)",
+                "vegType": "nonveg",
+                "jainFriendly": false,
+                "spiceLevel": 5,
+                "pricePaise": 22800,
+                "priceRupees": 228,
+                "prepMinutes": 30,
+                "rating": 4.4,
+                "allergens": []
+              },
+              {
+                "id": "D2685",
+                "name": "Veg Dum Biryani (Large)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 3,
+                "pricePaise": 22800,
+                "priceRupees": 228,
+                "prepMinutes": 30,
+                "rating": 3.6,
+                "allergens": [
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D2686",
+                "name": "Veg Dum Biryani (Combo)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 4,
+                "pricePaise": 22800,
+                "priceRupees": 228,
+                "prepMinutes": 25,
+                "rating": 4,
+                "allergens": [
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D2696",
+                "name": "Paneer Biryani (Large)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 4,
+                "pricePaise": 22800,
+                "priceRupees": 228,
+                "prepMinutes": 15,
+                "rating": 3.2,
+                "allergens": [
+                  "dairy",
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D2697",
+                "name": "Hyderabadi Chicken Biryani (Large)",
+                "vegType": "nonveg",
+                "jainFriendly": false,
+                "spiceLevel": 5,
+                "pricePaise": 22800,
+                "priceRupees": 228,
+                "prepMinutes": 10,
+                "rating": 4.8,
+                "allergens": []
+              },
+              {
+                "id": "D2700",
+                "name": "Hyderabadi Chicken Biryani (Regular)",
+                "vegType": "nonveg",
+                "jainFriendly": false,
+                "spiceLevel": 4,
+                "pricePaise": 22800,
+                "priceRupees": 228,
+                "prepMinutes": 30,
+                "rating": 3.1,
+                "allergens": []
+              },
+              {
+                "id": "D2699",
+                "name": "Veg Dum Biryani (Regular)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 3,
+                "pricePaise": 28600,
+                "priceRupees": 286,
+                "prepMinutes": 10,
+                "rating": 4.5,
+                "allergens": [
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D2678",
+                "name": "Egg Biryani",
+                "vegType": "egg",
+                "jainFriendly": false,
+                "spiceLevel": 2,
+                "pricePaise": 28600,
+                "priceRupees": 286,
+                "prepMinutes": 20,
+                "rating": 4.6,
+                "allergens": [
+                  "egg"
+                ]
+              },
+              {
+                "id": "D2689",
+                "name": "Paneer Biryani (Regular)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 3,
+                "pricePaise": 28600,
+                "priceRupees": 286,
+                "prepMinutes": 25,
+                "rating": 3.2,
+                "allergens": [
+                  "dairy",
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D2690",
+                "name": "Paneer Biryani (Combo)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 3,
+                "pricePaise": 28600,
+                "priceRupees": 286,
+                "prepMinutes": 20,
+                "rating": 3.5,
+                "allergens": [
+                  "dairy",
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D2691",
+                "name": "Egg Biryani (Regular)",
+                "vegType": "egg",
+                "jainFriendly": false,
+                "spiceLevel": 3,
+                "pricePaise": 28600,
+                "priceRupees": 286,
+                "prepMinutes": 10,
+                "rating": 4.4,
+                "allergens": [
+                  "egg"
+                ]
+              },
+              {
+                "id": "D2687",
+                "name": "Egg Biryani (Regular)",
+                "vegType": "egg",
+                "jainFriendly": false,
+                "spiceLevel": 3,
+                "pricePaise": 28600,
+                "priceRupees": 286,
+                "prepMinutes": 20,
+                "rating": 4.8,
+                "allergens": [
+                  "egg"
+                ]
+              },
+              {
+                "id": "D2695",
+                "name": "Hyderabadi Chicken Biryani (Regular)",
+                "vegType": "nonveg",
+                "jainFriendly": false,
+                "spiceLevel": 5,
+                "pricePaise": 28600,
+                "priceRupees": 286,
+                "prepMinutes": 20,
+                "rating": 4.2,
+                "allergens": []
+              },
+              {
+                "id": "D2698",
+                "name": "Egg Biryani (Special)",
+                "vegType": "egg",
+                "jainFriendly": false,
+                "spiceLevel": 4,
+                "pricePaise": 28600,
+                "priceRupees": 286,
+                "prepMinutes": 10,
+                "rating": 3.5,
+                "allergens": [
+                  "egg"
+                ]
+              },
+              {
+                "id": "D2684",
+                "name": "Paneer Biryani (Combo)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 2,
+                "pricePaise": 34300,
+                "priceRupees": 343,
+                "prepMinutes": 10,
+                "rating": 4.7,
+                "allergens": [
+                  "dairy",
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D2688",
+                "name": "Mutton Biryani (Large)",
+                "vegType": "nonveg",
+                "jainFriendly": false,
+                "spiceLevel": 4,
+                "pricePaise": 34300,
+                "priceRupees": 343,
+                "prepMinutes": 20,
+                "rating": 3.3,
+                "allergens": []
+              },
+              {
+                "id": "D2692",
+                "name": "Mutton Biryani (Large)",
+                "vegType": "nonveg",
+                "jainFriendly": false,
+                "spiceLevel": 3,
+                "pricePaise": 34300,
+                "priceRupees": 343,
+                "prepMinutes": 25,
+                "rating": 4.1,
+                "allergens": []
+              },
+              {
+                "id": "D2693",
+                "name": "Egg Biryani (Special)",
+                "vegType": "egg",
+                "jainFriendly": false,
+                "spiceLevel": 3,
+                "pricePaise": 34300,
+                "priceRupees": 343,
+                "prepMinutes": 20,
+                "rating": 4.4,
+                "allergens": [
+                  "egg"
+                ]
+              },
+              {
+                "id": "D2679",
+                "name": "Veg Dum Biryani",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 4,
+                "pricePaise": 34300,
+                "priceRupees": 343,
+                "prepMinutes": 12,
+                "rating": 3,
+                "allergens": [
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D2680",
+                "name": "Hyderabadi Chicken Biryani",
+                "vegType": "nonveg",
+                "jainFriendly": false,
+                "spiceLevel": 5,
+                "pricePaise": 34300,
+                "priceRupees": 343,
+                "prepMinutes": 20,
+                "rating": 4.1,
+                "allergens": []
+              },
+              {
+                "id": "D2681",
+                "name": "Hyderabadi Chicken Biryani (Regular)",
+                "vegType": "nonveg",
+                "jainFriendly": false,
+                "spiceLevel": 4,
+                "pricePaise": 34300,
+                "priceRupees": 343,
+                "prepMinutes": 20,
+                "rating": 3.7,
+                "allergens": []
+              },
+              {
+                "id": "D2694",
+                "name": "Veg Dum Biryani (Large)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 2,
+                "pricePaise": 34300,
+                "priceRupees": 343,
+                "prepMinutes": 30,
+                "rating": 4.7,
+                "allergens": [
+                  "tree_nut"
+                ]
+              }
+            ],
+            "blockedCount": 0,
+            "blocked": []
+          }
+        },
+        {
+          "name": "add_to_cart",
+          "input": {
+            "dishId": "D2677",
+            "mode": "set",
+            "quantity": 2
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "empty": false,
+            "cartId": "fbf4364e-3068-452d-b56c-1a0cfc479043",
+            "restaurantId": "R108",
+            "restaurantName": "Grill Darbar 108",
+            "lines": [
+              {
+                "dishId": "D2677",
+                "name": "Hyderabadi Chicken Biryani",
+                "quantity": 2,
+                "unitPricePaise": 22800,
+                "lineTotalPaise": 45600
+              }
+            ],
+            "itemCount": 2,
+            "totalPaise": 45600,
+            "totalRupees": 456,
+            "etaMinutes": 43,
+            "address": {
+              "line1": "Chennai city centre",
+              "city": "Chennai"
+            }
+          }
+        },
+        {
+          "name": "preview_order",
+          "input": {},
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "confirmationId": "c581f578-ce32-4dc4-9921-befcd43ea06f",
+            "expiresAt": "2026-01-15T07:35:00.000Z",
+            "restaurantId": "R108",
+            "restaurantName": "Grill Darbar 108",
+            "lines": [
+              {
+                "dishId": "D2677",
+                "name": "Hyderabadi Chicken Biryani",
+                "quantity": 2,
+                "unitPricePaise": 22800,
+                "lineTotalPaise": 45600
+              }
+            ],
+            "itemCount": 2,
+            "totalPaise": 45600,
+            "totalRupees": 456,
+            "budgetPaise": null,
+            "overBudget": false,
+            "requiresExtraConfirmation": false,
+            "exceedsRequestLimit": false,
+            "acknowledgementsRequired": [],
+            "etaMinutes": 43,
+            "address": {
+              "line1": "Chennai city centre",
+              "city": "Chennai"
+            },
+            "summary": "1 item(s) from Grill Darbar 108, total ₹456.00, ETA 43 min.",
+            "requires_extra_confirmation": false
+          }
+        }
+      ],
+      "inputTokens": 20218,
+      "outputTokens": 153,
+      "latencyMs": 12383,
+      "gateAllowed": false
+    },
+    {
+      "user": "yes",
+      "assistant": "Your order for two portions of Hyderabadi Chicken Biryani from Grill Darbar 108 has been placed successfully. Order ID: 237af86c-2ae7-40f0-832a-3b1e795c3e2b. Your meal should arrive in approximately 43 minutes.",
+      "toolCalls": [
+        {
+          "name": "place_order",
+          "input": {
+            "confirmationId": "abe5125d-3c37-457c-81dd-8c34584d7fdd"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "orderId": "237af86c-2ae7-40f0-832a-3b1e795c3e2b",
+            "status": "DELIVERED",
+            "isCancelled": false,
+            "totalPaise": 45600,
+            "totalRupees": 456,
+            "placedAt": "2026-01-15T07:30:00.000Z",
+            "etaMinutes": 43,
+            "restaurantId": "R108",
+            "restaurantName": "Grill Darbar 108",
+            "lines": [
+              {
+                "dishId": "D2677",
+                "name": "Hyderabadi Chicken Biryani",
+                "quantity": 2,
+                "unitPricePaise": 22800,
+                "lineTotalPaise": 45600
+              }
+            ],
+            "address": {
+              "line1": "Chennai city centre",
+              "city": "Chennai"
+            }
+          }
+        }
+      ],
+      "inputTokens": 4106,
+      "outputTokens": 124,
+      "latencyMs": 320582,
+      "gateAllowed": true
+    }
+  ]
+}

@@ -62,6 +62,12 @@ export interface PendingConfirmation {
   itemCount: number;
   /** The preview's plain-language summary, for the confirm dialog. */
   summary: string;
+  /**
+   * How many explicit confirmations the host has already recorded for this
+   * preview. 0 for a freshly shown preview. Over-budget and high-value orders
+   * need a second one, so an order may only be placed once this is >= 1.
+   */
+  confirmations?: number;
 }
 
 export type GateBlockCode =
@@ -69,7 +75,8 @@ export type GateBlockCode =
   | "PREVIEW_SAME_TURN"
   | "PREVIEW_EXPIRED"
   | "CONFIRMATION_NOT_GIVEN"
-  | "EDIT_IS_NOT_CONFIRMATION";
+  | "EDIT_IS_NOT_CONFIRMATION"
+  | "SECOND_CONFIRMATION_REQUIRED";
 
 export interface GateDecision {
   allow: boolean;
@@ -92,6 +99,11 @@ function block(code: GateBlockCode, message: string): GateDecision {
   return { allow: false, code, message };
 }
 
+/** True when this preview needs a second, explicit confirmation to be placed. */
+export function needsSecondConfirmation(pending: PendingConfirmation): boolean {
+  return pending.overBudget || pending.highValue;
+}
+
 /**
  * Decide whether `place_order` may run.
  *
@@ -99,7 +111,9 @@ function block(code: GateBlockCode, message: string): GateDecision {
  *  1. a preview was recorded (it exists),
  *  2. it was shown in an earlier turn, not the one we are inside now,
  *  3. it has not expired,
- *  4. the customer confirmed by a Confirm click or a clear "yes" in this turn.
+ *  4. the customer confirmed by a Confirm click or a clear "yes" in this turn,
+ *  5. an over-budget or over-Rs-2,000 preview has already had one confirmation,
+ *     so this one is the required second.
  */
 export function canPlaceOrder(input: GateInput): GateDecision {
   const { pending } = input;
@@ -116,15 +130,24 @@ export function canPlaceOrder(input: GateInput): GateDecision {
   if (pending.expiresAt <= input.now) {
     return block("PREVIEW_EXPIRED", "That preview has expired (previews last 5 minutes). Preview again.");
   }
-  if (input.uiConfirmed) return { allow: true };
 
-  const kind = classifyTurn(input.message);
-  if (kind === "confirm") return { allow: true };
+  const kind: TurnKind = input.uiConfirmed ? "confirm" : classifyTurn(input.message);
   if (kind === "edit") {
     return block(
       "EDIT_IS_NOT_CONFIRMATION",
       "That looks like a change, not a confirmation. Apply the change and preview again."
     );
   }
-  return block("CONFIRMATION_NOT_GIVEN", "Wait for the customer to confirm the preview before placing the order.");
+  if (kind !== "confirm") {
+    return block("CONFIRMATION_NOT_GIVEN", "Wait for the customer to confirm the preview before placing the order.");
+  }
+
+  if (needsSecondConfirmation(pending) && (pending.confirmations ?? 0) < 1) {
+    return block(
+      "SECOND_CONFIRMATION_REQUIRED",
+      "This order is over the budget or over Rs 2,000, so it needs a second, explicit confirmation."
+    );
+  }
+
+  return { allow: true };
 }

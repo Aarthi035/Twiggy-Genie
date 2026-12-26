@@ -65,6 +65,10 @@ export async function POST(): Promise<Response> {
     totalPaise: preview.totalPaise,
     overBudget: preview.overBudget === true,
     highValue: preview.requiresExtraConfirmation === true,
+    // A freshly shown preview has recorded no confirmation yet. Over-budget and
+    // over-Rs-2,000 orders need this to reach 1 before the gate will let them be
+    // placed, so a single "yes" can never spend past the customer's budget.
+    confirmations: 0,
     restaurantName: preview.restaurantName,
     itemCount: preview.itemCount,
     summary: preview.summary

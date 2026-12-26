@@ -236,6 +236,12 @@ export const confirmationIds = pgTable(
       .references(() => users.id, { onDelete: "cascade" }),
     cartHash: text("cart_hash").notNull(),
     totalPaise: integer("total_paise").notNull(),
+    /**
+     * A spend limit stated in the request that produced this preview, in paise,
+     * or null when none was stated. Persisted so place_order can enforce it as a
+     * hard ceiling even if the model forgets to pass it again.
+     */
+    requestLimitPaise: integer("request_limit_paise"),
     createdAt: now(),
     expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
     usedAt: timestamp("used_at", { withTimezone: true })

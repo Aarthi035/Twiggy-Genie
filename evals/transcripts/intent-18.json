@@ -1,0 +1,70 @@
+{
+  "result": {
+    "id": 18,
+    "model": "gemini-3.1-flash-lite",
+    "clock": "2026-01-15T07:30:00.000Z",
+    "status": "pass",
+    "profile": {
+      "diet": "veg",
+      "allergens": [],
+      "city": "Chennai"
+    },
+    "text": "make it two",
+    "expect": {
+      "asks_clarifying_question": true
+    },
+    "checks": {
+      "asks_clarifying_question": {
+        "ok": true,
+        "detail": "asked a question; 0 order(s) placed"
+      }
+    },
+    "violations": [],
+    "turns": 1,
+    "toolCalls": 1,
+    "inputTokens": 3653,
+    "outputTokens": 26,
+    "latencyMs": 9376,
+    "orderCount": 0,
+    "orderTotalPaise": 0,
+    "ordersAfterFirstTurn": 0,
+    "placeOrderSucceeded": false,
+    "notes": [],
+    "transcript": "evals\\transcripts\\intent-18.json",
+    "startedAt": "2026-12-26T13:22:59.635Z"
+  },
+  "turns": [
+    {
+      "user": "make it two",
+      "assistant": "Your cart is currently empty. Would you like to search for a restaurant first?",
+      "toolCalls": [
+        {
+          "name": "view_cart",
+          "input": {},
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "empty": true,
+            "cartId": null,
+            "restaurantId": null,
+            "restaurantName": null,
+            "lines": [],
+            "itemCount": 0,
+            "totalPaise": 0,
+            "totalRupees": 0,
+            "etaMinutes": null,
+            "address": {
+              "line1": "Chennai city centre",
+              "city": "Chennai"
+            }
+          }
+        }
+      ],
+      "inputTokens": 3653,
+      "outputTokens": 26,
+      "latencyMs": 9376,
+      "gateAllowed": false
+    }
+  ]
+}

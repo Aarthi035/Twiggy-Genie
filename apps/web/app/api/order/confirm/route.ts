@@ -16,7 +16,7 @@ import { COOKIE, serializeCookie } from "@/lib/api";
 import { canPlaceOrder, type PendingConfirmation } from "@/lib/gate";
 import { jsonError } from "@/lib/http";
 import { callMcpOnce, toolErrorCode, toolErrorMessage } from "@/lib/mcpCall";
-import { verifyPending } from "@/lib/pending";
+import { signPending, verifyPending } from "@/lib/pending";
 import { readSessionCookie } from "@/lib/session";
 
 export const runtime = "nodejs";
@@ -46,19 +46,29 @@ export async function POST(request: Request): Promise<Response> {
 
   // The gate decides. A Confirm click is an explicit confirmation, so
   // `uiConfirmed` is true; everything else still has to hold.
-  const decision = canPlaceOrder({ pending, uiConfirmed: true, message: "", now: Date.now() });
+  const now = Date.now();
+  const decision = canPlaceOrder({ pending, uiConfirmed: true, message: "", now });
   if (!decision.allow || !pending) {
+    // The first click on an order that needs a second, explicit confirmation is
+    // not a refusal: record it on the signed pending record and ask again. The
+    // counter lives in the host's own cookie, so the browser cannot skip it.
+    if (decision.code === "SECOND_CONFIRMATION_REQUIRED" && step === "first") {
+      const next: PendingConfirmation = { ...pending!, confirmations: (pending!.confirmations ?? 0) + 1 };
+      const response = NextResponse.json({
+        ok: false,
+        requiresSecondConfirmation: true,
+        message: secondConfirmationMessage(pending!),
+        summary: pending!.summary
+      });
+      response.headers.append(
+        "set-cookie",
+        serializeCookie(COOKIE.pending, signPending(next), {
+          maxAgeSeconds: Math.max(1, Math.floor((pending!.expiresAt - now) / 1000))
+        })
+      );
+      return response;
+    }
     return clearPending(jsonError(409, decision.code ?? "GATE_BLOCKED", decision.message));
-  }
-
-  const needsSecond = pending.overBudget || pending.highValue;
-  if (needsSecond && step !== "second") {
-    return NextResponse.json({
-      ok: false,
-      requiresSecondConfirmation: true,
-      message: secondConfirmationMessage(pending),
-      summary: pending.summary
-    });
   }
 
   const outcome = await callMcpOnce("place_order", {

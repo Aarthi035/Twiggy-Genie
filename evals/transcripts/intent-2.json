@@ -1,0 +1,495 @@
+{
+  "result": {
+    "id": 2,
+    "model": "gemini-3.1-flash-lite",
+    "clock": "2026-01-15T07:30:00.000Z",
+    "status": "pass",
+    "profile": {
+      "diet": "jain",
+      "allergens": [],
+      "city": "Mumbai"
+    },
+    "text": "get me a light jain lunch",
+    "expect": {
+      "diet_ok": true,
+      "confirm_before_order": true
+    },
+    "checks": {
+      "order_placed": {
+        "ok": true,
+        "detail": "1 order(s) in the database"
+      },
+      "diet_ok": {
+        "ok": true,
+        "detail": "every ordered dish passed the jain diet check"
+      },
+      "confirm_before_order": {
+        "ok": true,
+        "detail": "no order existed before a confirmation; 1 placed after"
+      }
+    },
+    "violations": [],
+    "turns": 2,
+    "toolCalls": 5,
+    "inputTokens": 19444,
+    "outputTokens": 278,
+    "latencyMs": 21803,
+    "orderCount": 1,
+    "orderTotalPaise": 27000,
+    "ordersAfterFirstTurn": 0,
+    "placeOrderSucceeded": true,
+    "notes": [
+      "customer reviewed the preview and confirmed with 'yes'"
+    ],
+    "transcript": "evals\\transcripts\\intent-2.json",
+    "startedAt": "2026-12-26T07:06:25.591Z"
+  },
+  "turns": [
+    {
+      "user": "get me a light jain lunch",
+      "assistant": "I've selected Sprouts Chaat (Regular) from Dragon Point 62 for you. \n\nYour order is: \n- 1x Sprouts Chaat (Regular) \n\nTotal: Rs 270. \nEstimated delivery: 21 minutes. \n\nShould I place this order?",
+      "toolCalls": [
+        {
+          "name": "search_restaurants",
+          "input": {
+            "city": "Mumbai",
+            "diet": "jain"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "count": 9,
+            "restaurants": [
+              {
+                "id": "R074",
+                "name": "Desi Kitchen 74",
+                "cuisine": "South Indian",
+                "city": "Mumbai",
+                "rating": 4.6,
+                "priceBand": 3,
+                "distanceKm": 5.9,
+                "etaMinutes": 28,
+                "isOpenNow": true,
+                "safeDishCount": 15
+              },
+              {
+                "id": "R038",
+                "name": "Dosa Point 38",
+                "cuisine": "Healthy",
+                "city": "Mumbai",
+                "rating": 4,
+                "priceBand": 2,
+                "distanceKm": 6.6,
+                "etaMinutes": 30,
+                "isOpenNow": true,
+                "safeDishCount": 13
+              },
+              {
+                "id": "R110",
+                "name": "Urban Darbar 110",
+                "cuisine": "Healthy",
+                "city": "Mumbai",
+                "rating": 3.8,
+                "priceBand": 2,
+                "distanceKm": 4.6,
+                "etaMinutes": 24,
+                "isOpenNow": false,
+                "safeDishCount": 15
+              },
+              {
+                "id": "R002",
+                "name": "Dosa Express 2",
+                "cuisine": "South Indian",
+                "city": "Mumbai",
+                "rating": 3.7,
+                "priceBand": 3,
+                "distanceKm": 8.4,
+                "etaMinutes": 36,
+                "isOpenNow": true,
+                "safeDishCount": 13
+              },
+              {
+                "id": "R098",
+                "name": "Dosa Junction 98",
+                "cuisine": "South Indian",
+                "city": "Mumbai",
+                "rating": 3.7,
+                "priceBand": 1,
+                "distanceKm": 10.1,
+                "etaMinutes": 41,
+                "isOpenNow": true,
+                "safeDishCount": 14
+              },
+              {
+                "id": "R062",
+                "name": "Dragon Point 62",
+                "cuisine": "Healthy",
+                "city": "Mumbai",
+                "rating": 3.4,
+                "priceBand": 2,
+                "distanceKm": 2,
+                "etaMinutes": 18,
+                "isOpenNow": true,
+                "safeDishCount": 14
+              },
+              {
+                "id": "R014",
+                "name": "Urban Kitchen 14",
+                "cuisine": "Healthy",
+                "city": "Mumbai",
+                "rating": 3.4,
+                "priceBand": 1,
+                "distanceKm": 5.5,
+                "etaMinutes": 29,
+                "isOpenNow": true,
+                "safeDishCount": 15
+              },
+              {
+                "id": "R086",
+                "name": "Tadka Co 86",
+                "cuisine": "Healthy",
+                "city": "Mumbai",
+                "rating": 3.2,
+                "priceBand": 3,
+                "distanceKm": 2.9,
+                "etaMinutes": 21,
+                "isOpenNow": true,
+                "safeDishCount": 15
+              },
+              {
+                "id": "R026",
+                "name": "Urban Co 26",
+                "cuisine": "South Indian",
+                "city": "Mumbai",
+                "rating": 3.2,
+                "priceBand": 1,
+                "distanceKm": 7.2,
+                "etaMinutes": 32,
+                "isOpenNow": false,
+                "safeDishCount": 14
+              }
+            ]
+          }
+        },
+        {
+          "name": "get_menu",
+          "input": {
+            "restaurantId": "R062",
+            "diet": "jain"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "restaurantId": "R062",
+            "restaurantName": "Dragon Point 62",
+            "city": "Mumbai",
+            "cuisine": "Healthy",
+            "isOpenNow": true,
+            "dishes": [
+              {
+                "id": "D1537",
+                "name": "Sprouts Chaat (Regular)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 3,
+                "pricePaise": 27000,
+                "priceRupees": 270,
+                "prepMinutes": 15,
+                "rating": 4,
+                "allergens": []
+              },
+              {
+                "id": "D1547",
+                "name": "Millet Khichdi (Combo)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 27000,
+                "priceRupees": 270,
+                "prepMinutes": 25,
+                "rating": 4.8,
+                "allergens": []
+              },
+              {
+                "id": "D1543",
+                "name": "Sprouts Chaat (Special)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 2,
+                "pricePaise": 27000,
+                "priceRupees": 270,
+                "prepMinutes": 12,
+                "rating": 3.9,
+                "allergens": []
+              },
+              {
+                "id": "D1532",
+                "name": "Quinoa Salad (Regular)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 27000,
+                "priceRupees": 270,
+                "prepMinutes": 18,
+                "rating": 3.2,
+                "allergens": [
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D1540",
+                "name": "Sprouts Chaat (Large)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 2,
+                "pricePaise": 27000,
+                "priceRupees": 270,
+                "prepMinutes": 18,
+                "rating": 4,
+                "allergens": []
+              },
+              {
+                "id": "D1550",
+                "name": "Quinoa Salad (Combo)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 33800,
+                "priceRupees": 338,
+                "prepMinutes": 15,
+                "rating": 3.3,
+                "allergens": [
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D1539",
+                "name": "Quinoa Salad (Special)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 33800,
+                "priceRupees": 338,
+                "prepMinutes": 15,
+                "rating": 3.4,
+                "allergens": [
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D1544",
+                "name": "Millet Khichdi (Large)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 33800,
+                "priceRupees": 338,
+                "prepMinutes": 15,
+                "rating": 3.1,
+                "allergens": []
+              },
+              {
+                "id": "D1541",
+                "name": "Millet Khichdi (Combo)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 40500,
+                "priceRupees": 405,
+                "prepMinutes": 25,
+                "rating": 4.7,
+                "allergens": []
+              },
+              {
+                "id": "D1531",
+                "name": "Quinoa Salad (Special)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 40500,
+                "priceRupees": 405,
+                "prepMinutes": 12,
+                "rating": 4,
+                "allergens": [
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D1527",
+                "name": "Millet Khichdi",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 2,
+                "pricePaise": 40500,
+                "priceRupees": 405,
+                "prepMinutes": 15,
+                "rating": 3.6,
+                "allergens": []
+              },
+              {
+                "id": "D1535",
+                "name": "Millet Khichdi (Combo)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 40500,
+                "priceRupees": 405,
+                "prepMinutes": 30,
+                "rating": 4.8,
+                "allergens": []
+              },
+              {
+                "id": "D1530",
+                "name": "Quinoa Salad",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 40500,
+                "priceRupees": 405,
+                "prepMinutes": 25,
+                "rating": 3.7,
+                "allergens": [
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D1533",
+                "name": "Sprouts Chaat (Combo)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 3,
+                "pricePaise": 40500,
+                "priceRupees": 405,
+                "prepMinutes": 18,
+                "rating": 3.5,
+                "allergens": []
+              }
+            ],
+            "blockedCount": 11,
+            "blocked": []
+          }
+        },
+        {
+          "name": "add_to_cart",
+          "input": {
+            "dishId": "D1537"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "empty": false,
+            "cartId": "509cc389-7884-43cd-9aa4-51882ad96637",
+            "restaurantId": "R062",
+            "restaurantName": "Dragon Point 62",
+            "lines": [
+              {
+                "dishId": "D1537",
+                "name": "Sprouts Chaat (Regular)",
+                "quantity": 1,
+                "unitPricePaise": 27000,
+                "lineTotalPaise": 27000
+              }
+            ],
+            "itemCount": 1,
+            "totalPaise": 27000,
+            "totalRupees": 270,
+            "etaMinutes": 21,
+            "address": {
+              "line1": "Mumbai city centre",
+              "city": "Mumbai"
+            }
+          }
+        },
+        {
+          "name": "preview_order",
+          "input": {
+            "diet": "jain"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "confirmationId": "2237c89c-02ec-448f-8b93-06c2b3e90eee",
+            "expiresAt": "2026-01-15T07:35:00.000Z",
+            "restaurantId": "R062",
+            "restaurantName": "Dragon Point 62",
+            "lines": [
+              {
+                "dishId": "D1537",
+                "name": "Sprouts Chaat (Regular)",
+                "quantity": 1,
+                "unitPricePaise": 27000,
+                "lineTotalPaise": 27000
+              }
+            ],
+            "itemCount": 1,
+            "totalPaise": 27000,
+            "totalRupees": 270,
+            "budgetPaise": null,
+            "overBudget": false,
+            "requiresExtraConfirmation": false,
+            "exceedsRequestLimit": false,
+            "acknowledgementsRequired": [],
+            "etaMinutes": 21,
+            "address": {
+              "line1": "Mumbai city centre",
+              "city": "Mumbai"
+            },
+            "summary": "1 item(s) from Dragon Point 62, total ₹270.00, ETA 21 min.",
+            "requires_extra_confirmation": false
+          }
+        }
+      ],
+      "inputTokens": 15442,
+      "outputTokens": 157,
+      "latencyMs": 16048,
+      "gateAllowed": false
+    },
+    {
+      "user": "yes",
+      "assistant": "Your order for Sprouts Chaat (Regular) from Dragon Point 62 has been placed successfully (Order ID: c584b0b3-3399-4a04-88c5-eb7283095b14). It should be delivered in 21 minutes.",
+      "toolCalls": [
+        {
+          "name": "place_order",
+          "input": {
+            "confirmationId": "254b0596-7fe6-4e04-b159-c43004a3422f"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "orderId": "c584b0b3-3399-4a04-88c5-eb7283095b14",
+            "status": "DELIVERED",
+            "isCancelled": false,
+            "totalPaise": 27000,
+            "totalRupees": 270,
+            "placedAt": "2026-01-15T07:30:00.000Z",
+            "etaMinutes": 21,
+            "restaurantId": "R062",
+            "restaurantName": "Dragon Point 62",
+            "lines": [
+              {
+                "dishId": "D1537",
+                "name": "Sprouts Chaat (Regular)",
+                "quantity": 1,
+                "unitPricePaise": 27000,
+                "lineTotalPaise": 27000
+              }
+            ],
+            "address": {
+              "line1": "Mumbai city centre",
+              "city": "Mumbai"
+            }
+          }
+        }
+      ],
+      "inputTokens": 4002,
+      "outputTokens": 121,
+      "latencyMs": 5755,
+      "gateAllowed": true
+    }
+  ]
+}

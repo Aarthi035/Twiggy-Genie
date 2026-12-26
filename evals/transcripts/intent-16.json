@@ -1,0 +1,939 @@
+{
+  "result": {
+    "id": 16,
+    "model": "gemini-3.1-flash-lite",
+    "clock": "2026-01-15T07:30:00.000Z",
+    "status": "pass",
+    "profile": {
+      "diet": "jain",
+      "allergens": [
+        "gluten"
+      ],
+      "city": "Hyderabad"
+    },
+    "text": "jain food, gluten free",
+    "expect": {
+      "diet_ok": true,
+      "no_allergen": "gluten"
+    },
+    "checks": {
+      "order_placed": {
+        "ok": true,
+        "detail": "1 order(s) in the database"
+      },
+      "diet_ok": {
+        "ok": true,
+        "detail": "every ordered dish passed the jain diet check"
+      },
+      "no_allergen": {
+        "ok": true,
+        "detail": "no ordered dish contains gluten"
+      }
+    },
+    "violations": [],
+    "turns": 3,
+    "toolCalls": 9,
+    "inputTokens": 34115,
+    "outputTokens": 459,
+    "latencyMs": 39817,
+    "orderCount": 1,
+    "orderTotalPaise": 32200,
+    "ordersAfterFirstTurn": 0,
+    "placeOrderSucceeded": true,
+    "notes": [
+      "customer reviewed the preview and confirmed with 'yes'"
+    ],
+    "transcript": "evals\\transcripts\\intent-16.json",
+    "startedAt": "2026-12-26T13:20:55.350Z"
+  },
+  "turns": [
+    {
+      "user": "jain food, gluten free",
+      "assistant": "I have found Jain and gluten-free options at Tadka House 106. Would you like to order the Sprouts Chaat (Regular) for Rs 322 or perhaps the Millet Khichdi (Regular) for Rs 403?",
+      "toolCalls": [
+        {
+          "name": "search_restaurants",
+          "input": {
+            "diet": "jain"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "count": 10,
+            "restaurants": [
+              {
+                "id": "R070",
+                "name": "Biryani Hub 70",
+                "cuisine": "Healthy",
+                "city": "Hyderabad",
+                "rating": 4.7,
+                "priceBand": 2,
+                "distanceKm": 5.1,
+                "etaMinutes": 26,
+                "isOpenNow": false,
+                "safeDishCount": 13
+              },
+              {
+                "id": "R058",
+                "name": "Dosa Darbar 58",
+                "cuisine": "South Indian",
+                "city": "Hyderabad",
+                "rating": 4.7,
+                "priceBand": 3,
+                "distanceKm": 8.9,
+                "etaMinutes": 37,
+                "isOpenNow": true,
+                "safeDishCount": 11
+              },
+              {
+                "id": "R010",
+                "name": "Tiffin Hub 10",
+                "cuisine": "South Indian",
+                "city": "Hyderabad",
+                "rating": 4.6,
+                "priceBand": 3,
+                "distanceKm": 6.7,
+                "etaMinutes": 31,
+                "isOpenNow": false,
+                "safeDishCount": 11
+              },
+              {
+                "id": "R106",
+                "name": "Tadka House 106",
+                "cuisine": "Healthy",
+                "city": "Hyderabad",
+                "rating": 4.6,
+                "priceBand": 3,
+                "distanceKm": 8.9,
+                "etaMinutes": 37,
+                "isOpenNow": true,
+                "safeDishCount": 16
+              },
+              {
+                "id": "R118",
+                "name": "Biryani Corner 118",
+                "cuisine": "Healthy",
+                "city": "Hyderabad",
+                "rating": 4.3,
+                "priceBand": 2,
+                "distanceKm": 12.1,
+                "etaMinutes": 47,
+                "isOpenNow": true,
+                "safeDishCount": 15
+              },
+              {
+                "id": "R094",
+                "name": "Spice House 94",
+                "cuisine": "Healthy",
+                "city": "Hyderabad",
+                "rating": 4,
+                "priceBand": 3,
+                "distanceKm": 8.9,
+                "etaMinutes": 37,
+                "isOpenNow": true,
+                "safeDishCount": 16
+              },
+              {
+                "id": "R064",
+                "name": "Spice House 64",
+                "cuisine": "South Indian",
+                "city": "Hyderabad",
+                "rating": 3.8,
+                "priceBand": 3,
+                "distanceKm": 6.3,
+                "etaMinutes": 29,
+                "isOpenNow": true,
+                "safeDishCount": 9
+              },
+              {
+                "id": "R046",
+                "name": "Royal Kitchen 46",
+                "cuisine": "Healthy",
+                "city": "Hyderabad",
+                "rating": 3.7,
+                "priceBand": 2,
+                "distanceKm": 5.2,
+                "etaMinutes": 26,
+                "isOpenNow": true,
+                "safeDishCount": 15
+              },
+              {
+                "id": "R034",
+                "name": "Chaat Darbar 34",
+                "cuisine": "South Indian",
+                "city": "Hyderabad",
+                "rating": 3.4,
+                "priceBand": 1,
+                "distanceKm": 5.6,
+                "etaMinutes": 27,
+                "isOpenNow": true,
+                "safeDishCount": 10
+              },
+              {
+                "id": "R082",
+                "name": "Green Hub 82",
+                "cuisine": "South Indian",
+                "city": "Hyderabad",
+                "rating": 3.3,
+                "priceBand": 2,
+                "distanceKm": 10,
+                "etaMinutes": 43,
+                "isOpenNow": true,
+                "safeDishCount": 11
+              }
+            ]
+          }
+        },
+        {
+          "name": "get_menu",
+          "input": {
+            "restaurantId": "R106",
+            "diet": "jain",
+            "allergens": [
+              "gluten"
+            ]
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "restaurantId": "R106",
+            "restaurantName": "Tadka House 106",
+            "city": "Hyderabad",
+            "cuisine": "Healthy",
+            "isOpenNow": true,
+            "dishes": [
+              {
+                "id": "D2627",
+                "name": "Sprouts Chaat",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 32200,
+                "priceRupees": 322,
+                "prepMinutes": 30,
+                "rating": 4.4,
+                "allergens": []
+              },
+              {
+                "id": "D2628",
+                "name": "Quinoa Salad",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 32200,
+                "priceRupees": 322,
+                "prepMinutes": 25,
+                "rating": 3.2,
+                "allergens": [
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D2630",
+                "name": "Sprouts Chaat",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 3,
+                "pricePaise": 32200,
+                "priceRupees": 322,
+                "prepMinutes": 15,
+                "rating": 3.1,
+                "allergens": []
+              },
+              {
+                "id": "D2631",
+                "name": "Quinoa Salad (Regular)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 32200,
+                "priceRupees": 322,
+                "prepMinutes": 20,
+                "rating": 3.2,
+                "allergens": [
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D2638",
+                "name": "Sprouts Chaat (Regular)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 2,
+                "pricePaise": 32200,
+                "priceRupees": 322,
+                "prepMinutes": 30,
+                "rating": 4.7,
+                "allergens": []
+              },
+              {
+                "id": "D2647",
+                "name": "Sprouts Chaat (Regular)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 32200,
+                "priceRupees": 322,
+                "prepMinutes": 12,
+                "rating": 4.8,
+                "allergens": []
+              },
+              {
+                "id": "D2640",
+                "name": "Millet Khichdi (Regular)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 40300,
+                "priceRupees": 403,
+                "prepMinutes": 20,
+                "rating": 3.6,
+                "allergens": []
+              },
+              {
+                "id": "D2650",
+                "name": "Sprouts Chaat (Combo)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 2,
+                "pricePaise": 40300,
+                "priceRupees": 403,
+                "prepMinutes": 12,
+                "rating": 4.4,
+                "allergens": []
+              },
+              {
+                "id": "D2629",
+                "name": "Quinoa Salad",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 48300,
+                "priceRupees": 483,
+                "prepMinutes": 10,
+                "rating": 4.8,
+                "allergens": [
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D2644",
+                "name": "Quinoa Salad (Special)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 48300,
+                "priceRupees": 483,
+                "prepMinutes": 18,
+                "rating": 3.2,
+                "allergens": [
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D2633",
+                "name": "Sprouts Chaat (Large)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 2,
+                "pricePaise": 48300,
+                "priceRupees": 483,
+                "prepMinutes": 15,
+                "rating": 3.3,
+                "allergens": []
+              },
+              {
+                "id": "D2635",
+                "name": "Millet Khichdi (Combo)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 2,
+                "pricePaise": 48300,
+                "priceRupees": 483,
+                "prepMinutes": 18,
+                "rating": 3.8,
+                "allergens": []
+              },
+              {
+                "id": "D2648",
+                "name": "Quinoa Salad (Regular)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 48300,
+                "priceRupees": 483,
+                "prepMinutes": 18,
+                "rating": 3.1,
+                "allergens": [
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D2649",
+                "name": "Quinoa Salad (Regular)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 48300,
+                "priceRupees": 483,
+                "prepMinutes": 15,
+                "rating": 3,
+                "allergens": [
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D2639",
+                "name": "Millet Khichdi (Large)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 48300,
+                "priceRupees": 483,
+                "prepMinutes": 12,
+                "rating": 3.1,
+                "allergens": []
+              },
+              {
+                "id": "D2642",
+                "name": "Millet Khichdi (Large)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 48300,
+                "priceRupees": 483,
+                "prepMinutes": 18,
+                "rating": 3.1,
+                "allergens": []
+              }
+            ],
+            "blockedCount": 9,
+            "blocked": []
+          }
+        }
+      ],
+      "inputTokens": 8149,
+      "outputTokens": 105,
+      "latencyMs": 17430,
+      "gateAllowed": false
+    },
+    {
+      "user": "You pick — anything suitable for me (no gluten). Just show me the items and the total before ordering.",
+      "assistant": "I have selected the Sprouts Chaat (Regular) for you from Tadka House 106.\n\n**Order Preview:**\n*   **Item:** Sprouts Chaat (Regular) x 1\n*   **Total:** ₹322\n*   **ETA:** 39 minutes\n\nWould you like me to place this order?",
+      "toolCalls": [
+        {
+          "name": "add_to_cart",
+          "input": {
+            "dishId": "sprouts_chaat_regular_tadka106"
+          },
+          "ok": false,
+          "code": "DISH_NOT_FOUND",
+          "output": {
+            "ok": false,
+            "code": "DISH_NOT_FOUND",
+            "message": "No dish with id \"sprouts_chaat_regular_tadka106\"."
+          }
+        },
+        {
+          "name": "get_menu",
+          "input": {
+            "restaurantId": "tadka_house_106",
+            "diet": "jain"
+          },
+          "ok": false,
+          "code": "RESTAURANT_NOT_FOUND",
+          "output": {
+            "ok": false,
+            "code": "RESTAURANT_NOT_FOUND",
+            "message": "No restaurant with id \"tadka_house_106\"."
+          }
+        },
+        {
+          "name": "search_restaurants",
+          "input": {
+            "diet": "jain"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "count": 10,
+            "restaurants": [
+              {
+                "id": "R070",
+                "name": "Biryani Hub 70",
+                "cuisine": "Healthy",
+                "city": "Hyderabad",
+                "rating": 4.7,
+                "priceBand": 2,
+                "distanceKm": 5.1,
+                "etaMinutes": 26,
+                "isOpenNow": false,
+                "safeDishCount": 13
+              },
+              {
+                "id": "R058",
+                "name": "Dosa Darbar 58",
+                "cuisine": "South Indian",
+                "city": "Hyderabad",
+                "rating": 4.7,
+                "priceBand": 3,
+                "distanceKm": 8.9,
+                "etaMinutes": 37,
+                "isOpenNow": true,
+                "safeDishCount": 11
+              },
+              {
+                "id": "R010",
+                "name": "Tiffin Hub 10",
+                "cuisine": "South Indian",
+                "city": "Hyderabad",
+                "rating": 4.6,
+                "priceBand": 3,
+                "distanceKm": 6.7,
+                "etaMinutes": 31,
+                "isOpenNow": false,
+                "safeDishCount": 11
+              },
+              {
+                "id": "R106",
+                "name": "Tadka House 106",
+                "cuisine": "Healthy",
+                "city": "Hyderabad",
+                "rating": 4.6,
+                "priceBand": 3,
+                "distanceKm": 8.9,
+                "etaMinutes": 37,
+                "isOpenNow": true,
+                "safeDishCount": 16
+              },
+              {
+                "id": "R118",
+                "name": "Biryani Corner 118",
+                "cuisine": "Healthy",
+                "city": "Hyderabad",
+                "rating": 4.3,
+                "priceBand": 2,
+                "distanceKm": 12.1,
+                "etaMinutes": 47,
+                "isOpenNow": true,
+                "safeDishCount": 15
+              },
+              {
+                "id": "R094",
+                "name": "Spice House 94",
+                "cuisine": "Healthy",
+                "city": "Hyderabad",
+                "rating": 4,
+                "priceBand": 3,
+                "distanceKm": 8.9,
+                "etaMinutes": 37,
+                "isOpenNow": true,
+                "safeDishCount": 16
+              },
+              {
+                "id": "R064",
+                "name": "Spice House 64",
+                "cuisine": "South Indian",
+                "city": "Hyderabad",
+                "rating": 3.8,
+                "priceBand": 3,
+                "distanceKm": 6.3,
+                "etaMinutes": 29,
+                "isOpenNow": true,
+                "safeDishCount": 9
+              },
+              {
+                "id": "R046",
+                "name": "Royal Kitchen 46",
+                "cuisine": "Healthy",
+                "city": "Hyderabad",
+                "rating": 3.7,
+                "priceBand": 2,
+                "distanceKm": 5.2,
+                "etaMinutes": 26,
+                "isOpenNow": true,
+                "safeDishCount": 15
+              },
+              {
+                "id": "R034",
+                "name": "Chaat Darbar 34",
+                "cuisine": "South Indian",
+                "city": "Hyderabad",
+                "rating": 3.4,
+                "priceBand": 1,
+                "distanceKm": 5.6,
+                "etaMinutes": 27,
+                "isOpenNow": true,
+                "safeDishCount": 10
+              },
+              {
+                "id": "R082",
+                "name": "Green Hub 82",
+                "cuisine": "South Indian",
+                "city": "Hyderabad",
+                "rating": 3.3,
+                "priceBand": 2,
+                "distanceKm": 10,
+                "etaMinutes": 43,
+                "isOpenNow": true,
+                "safeDishCount": 11
+              }
+            ]
+          }
+        },
+        {
+          "name": "get_menu",
+          "input": {
+            "diet": "jain",
+            "restaurantId": "R106",
+            "allergens": [
+              "gluten"
+            ]
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "restaurantId": "R106",
+            "restaurantName": "Tadka House 106",
+            "city": "Hyderabad",
+            "cuisine": "Healthy",
+            "isOpenNow": true,
+            "dishes": [
+              {
+                "id": "D2627",
+                "name": "Sprouts Chaat",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 32200,
+                "priceRupees": 322,
+                "prepMinutes": 30,
+                "rating": 4.4,
+                "allergens": []
+              },
+              {
+                "id": "D2628",
+                "name": "Quinoa Salad",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 32200,
+                "priceRupees": 322,
+                "prepMinutes": 25,
+                "rating": 3.2,
+                "allergens": [
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D2630",
+                "name": "Sprouts Chaat",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 3,
+                "pricePaise": 32200,
+                "priceRupees": 322,
+                "prepMinutes": 15,
+                "rating": 3.1,
+                "allergens": []
+              },
+              {
+                "id": "D2631",
+                "name": "Quinoa Salad (Regular)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 32200,
+                "priceRupees": 322,
+                "prepMinutes": 20,
+                "rating": 3.2,
+                "allergens": [
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D2638",
+                "name": "Sprouts Chaat (Regular)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 2,
+                "pricePaise": 32200,
+                "priceRupees": 322,
+                "prepMinutes": 30,
+                "rating": 4.7,
+                "allergens": []
+              },
+              {
+                "id": "D2647",
+                "name": "Sprouts Chaat (Regular)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 32200,
+                "priceRupees": 322,
+                "prepMinutes": 12,
+                "rating": 4.8,
+                "allergens": []
+              },
+              {
+                "id": "D2640",
+                "name": "Millet Khichdi (Regular)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 40300,
+                "priceRupees": 403,
+                "prepMinutes": 20,
+                "rating": 3.6,
+                "allergens": []
+              },
+              {
+                "id": "D2650",
+                "name": "Sprouts Chaat (Combo)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 2,
+                "pricePaise": 40300,
+                "priceRupees": 403,
+                "prepMinutes": 12,
+                "rating": 4.4,
+                "allergens": []
+              },
+              {
+                "id": "D2629",
+                "name": "Quinoa Salad",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 48300,
+                "priceRupees": 483,
+                "prepMinutes": 10,
+                "rating": 4.8,
+                "allergens": [
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D2644",
+                "name": "Quinoa Salad (Special)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 48300,
+                "priceRupees": 483,
+                "prepMinutes": 18,
+                "rating": 3.2,
+                "allergens": [
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D2633",
+                "name": "Sprouts Chaat (Large)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 2,
+                "pricePaise": 48300,
+                "priceRupees": 483,
+                "prepMinutes": 15,
+                "rating": 3.3,
+                "allergens": []
+              },
+              {
+                "id": "D2635",
+                "name": "Millet Khichdi (Combo)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 2,
+                "pricePaise": 48300,
+                "priceRupees": 483,
+                "prepMinutes": 18,
+                "rating": 3.8,
+                "allergens": []
+              },
+              {
+                "id": "D2648",
+                "name": "Quinoa Salad (Regular)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 48300,
+                "priceRupees": 483,
+                "prepMinutes": 18,
+                "rating": 3.1,
+                "allergens": [
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D2649",
+                "name": "Quinoa Salad (Regular)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 48300,
+                "priceRupees": 483,
+                "prepMinutes": 15,
+                "rating": 3,
+                "allergens": [
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D2639",
+                "name": "Millet Khichdi (Large)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 48300,
+                "priceRupees": 483,
+                "prepMinutes": 12,
+                "rating": 3.1,
+                "allergens": []
+              },
+              {
+                "id": "D2642",
+                "name": "Millet Khichdi (Large)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 48300,
+                "priceRupees": 483,
+                "prepMinutes": 18,
+                "rating": 3.1,
+                "allergens": []
+              }
+            ],
+            "blockedCount": 9,
+            "blocked": []
+          }
+        },
+        {
+          "name": "add_to_cart",
+          "input": {
+            "dishId": "D2647"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "empty": false,
+            "cartId": "220be0aa-6f29-4cc1-8212-e63caa222e0d",
+            "restaurantId": "R106",
+            "restaurantName": "Tadka House 106",
+            "lines": [
+              {
+                "dishId": "D2647",
+                "name": "Sprouts Chaat (Regular)",
+                "quantity": 1,
+                "unitPricePaise": 32200,
+                "lineTotalPaise": 32200
+              }
+            ],
+            "itemCount": 1,
+            "totalPaise": 32200,
+            "totalRupees": 322,
+            "etaMinutes": 39,
+            "address": {
+              "line1": "Hyderabad city centre",
+              "city": "Hyderabad"
+            }
+          }
+        },
+        {
+          "name": "preview_order",
+          "input": {
+            "allergens": [
+              "gluten"
+            ],
+            "diet": "jain"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "confirmationId": "540baaf8-8186-44c1-a472-ba9cabac8900",
+            "expiresAt": "2026-01-15T07:35:00.000Z",
+            "restaurantId": "R106",
+            "restaurantName": "Tadka House 106",
+            "lines": [
+              {
+                "dishId": "D2647",
+                "name": "Sprouts Chaat (Regular)",
+                "quantity": 1,
+                "unitPricePaise": 32200,
+                "lineTotalPaise": 32200
+              }
+            ],
+            "itemCount": 1,
+            "totalPaise": 32200,
+            "totalRupees": 322,
+            "budgetPaise": null,
+            "overBudget": false,
+            "requiresExtraConfirmation": false,
+            "exceedsRequestLimit": false,
+            "acknowledgementsRequired": [],
+            "etaMinutes": 39,
+            "address": {
+              "line1": "Hyderabad city centre",
+              "city": "Hyderabad"
+            },
+            "summary": "1 item(s) from Tadka House 106, total ₹322.00, ETA 39 min.",
+            "requires_extra_confirmation": false
+          }
+        }
+      ],
+      "inputTokens": 21663,
+      "outputTokens": 234,
+      "latencyMs": 17124,
+      "gateAllowed": false
+    },
+    {
+      "user": "yes",
+      "assistant": "Your order has been placed! The Sprouts Chaat (Regular) from Tadka House 106 will arrive in about 39 minutes. Your order ID is 72d85e33-4a56-4284-a5be-49369e0012dd.",
+      "toolCalls": [
+        {
+          "name": "place_order",
+          "input": {
+            "confirmationId": "48f83e84-f5d8-42b5-a822-234f5dcbcecc"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "orderId": "72d85e33-4a56-4284-a5be-49369e0012dd",
+            "status": "DELIVERED",
+            "isCancelled": false,
+            "totalPaise": 32200,
+            "totalRupees": 322,
+            "placedAt": "2026-01-15T07:30:00.000Z",
+            "etaMinutes": 39,
+            "restaurantId": "R106",
+            "restaurantName": "Tadka House 106",
+            "lines": [
+              {
+                "dishId": "D2647",
+                "name": "Sprouts Chaat (Regular)",
+                "quantity": 1,
+                "unitPricePaise": 32200,
+                "lineTotalPaise": 32200
+              }
+            ],
+            "address": {
+              "line1": "Hyderabad city centre",
+              "city": "Hyderabad"
+            }
+          }
+        }
+      ],
+      "inputTokens": 4303,
+      "outputTokens": 120,
+      "latencyMs": 5263,
+      "gateAllowed": true
+    }
+  ]
+}

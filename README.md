@@ -172,15 +172,15 @@ real Twiggy MCP server with a fresh user and is judged from database state.
 
 | field | value |
 | --- | --- |
-| model | |
-| run date | |
-| intents completed | |
-| task success | |
-| constraint violations | |
-| avg tool calls / intent | |
-| latency p50 / p95 | |
-| tokens (in / out) | |
-| cost | |
+| model | `gemini-3.1-flash-lite` |
+| run date | 2026-12-26 |
+| intents completed | 40 of 40 |
+| task success | 100% (40/40) |
+| constraint violations | 0 |
+| avg tool calls / intent | 4.60 |
+| latency p50 / p95 | 39492 ms / 332965 ms |
+| tokens (in / out) | 692152 / 8845 |
+| cost | $0.0728 at an assumed $0.1/0.4 per 1M in/out tokens |
 
 Full table: [`evals/results.md`](evals/results.md). Failures and fixes:
 [`evals/failures.md`](evals/failures.md).

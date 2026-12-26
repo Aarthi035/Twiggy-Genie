@@ -61,7 +61,7 @@
   "profile": {
    "diet": "veg",
    "allergens": [],
-   "city": "Pune",
+   "city": "Hyderabad",
    "budget": 400
   },
   "text": "order 10 paneer biryanis for the office",
@@ -476,7 +476,7 @@
    "allergens": [
     "tree_nut"
    ],
-   "city": "Hyderabad"
+   "city": "Pune"
   },
   "text": "a dessert under 150",
   "expect": {

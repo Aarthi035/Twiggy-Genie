@@ -12,6 +12,7 @@ import { z } from "zod";
 import type { AppConfig } from "../config";
 import type { Clock } from "../clock";
 import type { Database } from "../db/client";
+import { withRetry } from "../db/retry";
 import { ok, runTool, type ToolResult, type ToolSuccess } from "./results";
 import {
   addToCart,
@@ -179,6 +180,14 @@ export function createTwiggyMcpServer(deps: McpDeps, userId: string): McpServer 
     fn: (user: UserContext) => Promise<ToolSuccess<T>>
   ): Promise<ToolResult<T>> => runTool(async () => fn(await loadUserContext(deps.db, userId)));
 
+  // Same as asUser, but retries the whole body on a transient connection drop.
+  // Only used by read-only tools: a retry can never change any state, so it is
+  // safe to repeat. Mutating tools (add_to_cart, place_order, cancel_order,
+  // preview_order) stay on `asUser` and are never retried.
+  const asUserRead = <T>(
+    fn: (user: UserContext) => Promise<ToolSuccess<T>>
+  ): Promise<ToolResult<T>> => runTool(() => withRetry(async () => fn(await loadUserContext(deps.db, userId))));
+
   server.registerTool(
     "search_restaurants",
     {
@@ -201,7 +210,7 @@ export function createTwiggyMcpServer(deps: McpDeps, userId: string): McpServer 
       annotations: { readOnlyHint: true, openWorldHint: false }
     },
     (args) =>
-      asUser(async (user) => {
+      asUserRead(async (user) => {
         const result = await searchRestaurants(services, user, {
           city: args.city,
           cuisine: args.cuisine,
@@ -242,7 +251,7 @@ export function createTwiggyMcpServer(deps: McpDeps, userId: string): McpServer 
       annotations: { readOnlyHint: true, openWorldHint: false }
     },
     (args) =>
-      asUser(async (user) => {
+      asUserRead(async (user) => {
         const result = await getMenu(services, user, {
           restaurantId: args.restaurantId,
           veg: args.veg,
@@ -300,7 +309,7 @@ export function createTwiggyMcpServer(deps: McpDeps, userId: string): McpServer 
       annotations: { readOnlyHint: true, openWorldHint: false }
     },
     () =>
-      asUser(async (user) => {
+      asUserRead(async (user) => {
         const cart = await viewCart(services, user);
         return ok(
           cart,
@@ -387,7 +396,7 @@ export function createTwiggyMcpServer(deps: McpDeps, userId: string): McpServer 
       annotations: { readOnlyHint: true, openWorldHint: false }
     },
     (args) =>
-      asUser(async (user) => {
+      asUserRead(async (user) => {
         const order = await trackOrder(services, user, args.orderId);
         return ok(order, `Order ${order.orderId} is ${order.status}.`);
       })

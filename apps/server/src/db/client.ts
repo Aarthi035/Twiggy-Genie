@@ -10,7 +10,15 @@ export interface DatabaseHandle {
 }
 
 export function createPool(connectionString: string): Pool {
-  return new Pool({ connectionString, max: 5 });
+  const pool = new Pool({ connectionString, max: 5 });
+  // A dropped idle connection makes `pg` emit 'error' on the pool. With no
+  // listener Node treats that as an unhandled error and the whole process
+  // exits. Log it and carry on: the pool discards the dead client and opens a
+  // fresh one on the next checkout, so a blip cannot take the server down.
+  pool.on("error", (error: unknown) => {
+    console.error("[db] idle client error", error instanceof Error ? error.message : error);
+  });
+  return pool;
 }
 
 export function createDatabase(connectionString: string): DatabaseHandle {

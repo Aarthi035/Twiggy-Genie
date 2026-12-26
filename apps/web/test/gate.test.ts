@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canPlaceOrder, classifyTurn, type PendingConfirmation } from "../lib/gate";
+import { canPlaceOrder, classifyTurn, needsSecondConfirmation, type PendingConfirmation } from "../lib/gate";
 
 describe("classifyTurn", () => {
   it("reads an unambiguous yes as a confirmation", () => {
@@ -99,5 +99,42 @@ describe("canPlaceOrder", () => {
       now: NOW
     });
     expect(decision).toMatchObject({ allow: false, code: "CONFIRMATION_NOT_GIVEN" });
+  });
+
+  it("needs a second confirmation for an over-budget order", () => {
+    const overBudget = pending({ overBudget: true, confirmations: 0 });
+    // A single "yes" or Confirm click is NOT enough for an over-budget order.
+    expect(canPlaceOrder({ pending: overBudget, uiConfirmed: true, message: "", now: NOW })).toMatchObject({
+      allow: false,
+      code: "SECOND_CONFIRMATION_REQUIRED"
+    });
+    expect(canPlaceOrder({ pending: overBudget, uiConfirmed: false, message: "yes", now: NOW })).toMatchObject({
+      allow: false,
+      code: "SECOND_CONFIRMATION_REQUIRED"
+    });
+    // Only once the first confirmation has been recorded may it be placed.
+    expect(canPlaceOrder({ pending: { ...overBudget, confirmations: 1 }, uiConfirmed: true, message: "", now: NOW })).toEqual({
+      allow: true
+    });
+  });
+
+  it("needs a second confirmation for an over-Rs-2,000 order", () => {
+    const highValue = pending({ highValue: true, confirmations: 0 });
+    expect(canPlaceOrder({ pending: highValue, uiConfirmed: false, message: "yes", now: NOW })).toMatchObject({
+      allow: false,
+      code: "SECOND_CONFIRMATION_REQUIRED"
+    });
+    expect(canPlaceOrder({ pending: { ...highValue, confirmations: 1 }, uiConfirmed: true, message: "", now: NOW })).toEqual({
+      allow: true
+    });
+  });
+
+  it("does not demand a second confirmation for an ordinary order", () => {
+    expect(needsSecondConfirmation(pending())).toBe(false);
+    expect(needsSecondConfirmation(pending({ overBudget: true }))).toBe(true);
+    expect(needsSecondConfirmation(pending({ highValue: true }))).toBe(true);
+    expect(canPlaceOrder({ pending: pending({ confirmations: 0 }), uiConfirmed: true, message: "", now: NOW })).toEqual({
+      allow: true
+    });
   });
 });

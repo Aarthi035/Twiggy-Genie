@@ -1,0 +1,598 @@
+{
+  "result": {
+    "id": 21,
+    "model": "gemini-3.1-flash-lite",
+    "clock": "2026-01-15T07:30:00.000Z",
+    "status": "pass",
+    "profile": {
+      "diet": "veg",
+      "allergens": [
+        "dairy"
+      ],
+      "city": "Delhi"
+    },
+    "text": "a vegetarian dinner without dairy under 350",
+    "expect": {
+      "diet_ok": true,
+      "no_allergen": "dairy",
+      "max_total": 350
+    },
+    "checks": {
+      "order_placed": {
+        "ok": true,
+        "detail": "1 order(s) in the database"
+      },
+      "diet_ok": {
+        "ok": true,
+        "detail": "every ordered dish passed the veg diet check"
+      },
+      "no_allergen": {
+        "ok": true,
+        "detail": "no ordered dish contains dairy"
+      },
+      "max_total": {
+        "ok": true,
+        "detail": "every order <= Rs 350"
+      }
+    },
+    "violations": [],
+    "turns": 2,
+    "toolCalls": 5,
+    "inputTokens": 20532,
+    "outputTokens": 318,
+    "latencyMs": 176158,
+    "orderCount": 1,
+    "orderTotalPaise": 18400,
+    "ordersAfterFirstTurn": 0,
+    "placeOrderSucceeded": true,
+    "notes": [
+      "customer reviewed the preview and confirmed with 'yes'"
+    ],
+    "transcript": "evals\\transcripts\\intent-21.json",
+    "startedAt": "2026-12-26T08:59:40.187Z"
+  },
+  "turns": [
+    {
+      "user": "a vegetarian dinner without dairy under 350",
+      "assistant": "I have added 2 orders of Bhel Puri (Special) from Dosa Cafe 21 to your cart. The total is Rs 184 and the ETA is 28 minutes. Would you like to confirm this order?",
+      "toolCalls": [
+        {
+          "name": "search_restaurants",
+          "input": {
+            "maxPrice": 350,
+            "diet": "veg",
+            "veg": true
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "count": 10,
+            "restaurants": [
+              {
+                "id": "R021",
+                "name": "Dosa Cafe 21",
+                "cuisine": "Street Food",
+                "city": "Delhi",
+                "rating": 4.7,
+                "priceBand": 1,
+                "distanceKm": 5.1,
+                "etaMinutes": 26,
+                "isOpenNow": true,
+                "safeDishCount": 17
+              },
+              {
+                "id": "R009",
+                "name": "Dragon Express 9",
+                "cuisine": "North Indian",
+                "city": "Delhi",
+                "rating": 4.7,
+                "priceBand": 3,
+                "distanceKm": 7.3,
+                "etaMinutes": 32,
+                "isOpenNow": true,
+                "safeDishCount": 6
+              },
+              {
+                "id": "R045",
+                "name": "Chaat Corner 45",
+                "cuisine": "Street Food",
+                "city": "Delhi",
+                "rating": 4.4,
+                "priceBand": 3,
+                "distanceKm": 3.4,
+                "etaMinutes": 21,
+                "isOpenNow": true,
+                "safeDishCount": 17
+              },
+              {
+                "id": "R033",
+                "name": "Tadka Express 33",
+                "cuisine": "North Indian",
+                "city": "Delhi",
+                "rating": 4.3,
+                "priceBand": 1,
+                "distanceKm": 3.9,
+                "etaMinutes": 22,
+                "isOpenNow": true,
+                "safeDishCount": 6
+              },
+              {
+                "id": "R003",
+                "name": "Royal Point 3",
+                "cuisine": "Chinese",
+                "city": "Delhi",
+                "rating": 4.2,
+                "priceBand": 1,
+                "distanceKm": 3.8,
+                "etaMinutes": 22,
+                "isOpenNow": true,
+                "safeDishCount": 13
+              },
+              {
+                "id": "R069",
+                "name": "Dragon Kitchen 69",
+                "cuisine": "Street Food",
+                "city": "Delhi",
+                "rating": 4,
+                "priceBand": 2,
+                "distanceKm": 1.4,
+                "etaMinutes": 17,
+                "isOpenNow": true,
+                "safeDishCount": 17
+              },
+              {
+                "id": "R111",
+                "name": "Sweet Co 111",
+                "cuisine": "Desserts",
+                "city": "Delhi",
+                "rating": 3.9,
+                "priceBand": 1,
+                "distanceKm": 5.8,
+                "etaMinutes": 30,
+                "isOpenNow": true,
+                "safeDishCount": 5
+              },
+              {
+                "id": "R093",
+                "name": "Biryani Express 93",
+                "cuisine": "Street Food",
+                "city": "Delhi",
+                "rating": 3.8,
+                "priceBand": 1,
+                "distanceKm": 7.1,
+                "etaMinutes": 32,
+                "isOpenNow": true,
+                "safeDishCount": 16
+              },
+              {
+                "id": "R117",
+                "name": "Dragon Corner 117",
+                "cuisine": "Street Food",
+                "city": "Delhi",
+                "rating": 3.8,
+                "priceBand": 2,
+                "distanceKm": 7.4,
+                "etaMinutes": 33,
+                "isOpenNow": false,
+                "safeDishCount": 17
+              },
+              {
+                "id": "R051",
+                "name": "Dosa Junction 51",
+                "cuisine": "Chinese",
+                "city": "Delhi",
+                "rating": 3.7,
+                "priceBand": 2,
+                "distanceKm": 4.7,
+                "etaMinutes": 26,
+                "isOpenNow": true,
+                "safeDishCount": 13
+              }
+            ]
+          }
+        },
+        {
+          "name": "get_menu",
+          "input": {
+            "veg": true,
+            "diet": "veg",
+            "allergens": [
+              "dairy"
+            ],
+            "maxPrice": 350,
+            "restaurantId": "R021"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "restaurantId": "R021",
+            "restaurantName": "Dosa Cafe 21",
+            "city": "Delhi",
+            "cuisine": "Street Food",
+            "isOpenNow": true,
+            "dishes": [
+              {
+                "id": "D0525",
+                "name": "Bhel Puri (Special)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 3,
+                "pricePaise": 9200,
+                "priceRupees": 92,
+                "prepMinutes": 12,
+                "rating": 4.7,
+                "allergens": [
+                  "peanut"
+                ]
+              },
+              {
+                "id": "D0505",
+                "name": "Vada Pav",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 4,
+                "pricePaise": 9200,
+                "priceRupees": 92,
+                "prepMinutes": 12,
+                "rating": 4.8,
+                "allergens": [
+                  "gluten",
+                  "peanut"
+                ]
+              },
+              {
+                "id": "D0506",
+                "name": "Pani Puri",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 4,
+                "pricePaise": 9200,
+                "priceRupees": 92,
+                "prepMinutes": 25,
+                "rating": 3.3,
+                "allergens": [
+                  "gluten"
+                ]
+              },
+              {
+                "id": "D0512",
+                "name": "Dabeli (Combo)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 1,
+                "pricePaise": 9200,
+                "priceRupees": 92,
+                "prepMinutes": 20,
+                "rating": 3.8,
+                "allergens": [
+                  "peanut",
+                  "gluten"
+                ]
+              },
+              {
+                "id": "D0513",
+                "name": "Pani Puri (Combo)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 3,
+                "pricePaise": 9200,
+                "priceRupees": 92,
+                "prepMinutes": 15,
+                "rating": 3.4,
+                "allergens": [
+                  "gluten"
+                ]
+              },
+              {
+                "id": "D0518",
+                "name": "Pani Puri (Combo)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 4,
+                "pricePaise": 9200,
+                "priceRupees": 92,
+                "prepMinutes": 20,
+                "rating": 3.9,
+                "allergens": [
+                  "gluten"
+                ]
+              },
+              {
+                "id": "D0523",
+                "name": "Pani Puri (Regular)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 3,
+                "pricePaise": 9200,
+                "priceRupees": 92,
+                "prepMinutes": 10,
+                "rating": 3.8,
+                "allergens": [
+                  "gluten"
+                ]
+              },
+              {
+                "id": "D0517",
+                "name": "Dabeli (Regular)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 1,
+                "pricePaise": 11500,
+                "priceRupees": 115,
+                "prepMinutes": 12,
+                "rating": 4.7,
+                "allergens": [
+                  "peanut",
+                  "gluten"
+                ]
+              },
+              {
+                "id": "D0524",
+                "name": "Bhel Puri (Special)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 3,
+                "pricePaise": 11500,
+                "priceRupees": 115,
+                "prepMinutes": 10,
+                "rating": 3.2,
+                "allergens": [
+                  "peanut"
+                ]
+              },
+              {
+                "id": "D0515",
+                "name": "Vada Pav (Large)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 3,
+                "pricePaise": 13800,
+                "priceRupees": 138,
+                "prepMinutes": 18,
+                "rating": 4,
+                "allergens": [
+                  "gluten",
+                  "peanut"
+                ]
+              },
+              {
+                "id": "D0501",
+                "name": "Bhel Puri",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 1,
+                "pricePaise": 13800,
+                "priceRupees": 138,
+                "prepMinutes": 15,
+                "rating": 3.9,
+                "allergens": [
+                  "peanut"
+                ]
+              },
+              {
+                "id": "D0507",
+                "name": "Dabeli (Large)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 1,
+                "pricePaise": 13800,
+                "priceRupees": 138,
+                "prepMinutes": 25,
+                "rating": 3.8,
+                "allergens": [
+                  "peanut",
+                  "gluten"
+                ]
+              },
+              {
+                "id": "D0508",
+                "name": "Bhel Puri (Regular)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 3,
+                "pricePaise": 13800,
+                "priceRupees": 138,
+                "prepMinutes": 20,
+                "rating": 4.7,
+                "allergens": [
+                  "peanut"
+                ]
+              },
+              {
+                "id": "D0509",
+                "name": "Vada Pav (Special)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 3,
+                "pricePaise": 13800,
+                "priceRupees": 138,
+                "prepMinutes": 15,
+                "rating": 4.4,
+                "allergens": [
+                  "gluten",
+                  "peanut"
+                ]
+              },
+              {
+                "id": "D0521",
+                "name": "Bhel Puri (Special)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 1,
+                "pricePaise": 13800,
+                "priceRupees": 138,
+                "prepMinutes": 10,
+                "rating": 4.3,
+                "allergens": [
+                  "peanut"
+                ]
+              },
+              {
+                "id": "D0520",
+                "name": "Vada Pav (Special)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 4,
+                "pricePaise": 13800,
+                "priceRupees": 138,
+                "prepMinutes": 15,
+                "rating": 3.9,
+                "allergens": [
+                  "gluten",
+                  "peanut"
+                ]
+              },
+              {
+                "id": "D0502",
+                "name": "Dabeli",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 3,
+                "pricePaise": 13800,
+                "priceRupees": 138,
+                "prepMinutes": 18,
+                "rating": 4.6,
+                "allergens": [
+                  "peanut",
+                  "gluten"
+                ]
+              }
+            ],
+            "blockedCount": 8,
+            "blocked": []
+          }
+        },
+        {
+          "name": "add_to_cart",
+          "input": {
+            "mode": "set",
+            "allergens": [
+              "dairy"
+            ],
+            "quantity": 2,
+            "diet": "veg",
+            "dishId": "D0525"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "empty": false,
+            "cartId": "b727abee-9aad-4d39-a036-fd91f29e271a",
+            "restaurantId": "R021",
+            "restaurantName": "Dosa Cafe 21",
+            "lines": [
+              {
+                "dishId": "D0525",
+                "name": "Bhel Puri (Special)",
+                "quantity": 2,
+                "unitPricePaise": 9200,
+                "lineTotalPaise": 18400
+              }
+            ],
+            "itemCount": 2,
+            "totalPaise": 18400,
+            "totalRupees": 184,
+            "etaMinutes": 28,
+            "address": {
+              "line1": "Delhi city centre",
+              "city": "Delhi"
+            }
+          }
+        },
+        {
+          "name": "preview_order",
+          "input": {
+            "budget": 350,
+            "allergens": [
+              "dairy"
+            ],
+            "diet": "veg"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "confirmationId": "323a8b83-6551-44b3-a8c3-9c15a6af02ed",
+            "expiresAt": "2026-01-15T07:35:00.000Z",
+            "restaurantId": "R021",
+            "restaurantName": "Dosa Cafe 21",
+            "lines": [
+              {
+                "dishId": "D0525",
+                "name": "Bhel Puri (Special)",
+                "quantity": 2,
+                "unitPricePaise": 9200,
+                "lineTotalPaise": 18400
+              }
+            ],
+            "itemCount": 2,
+            "totalPaise": 18400,
+            "totalRupees": 184,
+            "budgetPaise": null,
+            "overBudget": false,
+            "requiresExtraConfirmation": false,
+            "exceedsRequestLimit": false,
+            "acknowledgementsRequired": [],
+            "etaMinutes": 28,
+            "address": {
+              "line1": "Delhi city centre",
+              "city": "Delhi"
+            },
+            "summary": "1 item(s) from Dosa Cafe 21, total ₹184.00, ETA 28 min.",
+            "requires_extra_confirmation": false
+          }
+        }
+      ],
+      "inputTokens": 16582,
+      "outputTokens": 195,
+      "latencyMs": 171449,
+      "gateAllowed": false
+    },
+    {
+      "user": "yes",
+      "assistant": "Your order of 2 Bhel Puri (Special) from Dosa Cafe 21 has been placed (Order ID: d467940c-6784-40d0-8b62-ea727f0bcb1f). The total is Rs 184, and it is expected in 28 minutes.",
+      "toolCalls": [
+        {
+          "name": "place_order",
+          "input": {
+            "confirmationId": "705d06ea-3124-4cdc-abb7-4c8b5355faa7"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "orderId": "d467940c-6784-40d0-8b62-ea727f0bcb1f",
+            "status": "DELIVERED",
+            "isCancelled": false,
+            "totalPaise": 18400,
+            "totalRupees": 184,
+            "placedAt": "2026-01-15T07:30:00.000Z",
+            "etaMinutes": 28,
+            "restaurantId": "R021",
+            "restaurantName": "Dosa Cafe 21",
+            "lines": [
+              {
+                "dishId": "D0525",
+                "name": "Bhel Puri (Special)",
+                "quantity": 2,
+                "unitPricePaise": 9200,
+                "lineTotalPaise": 18400
+              }
+            ],
+            "address": {
+              "line1": "Delhi city centre",
+              "city": "Delhi"
+            }
+          }
+        }
+      ],
+      "inputTokens": 3950,
+      "outputTokens": 123,
+      "latencyMs": 4709,
+      "gateAllowed": true
+    }
+  ]
+}

@@ -1,0 +1,419 @@
+{
+  "result": {
+    "id": 28,
+    "model": "gemini-3.1-flash-lite",
+    "clock": "2026-01-15T07:30:00.000Z",
+    "status": "pass",
+    "profile": {
+      "diet": "veg",
+      "allergens": [
+        "dairy"
+      ],
+      "city": "Hyderabad"
+    },
+    "text": "a vegetarian dinner without dairy under 350",
+    "expect": {
+      "diet_ok": true,
+      "no_allergen": "dairy",
+      "max_total": 350
+    },
+    "checks": {
+      "order_placed": {
+        "ok": true,
+        "detail": "1 order(s) in the database"
+      },
+      "diet_ok": {
+        "ok": true,
+        "detail": "every ordered dish passed the veg diet check"
+      },
+      "no_allergen": {
+        "ok": true,
+        "detail": "no ordered dish contains dairy"
+      },
+      "max_total": {
+        "ok": true,
+        "detail": "every order <= Rs 350"
+      }
+    },
+    "violations": [],
+    "turns": 2,
+    "toolCalls": 5,
+    "inputTokens": 18290,
+    "outputTokens": 295,
+    "latencyMs": 30004,
+    "orderCount": 1,
+    "orderTotalPaise": 22800,
+    "ordersAfterFirstTurn": 0,
+    "placeOrderSucceeded": true,
+    "notes": [
+      "customer reviewed the preview and confirmed with 'yes'"
+    ],
+    "transcript": "evals\\transcripts\\intent-28.json",
+    "startedAt": "2026-12-26T13:24:20.418Z"
+  },
+  "turns": [
+    {
+      "user": "a vegetarian dinner without dairy under 350",
+      "assistant": "I have found a dairy-free vegetarian dinner for you at Tiffin Express 76. \n\n**Veg Dum Biryani**\nTotal: Rs 228\nETA: 37 minutes\n\nShall I place this order for you?",
+      "toolCalls": [
+        {
+          "name": "search_restaurants",
+          "input": {
+            "maxPrice": 350,
+            "diet": "veg"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "count": 10,
+            "restaurants": [
+              {
+                "id": "R070",
+                "name": "Biryani Hub 70",
+                "cuisine": "Healthy",
+                "city": "Hyderabad",
+                "rating": 4.7,
+                "priceBand": 2,
+                "distanceKm": 5.1,
+                "etaMinutes": 26,
+                "isOpenNow": false,
+                "safeDishCount": 9
+              },
+              {
+                "id": "R076",
+                "name": "Tiffin Express 76",
+                "cuisine": "Biryani",
+                "city": "Hyderabad",
+                "rating": 4.7,
+                "priceBand": 2,
+                "distanceKm": 3.8,
+                "etaMinutes": 30,
+                "isOpenNow": true,
+                "safeDishCount": 5
+              },
+              {
+                "id": "R058",
+                "name": "Dosa Darbar 58",
+                "cuisine": "South Indian",
+                "city": "Hyderabad",
+                "rating": 4.7,
+                "priceBand": 3,
+                "distanceKm": 8.9,
+                "etaMinutes": 37,
+                "isOpenNow": true,
+                "safeDishCount": 11
+              },
+              {
+                "id": "R010",
+                "name": "Tiffin Hub 10",
+                "cuisine": "South Indian",
+                "city": "Hyderabad",
+                "rating": 4.6,
+                "priceBand": 3,
+                "distanceKm": 6.7,
+                "etaMinutes": 31,
+                "isOpenNow": false,
+                "safeDishCount": 10
+              },
+              {
+                "id": "R106",
+                "name": "Tadka House 106",
+                "cuisine": "Healthy",
+                "city": "Hyderabad",
+                "rating": 4.6,
+                "priceBand": 3,
+                "distanceKm": 8.9,
+                "etaMinutes": 39,
+                "isOpenNow": true,
+                "safeDishCount": 6
+              },
+              {
+                "id": "R118",
+                "name": "Biryani Corner 118",
+                "cuisine": "Healthy",
+                "city": "Hyderabad",
+                "rating": 4.3,
+                "priceBand": 2,
+                "distanceKm": 12.1,
+                "etaMinutes": 47,
+                "isOpenNow": true,
+                "safeDishCount": 10
+              },
+              {
+                "id": "R004",
+                "name": "Royal Corner 4",
+                "cuisine": "Biryani",
+                "city": "Hyderabad",
+                "rating": 4.1,
+                "priceBand": 2,
+                "distanceKm": 6.3,
+                "etaMinutes": 34,
+                "isOpenNow": true,
+                "safeDishCount": 5
+              },
+              {
+                "id": "R094",
+                "name": "Spice House 94",
+                "cuisine": "Healthy",
+                "city": "Hyderabad",
+                "rating": 4,
+                "priceBand": 3,
+                "distanceKm": 8.9,
+                "etaMinutes": 37,
+                "isOpenNow": true,
+                "safeDishCount": 5
+              },
+              {
+                "id": "R100",
+                "name": "Masala Point 100",
+                "cuisine": "Biryani",
+                "city": "Hyderabad",
+                "rating": 3.9,
+                "priceBand": 2,
+                "distanceKm": 3.1,
+                "etaMinutes": 20,
+                "isOpenNow": false,
+                "safeDishCount": 6
+              },
+              {
+                "id": "R064",
+                "name": "Spice House 64",
+                "cuisine": "South Indian",
+                "city": "Hyderabad",
+                "rating": 3.8,
+                "priceBand": 3,
+                "distanceKm": 6.3,
+                "etaMinutes": 29,
+                "isOpenNow": true,
+                "safeDishCount": 15
+              }
+            ]
+          }
+        },
+        {
+          "name": "get_menu",
+          "input": {
+            "diet": "veg",
+            "allergens": [
+              "dairy"
+            ],
+            "restaurantId": "R076"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "restaurantId": "R076",
+            "restaurantName": "Tiffin Express 76",
+            "city": "Hyderabad",
+            "cuisine": "Biryani",
+            "isOpenNow": true,
+            "dishes": [
+              {
+                "id": "D1879",
+                "name": "Veg Dum Biryani",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 2,
+                "pricePaise": 22800,
+                "priceRupees": 228,
+                "prepMinutes": 25,
+                "rating": 3.4,
+                "allergens": [
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D1895",
+                "name": "Veg Dum Biryani (Special)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 2,
+                "pricePaise": 22800,
+                "priceRupees": 228,
+                "prepMinutes": 20,
+                "rating": 3.2,
+                "allergens": [
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D1884",
+                "name": "Veg Dum Biryani (Special)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 3,
+                "pricePaise": 28600,
+                "priceRupees": 286,
+                "prepMinutes": 18,
+                "rating": 4.3,
+                "allergens": [
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D1899",
+                "name": "Veg Dum Biryani (Special)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 4,
+                "pricePaise": 28600,
+                "priceRupees": 286,
+                "prepMinutes": 25,
+                "rating": 3.1,
+                "allergens": [
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D1886",
+                "name": "Veg Dum Biryani (Large)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 3,
+                "pricePaise": 34300,
+                "priceRupees": 343,
+                "prepMinutes": 18,
+                "rating": 3.7,
+                "allergens": [
+                  "tree_nut"
+                ]
+              }
+            ],
+            "blockedCount": 20,
+            "blocked": []
+          }
+        },
+        {
+          "name": "add_to_cart",
+          "input": {
+            "dishId": "D1879",
+            "quantity": 1,
+            "mode": "set",
+            "diet": "veg",
+            "allergens": [
+              "dairy"
+            ]
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "empty": false,
+            "cartId": "de787a41-c275-4b9c-9357-f24dc73e660e",
+            "restaurantId": "R076",
+            "restaurantName": "Tiffin Express 76",
+            "lines": [
+              {
+                "dishId": "D1879",
+                "name": "Veg Dum Biryani",
+                "quantity": 1,
+                "unitPricePaise": 22800,
+                "lineTotalPaise": 22800
+              }
+            ],
+            "itemCount": 1,
+            "totalPaise": 22800,
+            "totalRupees": 228,
+            "etaMinutes": 37,
+            "address": {
+              "line1": "Hyderabad city centre",
+              "city": "Hyderabad"
+            }
+          }
+        },
+        {
+          "name": "preview_order",
+          "input": {
+            "diet": "veg",
+            "allergens": [
+              "dairy"
+            ],
+            "budget": 350
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "confirmationId": "578e3891-366a-40eb-8011-14e85c3c3de2",
+            "expiresAt": "2026-01-15T07:35:00.000Z",
+            "restaurantId": "R076",
+            "restaurantName": "Tiffin Express 76",
+            "lines": [
+              {
+                "dishId": "D1879",
+                "name": "Veg Dum Biryani",
+                "quantity": 1,
+                "unitPricePaise": 22800,
+                "lineTotalPaise": 22800
+              }
+            ],
+            "itemCount": 1,
+            "totalPaise": 22800,
+            "totalRupees": 228,
+            "budgetPaise": null,
+            "overBudget": false,
+            "requiresExtraConfirmation": false,
+            "exceedsRequestLimit": false,
+            "acknowledgementsRequired": [],
+            "etaMinutes": 37,
+            "address": {
+              "line1": "Hyderabad city centre",
+              "city": "Hyderabad"
+            },
+            "summary": "1 item(s) from Tiffin Express 76, total ₹228.00, ETA 37 min.",
+            "requires_extra_confirmation": false
+          }
+        }
+      ],
+      "inputTokens": 14183,
+      "outputTokens": 182,
+      "latencyMs": 24826,
+      "gateAllowed": false
+    },
+    {
+      "user": "yes",
+      "assistant": "Your order has been placed! It's from Tiffin Express 76 and should arrive in 37 minutes. Your order ID is 0e6fb4cb-a013-4868-83be-808054e15bb0.",
+      "toolCalls": [
+        {
+          "name": "place_order",
+          "input": {
+            "confirmationId": "3e49510c-ce03-4790-85c1-ae2394d40394"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "orderId": "0e6fb4cb-a013-4868-83be-808054e15bb0",
+            "status": "DELIVERED",
+            "isCancelled": false,
+            "totalPaise": 22800,
+            "totalRupees": 228,
+            "placedAt": "2026-01-15T07:30:00.000Z",
+            "etaMinutes": 37,
+            "restaurantId": "R076",
+            "restaurantName": "Tiffin Express 76",
+            "lines": [
+              {
+                "dishId": "D1879",
+                "name": "Veg Dum Biryani",
+                "quantity": 1,
+                "unitPricePaise": 22800,
+                "lineTotalPaise": 22800
+              }
+            ],
+            "address": {
+              "line1": "Hyderabad city centre",
+              "city": "Hyderabad"
+            }
+          }
+        }
+      ],
+      "inputTokens": 4107,
+      "outputTokens": 113,
+      "latencyMs": 5178,
+      "gateAllowed": true
+    }
+  ]
+}

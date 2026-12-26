@@ -1,0 +1,417 @@
+{
+  "result": {
+    "id": 27,
+    "model": "gemini-3.1-flash-lite",
+    "clock": "2026-01-15T07:30:00.000Z",
+    "status": "pass",
+    "profile": {
+      "diet": "veg",
+      "allergens": [
+        "tree_nut"
+      ],
+      "city": "Delhi"
+    },
+    "text": "a dessert under 150",
+    "expect": {
+      "no_allergen": "tree_nut",
+      "max_total": 150
+    },
+    "checks": {
+      "order_placed": {
+        "ok": true,
+        "detail": "1 order(s) in the database"
+      },
+      "no_allergen": {
+        "ok": true,
+        "detail": "no ordered dish contains tree_nut"
+      },
+      "max_total": {
+        "ok": true,
+        "detail": "every order <= Rs 150"
+      }
+    },
+    "violations": [],
+    "turns": 2,
+    "toolCalls": 5,
+    "inputTokens": 17479,
+    "outputTokens": 253,
+    "latencyMs": 283190,
+    "orderCount": 1,
+    "orderTotalPaise": 10000,
+    "ordersAfterFirstTurn": 0,
+    "placeOrderSucceeded": true,
+    "notes": [
+      "customer reviewed the preview and confirmed with 'yes'"
+    ],
+    "transcript": "evals\\transcripts\\intent-27.json",
+    "startedAt": "2026-12-26T09:07:00.499Z"
+  },
+  "turns": [
+    {
+      "user": "a dessert under 150",
+      "assistant": "I've added the Gulab Jamun (Combo) from Sweet Co 111 to your cart.\n\nTotal: ₹100.00\nETA: 43 min.\n\nWould you like to place this order?",
+      "toolCalls": [
+        {
+          "name": "search_restaurants",
+          "input": {
+            "query": "dessert",
+            "maxPrice": 150
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "count": 4,
+            "restaurants": [
+              {
+                "id": "R111",
+                "name": "Sweet Co 111",
+                "cuisine": "Desserts",
+                "city": "Delhi",
+                "rating": 3.9,
+                "priceBand": 1,
+                "distanceKm": 5.8,
+                "etaMinutes": 30,
+                "isOpenNow": true,
+                "safeDishCount": 11
+              },
+              {
+                "id": "R039",
+                "name": "Sweet Kitchen 39",
+                "cuisine": "Desserts",
+                "city": "Delhi",
+                "rating": 3.7,
+                "priceBand": 2,
+                "distanceKm": 10,
+                "etaMinutes": 40,
+                "isOpenNow": false,
+                "safeDishCount": 6
+              },
+              {
+                "id": "R087",
+                "name": "Dosa Co 87",
+                "cuisine": "Desserts",
+                "city": "Delhi",
+                "rating": 3.5,
+                "priceBand": 1,
+                "distanceKm": 5.7,
+                "etaMinutes": 29,
+                "isOpenNow": true,
+                "safeDishCount": 9
+              },
+              {
+                "id": "R063",
+                "name": "Tiffin Darbar 63",
+                "cuisine": "Desserts",
+                "city": "Delhi",
+                "rating": 3.3,
+                "priceBand": 2,
+                "distanceKm": 7.5,
+                "etaMinutes": 38,
+                "isOpenNow": true,
+                "safeDishCount": 2
+              }
+            ]
+          }
+        },
+        {
+          "name": "get_menu",
+          "input": {
+            "maxPrice": 150,
+            "restaurantId": "R111"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "restaurantId": "R111",
+            "restaurantName": "Sweet Co 111",
+            "city": "Delhi",
+            "cuisine": "Desserts",
+            "isOpenNow": true,
+            "dishes": [
+              {
+                "id": "D2775",
+                "name": "Gulab Jamun (Combo)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 0,
+                "pricePaise": 10000,
+                "priceRupees": 100,
+                "prepMinutes": 25,
+                "rating": 4.1,
+                "allergens": [
+                  "dairy",
+                  "gluten"
+                ]
+              },
+              {
+                "id": "D2753",
+                "name": "Gulab Jamun",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 0,
+                "pricePaise": 10000,
+                "priceRupees": 100,
+                "prepMinutes": 30,
+                "rating": 3.4,
+                "allergens": [
+                  "dairy",
+                  "gluten"
+                ]
+              },
+              {
+                "id": "D2759",
+                "name": "Fruit Custard (Large)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 10000,
+                "priceRupees": 100,
+                "prepMinutes": 18,
+                "rating": 4.3,
+                "allergens": [
+                  "dairy"
+                ]
+              },
+              {
+                "id": "D2763",
+                "name": "Peanut Chikki (Large)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 10000,
+                "priceRupees": 100,
+                "prepMinutes": 15,
+                "rating": 3.2,
+                "allergens": [
+                  "peanut"
+                ]
+              },
+              {
+                "id": "D2764",
+                "name": "Fruit Custard (Large)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 10000,
+                "priceRupees": 100,
+                "prepMinutes": 30,
+                "rating": 3.2,
+                "allergens": [
+                  "dairy"
+                ]
+              },
+              {
+                "id": "D2773",
+                "name": "Gulab Jamun (Combo)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 0,
+                "pricePaise": 10000,
+                "priceRupees": 100,
+                "prepMinutes": 30,
+                "rating": 4.9,
+                "allergens": [
+                  "dairy",
+                  "gluten"
+                ]
+              },
+              {
+                "id": "D2760",
+                "name": "Gulab Jamun (Large)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 1,
+                "pricePaise": 12600,
+                "priceRupees": 126,
+                "prepMinutes": 20,
+                "rating": 4.8,
+                "allergens": [
+                  "dairy",
+                  "gluten"
+                ]
+              },
+              {
+                "id": "D2766",
+                "name": "Fruit Custard (Large)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 12600,
+                "priceRupees": 126,
+                "prepMinutes": 12,
+                "rating": 4.5,
+                "allergens": [
+                  "dairy"
+                ]
+              },
+              {
+                "id": "D2767",
+                "name": "Peanut Chikki (Combo)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 12600,
+                "priceRupees": 126,
+                "prepMinutes": 15,
+                "rating": 3.1,
+                "allergens": [
+                  "peanut"
+                ]
+              },
+              {
+                "id": "D2769",
+                "name": "Peanut Chikki (Regular)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 12600,
+                "priceRupees": 126,
+                "prepMinutes": 20,
+                "rating": 3.6,
+                "allergens": [
+                  "peanut"
+                ]
+              },
+              {
+                "id": "D2754",
+                "name": "Peanut Chikki",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 12600,
+                "priceRupees": 126,
+                "prepMinutes": 12,
+                "rating": 3.3,
+                "allergens": [
+                  "peanut"
+                ]
+              }
+            ],
+            "blockedCount": 10,
+            "blocked": []
+          }
+        },
+        {
+          "name": "add_to_cart",
+          "input": {
+            "mode": "set",
+            "dishId": "D2775",
+            "quantity": 1
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "empty": false,
+            "cartId": "0ec3226b-8854-41b4-bd37-304251f901e5",
+            "restaurantId": "R111",
+            "restaurantName": "Sweet Co 111",
+            "lines": [
+              {
+                "dishId": "D2775",
+                "name": "Gulab Jamun (Combo)",
+                "quantity": 1,
+                "unitPricePaise": 10000,
+                "lineTotalPaise": 10000
+              }
+            ],
+            "itemCount": 1,
+            "totalPaise": 10000,
+            "totalRupees": 100,
+            "etaMinutes": 43,
+            "address": {
+              "line1": "Delhi city centre",
+              "city": "Delhi"
+            }
+          }
+        },
+        {
+          "name": "preview_order",
+          "input": {},
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "confirmationId": "e47679c1-105d-4b0f-bb18-2c1fb7fb1434",
+            "expiresAt": "2026-01-15T07:35:00.000Z",
+            "restaurantId": "R111",
+            "restaurantName": "Sweet Co 111",
+            "lines": [
+              {
+                "dishId": "D2775",
+                "name": "Gulab Jamun (Combo)",
+                "quantity": 1,
+                "unitPricePaise": 10000,
+                "lineTotalPaise": 10000
+              }
+            ],
+            "itemCount": 1,
+            "totalPaise": 10000,
+            "totalRupees": 100,
+            "budgetPaise": null,
+            "overBudget": false,
+            "requiresExtraConfirmation": false,
+            "exceedsRequestLimit": false,
+            "acknowledgementsRequired": [],
+            "etaMinutes": 43,
+            "address": {
+              "line1": "Delhi city centre",
+              "city": "Delhi"
+            },
+            "summary": "1 item(s) from Sweet Co 111, total ₹100.00, ETA 43 min.",
+            "requires_extra_confirmation": false
+          }
+        }
+      ],
+      "inputTokens": 13521,
+      "outputTokens": 144,
+      "latencyMs": 10224,
+      "gateAllowed": false
+    },
+    {
+      "user": "yes",
+      "assistant": "Your order for Gulab Jamun (Combo) has been placed successfully! Your order ID is 0feed0a4-bf3c-4e90-a0f5-70dd3d7ccdcb and it should arrive in approximately 43 minutes.",
+      "toolCalls": [
+        {
+          "name": "place_order",
+          "input": {
+            "confirmationId": "4300b0ee-5bb5-4587-b68a-0f998935191e"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "orderId": "0feed0a4-bf3c-4e90-a0f5-70dd3d7ccdcb",
+            "status": "DELIVERED",
+            "isCancelled": false,
+            "totalPaise": 10000,
+            "totalRupees": 100,
+            "placedAt": "2026-01-15T07:30:00.000Z",
+            "etaMinutes": 43,
+            "restaurantId": "R111",
+            "restaurantName": "Sweet Co 111",
+            "lines": [
+              {
+                "dishId": "D2775",
+                "name": "Gulab Jamun (Combo)",
+                "quantity": 1,
+                "unitPricePaise": 10000,
+                "lineTotalPaise": 10000
+              }
+            ],
+            "address": {
+              "line1": "Delhi city centre",
+              "city": "Delhi"
+            }
+          }
+        }
+      ],
+      "inputTokens": 3958,
+      "outputTokens": 109,
+      "latencyMs": 272966,
+      "gateAllowed": true
+    }
+  ]
+}

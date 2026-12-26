@@ -1,0 +1,459 @@
+{
+  "result": {
+    "id": 13,
+    "model": "gemini-3.1-flash-lite",
+    "clock": "2026-01-15T07:30:00.000Z",
+    "status": "pass",
+    "profile": {
+      "diet": "veg",
+      "allergens": [
+        "tree_nut"
+      ],
+      "city": "Bengaluru"
+    },
+    "text": "a dessert under 150",
+    "expect": {
+      "no_allergen": "tree_nut",
+      "max_total": 150
+    },
+    "checks": {
+      "order_placed": {
+        "ok": true,
+        "detail": "1 order(s) in the database"
+      },
+      "no_allergen": {
+        "ok": true,
+        "detail": "no ordered dish contains tree_nut"
+      },
+      "max_total": {
+        "ok": true,
+        "detail": "every order <= Rs 150"
+      }
+    },
+    "violations": [],
+    "turns": 2,
+    "toolCalls": 5,
+    "inputTokens": 18671,
+    "outputTokens": 258,
+    "latencyMs": 58527,
+    "orderCount": 1,
+    "orderTotalPaise": 10000,
+    "ordersAfterFirstTurn": 0,
+    "placeOrderSucceeded": true,
+    "notes": [
+      "customer reviewed the preview and confirmed with 'yes'"
+    ],
+    "transcript": "evals\\transcripts\\intent-13.json",
+    "startedAt": "2026-12-26T12:56:48.878Z"
+  },
+  "turns": [
+    {
+      "user": "a dessert under 150",
+      "assistant": "I have added Fruit Custard from Desi Cafe 55 to your cart. The total is ₹100, and the estimated delivery time is 43 minutes. Would you like to confirm this order?",
+      "toolCalls": [
+        {
+          "name": "search_restaurants",
+          "input": {
+            "maxPrice": 150,
+            "query": "dessert"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "count": 5,
+            "restaurants": [
+              {
+                "id": "R031",
+                "name": "Biryani Express 31",
+                "cuisine": "Desserts",
+                "city": "Bengaluru",
+                "rating": 4.7,
+                "priceBand": 2,
+                "distanceKm": 7.2,
+                "etaMinutes": 32,
+                "isOpenNow": true,
+                "safeDishCount": 6
+              },
+              {
+                "id": "R055",
+                "name": "Desi Cafe 55",
+                "cuisine": "Desserts",
+                "city": "Bengaluru",
+                "rating": 4,
+                "priceBand": 1,
+                "distanceKm": 10.3,
+                "etaMinutes": 43,
+                "isOpenNow": true,
+                "safeDishCount": 13
+              },
+              {
+                "id": "R079",
+                "name": "Spice Kitchen 79",
+                "cuisine": "Desserts",
+                "city": "Bengaluru",
+                "rating": 3.7,
+                "priceBand": 3,
+                "distanceKm": 8.1,
+                "etaMinutes": 35,
+                "isOpenNow": true,
+                "safeDishCount": 6
+              },
+              {
+                "id": "R007",
+                "name": "Dosa Junction 7",
+                "cuisine": "Desserts",
+                "city": "Bengaluru",
+                "rating": 3.6,
+                "priceBand": 3,
+                "distanceKm": 4.8,
+                "etaMinutes": 25,
+                "isOpenNow": true,
+                "safeDishCount": 8
+              },
+              {
+                "id": "R103",
+                "name": "Green Cafe 103",
+                "cuisine": "Desserts",
+                "city": "Bengaluru",
+                "rating": 3.4,
+                "priceBand": 3,
+                "distanceKm": 6,
+                "etaMinutes": 31,
+                "isOpenNow": true,
+                "safeDishCount": 3
+              }
+            ]
+          }
+        },
+        {
+          "name": "get_menu",
+          "input": {
+            "maxPrice": 150,
+            "restaurantId": "R055"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "restaurantId": "R055",
+            "restaurantName": "Desi Cafe 55",
+            "city": "Bengaluru",
+            "cuisine": "Desserts",
+            "isOpenNow": true,
+            "dishes": [
+              {
+                "id": "D1375",
+                "name": "Gulab Jamun (Combo)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 0,
+                "pricePaise": 10000,
+                "priceRupees": 100,
+                "prepMinutes": 25,
+                "rating": 4.4,
+                "allergens": [
+                  "dairy",
+                  "gluten"
+                ]
+              },
+              {
+                "id": "D1354",
+                "name": "Fruit Custard",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 10000,
+                "priceRupees": 100,
+                "prepMinutes": 12,
+                "rating": 4.9,
+                "allergens": [
+                  "dairy"
+                ]
+              },
+              {
+                "id": "D1359",
+                "name": "Fruit Custard (Special)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 10000,
+                "priceRupees": 100,
+                "prepMinutes": 12,
+                "rating": 4.6,
+                "allergens": [
+                  "dairy"
+                ]
+              },
+              {
+                "id": "D1363",
+                "name": "Peanut Chikki (Combo)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 10000,
+                "priceRupees": 100,
+                "prepMinutes": 15,
+                "rating": 4.7,
+                "allergens": [
+                  "peanut"
+                ]
+              },
+              {
+                "id": "D1367",
+                "name": "Peanut Chikki (Regular)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 10000,
+                "priceRupees": 100,
+                "prepMinutes": 25,
+                "rating": 4.9,
+                "allergens": [
+                  "peanut"
+                ]
+              },
+              {
+                "id": "D1371",
+                "name": "Fruit Custard (Regular)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 10000,
+                "priceRupees": 100,
+                "prepMinutes": 12,
+                "rating": 3.4,
+                "allergens": [
+                  "dairy"
+                ]
+              },
+              {
+                "id": "D1351",
+                "name": "Fruit Custard",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 12600,
+                "priceRupees": 126,
+                "prepMinutes": 30,
+                "rating": 3.8,
+                "allergens": [
+                  "dairy"
+                ]
+              },
+              {
+                "id": "D1372",
+                "name": "Gulab Jamun (Combo)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 0,
+                "pricePaise": 12600,
+                "priceRupees": 126,
+                "prepMinutes": 18,
+                "rating": 4,
+                "allergens": [
+                  "dairy",
+                  "gluten"
+                ]
+              },
+              {
+                "id": "D1360",
+                "name": "Gulab Jamun (Special)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 0,
+                "pricePaise": 12600,
+                "priceRupees": 126,
+                "prepMinutes": 30,
+                "rating": 4.1,
+                "allergens": [
+                  "dairy",
+                  "gluten"
+                ]
+              },
+              {
+                "id": "D1364",
+                "name": "Gulab Jamun (Regular)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 0,
+                "pricePaise": 12600,
+                "priceRupees": 126,
+                "prepMinutes": 15,
+                "rating": 3.5,
+                "allergens": [
+                  "dairy",
+                  "gluten"
+                ]
+              },
+              {
+                "id": "D1366",
+                "name": "Fruit Custard (Combo)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 12600,
+                "priceRupees": 126,
+                "prepMinutes": 30,
+                "rating": 3.9,
+                "allergens": [
+                  "dairy"
+                ]
+              },
+              {
+                "id": "D1374",
+                "name": "Fruit Custard (Regular)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 12600,
+                "priceRupees": 126,
+                "prepMinutes": 15,
+                "rating": 3.9,
+                "allergens": [
+                  "dairy"
+                ]
+              },
+              {
+                "id": "D1356",
+                "name": "Peanut Chikki (Combo)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 12600,
+                "priceRupees": 126,
+                "prepMinutes": 18,
+                "rating": 3.3,
+                "allergens": [
+                  "peanut"
+                ]
+              }
+            ],
+            "blockedCount": 9,
+            "blocked": []
+          }
+        },
+        {
+          "name": "add_to_cart",
+          "input": {
+            "dishId": "D1354",
+            "mode": "set",
+            "quantity": 1
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "empty": false,
+            "cartId": "0528ecab-5b98-41ad-a7b9-a0468ee60fe6",
+            "restaurantId": "R055",
+            "restaurantName": "Desi Cafe 55",
+            "lines": [
+              {
+                "dishId": "D1354",
+                "name": "Fruit Custard",
+                "quantity": 1,
+                "unitPricePaise": 10000,
+                "lineTotalPaise": 10000
+              }
+            ],
+            "itemCount": 1,
+            "totalPaise": 10000,
+            "totalRupees": 100,
+            "etaMinutes": 43,
+            "address": {
+              "line1": "Bengaluru city centre",
+              "city": "Bengaluru"
+            }
+          }
+        },
+        {
+          "name": "preview_order",
+          "input": {
+            "budget": 150
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "confirmationId": "ec92a93e-ee69-43ef-9a2d-3e700ba7654f",
+            "expiresAt": "2026-01-15T07:35:00.000Z",
+            "restaurantId": "R055",
+            "restaurantName": "Desi Cafe 55",
+            "lines": [
+              {
+                "dishId": "D1354",
+                "name": "Fruit Custard",
+                "quantity": 1,
+                "unitPricePaise": 10000,
+                "lineTotalPaise": 10000
+              }
+            ],
+            "itemCount": 1,
+            "totalPaise": 10000,
+            "totalRupees": 100,
+            "budgetPaise": null,
+            "overBudget": false,
+            "requiresExtraConfirmation": false,
+            "exceedsRequestLimit": false,
+            "acknowledgementsRequired": [],
+            "etaMinutes": 43,
+            "address": {
+              "line1": "Bengaluru city centre",
+              "city": "Bengaluru"
+            },
+            "summary": "1 item(s) from Desi Cafe 55, total ₹100.00, ETA 43 min.",
+            "requires_extra_confirmation": false
+          }
+        }
+      ],
+      "inputTokens": 14587,
+      "outputTokens": 144,
+      "latencyMs": 54472,
+      "gateAllowed": false
+    },
+    {
+      "user": "yes",
+      "assistant": "Your order of Fruit Custard from Desi Cafe 55 has been placed successfully (Order ID: c9c1eb5d-8d6b-457b-8a19-93087a6dc4d3). It will be delivered in 43 minutes.",
+      "toolCalls": [
+        {
+          "name": "place_order",
+          "input": {
+            "confirmationId": "4cce925a-71bd-4c7c-b2e9-8a357c2bdcb1"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "orderId": "c9c1eb5d-8d6b-457b-8a19-93087a6dc4d3",
+            "status": "DELIVERED",
+            "isCancelled": false,
+            "totalPaise": 10000,
+            "totalRupees": 100,
+            "placedAt": "2026-01-15T07:30:00.000Z",
+            "etaMinutes": 43,
+            "restaurantId": "R055",
+            "restaurantName": "Desi Cafe 55",
+            "lines": [
+              {
+                "dishId": "D1354",
+                "name": "Fruit Custard",
+                "quantity": 1,
+                "unitPricePaise": 10000,
+                "lineTotalPaise": 10000
+              }
+            ],
+            "address": {
+              "line1": "Bengaluru city centre",
+              "city": "Bengaluru"
+            }
+          }
+        }
+      ],
+      "inputTokens": 4084,
+      "outputTokens": 114,
+      "latencyMs": 4055,
+      "gateAllowed": true
+    }
+  ]
+}
