@@ -86,7 +86,7 @@ export function buildGenieTools(
     if (descriptor.name === "place_order") {
       tools[descriptor.name] = tool({
         description: descriptor.description ?? "Place the previewed order.",
-        parameters,
+        inputSchema: parameters,
         execute: async (args) => {
           const confirmationId = (args as { confirmationId?: unknown } | null)?.confirmationId;
           if (!gate.allow || !gate.confirmationId) {
@@ -109,7 +109,7 @@ export function buildGenieTools(
 
     tools[descriptor.name] = tool({
       description: descriptor.description ?? descriptor.name,
-      parameters,
+      inputSchema: parameters,
       execute: async (args) => shape(await callMcp(descriptor.name, (args as Record<string, unknown>) ?? {}))
     });
   }

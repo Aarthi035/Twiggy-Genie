@@ -1,12 +1,11 @@
 /**
  * The browser half of one Genie turn.
  *
- * It posts the transcript to `/api/chat` and reads back the AI SDK data
- * stream, turning it into three things the UI needs: streamed text, a tool
- * trace (name, arguments, result and how long each call took) and the one
- * clear error message the server produced.
+ * It posts the transcript to `/api/chat` and reads back the AI SDK's UI message
+ * stream (server-sent events), turning it into three things the UI needs:
+ * streamed text, a tool trace (name, arguments, result and how long each call
+ * took) and the one clear error message the server produced.
  */
-import { processDataStream } from "ai";
 
 /** One tool call the assistant made, with its timing. */
 export interface ToolTraceEntry {
@@ -58,6 +57,95 @@ function isRefusal(result: unknown): boolean {
 }
 
 /**
+ * The subset of the AI SDK's UI message stream chunks this app reacts to.
+ * Everything else (`start`, `start-step`, `finish`, …) is ignored on purpose.
+ */
+interface UiChunk {
+  type: string;
+  delta?: string;
+  errorText?: string;
+  toolCallId?: string;
+  toolName?: string;
+  input?: unknown;
+  output?: unknown;
+}
+
+/** Fold one stream chunk into the turn handlers. */
+function applyChunk(chunk: UiChunk, handlers: TurnHandlers): void {
+  switch (chunk.type) {
+    case "text-delta":
+      if (typeof chunk.delta === "string") handlers.onText(chunk.delta);
+      return;
+    case "tool-input-available":
+      if (typeof chunk.toolCallId === "string" && typeof chunk.toolName === "string") {
+        handlers.onToolCall({
+          id: chunk.toolCallId,
+          name: chunk.toolName,
+          args: chunk.input,
+          state: "running",
+          startedAt: Date.now()
+        });
+      }
+      return;
+    case "tool-output-available":
+      if (typeof chunk.toolCallId === "string") {
+        handlers.onToolResult({
+          id: chunk.toolCallId,
+          result: chunk.output,
+          isError: isRefusal(chunk.output),
+          finishedAt: Date.now()
+        });
+      }
+      return;
+    case "tool-output-error":
+      if (typeof chunk.toolCallId === "string") {
+        handlers.onToolResult({
+          id: chunk.toolCallId,
+          result: { ok: false, code: "TOOL_ERROR", message: chunk.errorText ?? GENERIC_ERROR },
+          isError: true,
+          finishedAt: Date.now()
+        });
+      }
+      return;
+    case "error":
+      handlers.onError(typeof chunk.errorText === "string" ? chunk.errorText : GENERIC_ERROR);
+      return;
+    default:
+      return;
+  }
+}
+
+/** Read a `data: {json}` SSE body, chunk by chunk, never buffering the whole turn. */
+async function readStream(body: ReadableStream<Uint8Array>, handlers: TurnHandlers): Promise<void> {
+  const reader = body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) return;
+    buffer += decoder.decode(value, { stream: true });
+
+    let newline: number;
+    while ((newline = buffer.indexOf("\n")) !== -1) {
+      const line = buffer.slice(0, newline).trim();
+      buffer = buffer.slice(newline + 1);
+      if (!line.startsWith("data:")) continue;
+      const payload = line.slice("data:".length).trim();
+      if (payload === "" || payload === "[DONE]") continue;
+
+      let chunk: UiChunk;
+      try {
+        chunk = JSON.parse(payload) as UiChunk;
+      } catch {
+        continue;
+      }
+      applyChunk(chunk, handlers);
+    }
+  }
+}
+
+/**
  * Stream one turn. Never throws: every failure is delivered through
  * `handlers.onError` so the chat stays usable.
  */
@@ -90,27 +178,7 @@ export async function streamTurn(
   }
 
   try {
-    await processDataStream({
-      stream: response.body,
-      onTextPart: (text: string) => handlers.onText(text),
-      onToolCallPart: (part: { toolCallId: string; toolName: string; args: unknown }) =>
-        handlers.onToolCall({
-          id: part.toolCallId,
-          name: part.toolName,
-          args: part.args,
-          state: "running",
-          startedAt: Date.now()
-        }),
-      onToolResultPart: (part: { toolCallId: string; result: unknown }) =>
-        handlers.onToolResult({
-          id: part.toolCallId,
-          result: part.result,
-          isError: isRefusal(part.result),
-          finishedAt: Date.now()
-        }),
-      onErrorPart: (message: unknown) =>
-        handlers.onError(typeof message === "string" ? message : GENERIC_ERROR)
-    });
+    await readStream(response.body, handlers);
   } catch (error) {
     if ((error as { name?: string } | null)?.name === "AbortError") return;
     handlers.onError(GENERIC_ERROR);

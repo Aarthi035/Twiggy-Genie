@@ -12,7 +12,7 @@
  * that tries to preview and place in one turn is refused in code. Nothing about
  * the model decides whether an order may be placed.
  */
-import { convertToCoreMessages, streamText } from "ai";
+import { stepCountIs, streamText, type ModelMessage } from "ai";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { COOKIE } from "@/lib/env";
@@ -28,9 +28,8 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 interface ChatMessage {
-  role: "system" | "user" | "assistant" | "data";
+  role: "system" | "user" | "assistant";
   content: string;
-  id?: string;
 }
 
 interface ChatBody {
@@ -101,9 +100,9 @@ export async function POST(request: Request): Promise<Response> {
   const result = streamText({
     model,
     system,
-    messages: convertToCoreMessages(messages as Array<Omit<ChatMessage, "id">>),
+    messages: messages as ModelMessage[],
     tools,
-    maxSteps: 8,
+    stopWhen: stepCountIs(8),
     maxRetries: 2,
     onError: ({ error }) => console.error("[genie] model error", error),
     onFinish: () => {
@@ -111,8 +110,8 @@ export async function POST(request: Request): Promise<Response> {
     }
   });
 
-  const response = result.toDataStreamResponse({
-    getErrorMessage: (error) => describeLlmError(error).message
+  const response = result.toUIMessageStreamResponse({
+    onError: (error) => describeLlmError(error).message
   });
   if (setCookie) response.headers.append("set-cookie", setCookie);
   return response;

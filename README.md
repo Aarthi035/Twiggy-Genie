@@ -42,7 +42,7 @@ Create a Vercel project from this repo and use these exact settings.
 | Install Command | `pnpm install` (default) |
 | Build Command | `next build` (default) |
 | Output Directory | `.next` (default) |
-| Node.js Version | `20.x` |
+| Node.js Version | `24.x` |
 
 **Environment Variables** (Production and Preview)
 
@@ -51,10 +51,15 @@ Create a Vercel project from this repo and use these exact settings.
 | `API_URL` | `https://twiggy-genie-9i8t.onrender.com` | Server-only. Render API + MCP base URL, no trailing slash. |
 | `NEXT_PUBLIC_API_URL` | `https://twiggy-genie-9i8t.onrender.com` | Same URL, used to display the `/mcp` URL on the settings page. |
 | `LLM_PROVIDER` | `google` | or `groq`. |
-| `LLM_MODEL` | `gemini-2.0-flash` | e.g. `llama-3.3-70b-versatile` for Groq. |
+| `LLM_MODEL` | `gemini-3.8-flash` | e.g. `llama-3.3-70b-versatile` for Groq. |
 | `GOOGLE_API_KEY` | *(your key)* | Required when `LLM_PROVIDER=google`. |
 | `GROQ_API_KEY` | *(your key)* | Required when `LLM_PROVIDER=groq`. |
 | `GATE_SECRET` | *(random 64-hex string)* | Signs the confirmation-gate cookie. Generate with `openssl rand -hex 32`. |
+
+`gemini-3.8-flash` is a Gemini 3 model, so it needs the AI SDK v5 provider line
+(`ai@5` + `@ai-sdk/google@2`): Gemini 3 signs every function call with a
+`thoughtSignature` and requires it back on the next step. The v4 provider line
+drops it and Gemini answers `400 INVALID_ARGUMENT`.
 
 On the Render service, add the Vercel domain to `MCP_ALLOWED_ORIGINS` (comma
 separated, no ports) so the server-to-server MCP connection's Origin check passes.

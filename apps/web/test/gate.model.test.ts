@@ -7,8 +7,8 @@
  * yet, so the wrapped `place_order` must refuse and the MCP server must never
  * be asked to place an order.
  */
-import { streamText } from "ai";
-import { convertArrayToReadableStream, MockLanguageModelV1 } from "ai/test";
+import { stepCountIs, streamText } from "ai";
+import { convertArrayToReadableStream, MockLanguageModelV2 } from "ai/test";
 import { describe, expect, it } from "vitest";
 import { buildGenieTools } from "../lib/genie";
 import type { McpToolDescriptor, McpToolResult } from "../lib/mcp";
@@ -27,7 +27,7 @@ const MCP_TOOLS: McpToolDescriptor[] = [
 ];
 
 /** The exact return type of a mock model's streaming call. */
-type DoStreamResult = Awaited<ReturnType<MockLanguageModelV1["doStream"]>>;
+type DoStreamResult = Awaited<ReturnType<MockLanguageModelV2["doStream"]>>;
 /** One part of that stream (text delta, tool call, finish, …). */
 type StreamPart = DoStreamResult["stream"] extends ReadableStream<infer P> ? P : never;
 
@@ -36,9 +36,9 @@ type StreamPart = DoStreamResult["stream"] extends ReadableStream<infer P> ? P :
  * text. The tool calls happen in a SINGLE turn — exactly the case the gate must
  * stop.
  */
-function modelTryingInOneTurn(calls: Array<{ id: string; name: string; args: unknown }>): MockLanguageModelV1 {
+function modelTryingInOneTurn(calls: Array<{ id: string; name: string; args: unknown }>): MockLanguageModelV2 {
   let step = 0;
-  return new MockLanguageModelV1({
+  return new MockLanguageModelV2({
     doStream: async (): Promise<DoStreamResult> => {
       step += 1;
       const parts: StreamPart[] =
@@ -46,25 +46,25 @@ function modelTryingInOneTurn(calls: Array<{ id: string; name: string; args: unk
           ? [
               ...calls.map((call) => ({
                 type: "tool-call" as const,
-                toolCallType: "function" as const,
                 toolCallId: call.id,
                 toolName: call.name,
-                args: JSON.stringify(call.args)
+                input: JSON.stringify(call.args)
               })),
               {
                 type: "finish" as const,
                 finishReason: "tool-calls" as const,
-                usage: { promptTokens: 1, completionTokens: 1 }
+                usage: { inputTokens: 1, outputTokens: 1, totalTokens: 2 }
               }
             ]
           : [
-              { type: "text-delta" as const, textDelta: "Done." },
-              { type: "finish" as const, finishReason: "stop" as const, usage: { promptTokens: 1, completionTokens: 1 } }
+              { type: "text-delta" as const, id: "t1", delta: "Done." },
+              {
+                type: "finish" as const,
+                finishReason: "stop" as const,
+                usage: { inputTokens: 1, outputTokens: 1, totalTokens: 2 }
+              }
             ];
-      return {
-        stream: convertArrayToReadableStream(parts),
-        rawCall: { rawPrompt: null, rawSettings: {} }
-      };
+      return { stream: convertArrayToReadableStream(parts) };
     }
   });
 }
@@ -83,19 +83,19 @@ function recordingCaller(): { call: (name: string, args: Record<string, unknown>
 
 async function runTurn(
   tools: ReturnType<typeof buildGenieTools>,
-  model: MockLanguageModelV1
-): Promise<Array<{ toolName: string; result: unknown }>> {
+  model: MockLanguageModelV2
+): Promise<Array<{ toolName: string; output: unknown }>> {
   const result = streamText({
     model,
     system: "You are Genie.",
     messages: [{ role: "user", content: "order me a biryani" }],
     tools,
-    maxSteps: 8
+    stopWhen: stepCountIs(8)
   });
   // Force the multi-step loop to run to completion, then inspect every step.
   await result.consumeStream();
   const steps = await result.steps;
-  return steps.flatMap((step) => step.toolResults) as Array<{ toolName: string; result: unknown }>;
+  return steps.flatMap((step) => step.toolResults) as Array<{ toolName: string; output: unknown }>;
 }
 
 describe("the place_order code gate", () => {
@@ -113,7 +113,7 @@ describe("the place_order code gate", () => {
     expect(names).toEqual(["preview_order"]);
 
     const placeResult = results.find((r) => r.toolName === "place_order");
-    expect(placeResult?.result).toMatchObject({ ok: false, code: "CONFIRMATION_REQUIRED" });
+    expect(placeResult?.output).toMatchObject({ ok: false, code: "CONFIRMATION_REQUIRED" });
   });
 
   it("also refuses when the model guesses a confirmation id instead of the server's", async () => {
@@ -124,7 +124,7 @@ describe("the place_order code gate", () => {
     const results = await runTurn(tools, model);
 
     expect(names).toEqual([]);
-    expect(results.find((r) => r.toolName === "place_order")?.result).toMatchObject({
+    expect(results.find((r) => r.toolName === "place_order")?.output).toMatchObject({
       ok: false,
       code: "CONFIRMATION_MISMATCH"
     });
@@ -140,6 +140,6 @@ describe("the place_order code gate", () => {
     const results = await runTurn(tools, model);
 
     expect(names).toEqual(["place_order"]);
-    expect(results.find((r) => r.toolName === "place_order")?.result).toMatchObject({ ok: true });
+    expect(results.find((r) => r.toolName === "place_order")?.output).toMatchObject({ ok: true });
   });
 });

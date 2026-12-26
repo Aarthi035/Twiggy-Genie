@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -11,11 +14,11 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@ai-sdk/google": "1.1.17",
-    "@ai-sdk/groq": "1.1.8",
+    "@ai-sdk/google": "2.0.116",
+    "@ai-sdk/groq": "2.0.66",
     "@modelcontextprotocol/client": "2.6.0",
     "@twiggy/core": "workspace:*",
-    "ai": "4.1.51",
+    "ai": "5.0.303",
     "next": "15.1.6",
     "react": "19.0.0",
     "react-dom": "19.0.0",
