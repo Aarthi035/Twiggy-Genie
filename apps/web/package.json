@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=24"
+    "node": "24.x"
   },
   "scripts": {
     "dev": "next dev",
@@ -19,7 +19,7 @@
     "@modelcontextprotocol/client": "2.6.0",
     "@twiggy/core": "workspace:*",
     "ai": "5.0.303",
-    "next": "15.1.6",
+    "next": "15.5.31",
     "react": "19.0.0",
     "react-dom": "19.0.0",
     "zod": "4.6.7"
