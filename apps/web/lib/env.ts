@@ -18,7 +18,7 @@ export const LLM_PROVIDER = (process.env.LLM_PROVIDER ?? "google").trim().toLowe
 /** Model id for the chosen provider. */
 export const LLM_MODEL =
   process.env.LLM_MODEL?.trim() ||
-  (LLM_PROVIDER === "groq" ? "llama-3.3-70b-versatile" : "gemini-3.8-flash");
+  (LLM_PROVIDER === "groq" ? "llama-3.3-70b-versatile" : "gemini-3.1-flash-lite");
 
 /** Secret that signs the confirmation-gate cookie. Required in production. */
 export const GATE_SECRET = process.env.GATE_SECRET?.trim() ?? "";

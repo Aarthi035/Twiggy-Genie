@@ -7,8 +7,9 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import request from "supertest";
 import type { Client } from "@modelcontextprotocol/client";
+import { eq } from "drizzle-orm";
 import { createApp } from "../src/app";
-import { orders } from "../src/db/schema";
+import { cartItems, carts, confirmationIds, orders } from "../src/db/schema";
 import { seedDatabase } from "../src/seed";
 import { setupTestDb, truncateAll, type TestContext } from "./helpers";
 import {
@@ -28,6 +29,8 @@ interface PreviewPayload {
   confirmationId: string;
   totalPaise: number;
   acknowledgementsRequired: string[];
+  address: { line1: string; city: string };
+  lines: Array<{ dishId: string; quantity: number; unitPricePaise: number }>;
 }
 
 describe("MCP orders", () => {
@@ -97,6 +100,18 @@ describe("MCP orders", () => {
     const preview = await client.callTool({ name: "preview_order", arguments: {} });
     expect(preview.isError).toBeFalsy();
     return payload<PreviewPayload>(preview);
+  }
+
+  /** The user a confirmation id belongs to, read straight from the row. */
+  async function userIdFor(confirmationId: string): Promise<string> {
+    const rows = await ctx.db
+      .select({ userId: confirmationIds.userId })
+      .from(confirmationIds)
+      .where(eq(confirmationIds.id, confirmationId))
+      .limit(1);
+    const userId = rows[0]?.userId;
+    expect(userId, "the confirmation id should belong to a user").toBeTruthy();
+    return userId!;
   }
 
   it("refuses an expired confirmation id (after the 5-minute TTL)", async () => {
@@ -176,6 +191,61 @@ describe("MCP orders", () => {
         arguments: { confirmationId: preview.confirmationId }
       });
       expect(errorCode(placed)).toBe("CART_CHANGED");
+    });
+  });
+
+  it("refuses when the price changed after the preview", async () => {
+    const token = await mintToken({ diet: "veg", allergens: [], city: "Bengaluru" });
+
+    await withClient(server.url, token, async (client) => {
+      const { cheap } = await pickDishes(client);
+      const preview = await addAndPreview(client, cheap.id, 1);
+
+      // Same dish, same quantity: only the price moved, so only the price part
+      // of the confirmation hash changes. That alone must force a new preview.
+      const userId = await userIdFor(preview.confirmationId);
+      const cart = (
+        await ctx.db.select({ id: carts.id }).from(carts).where(eq(carts.userId, userId)).limit(1)
+      )[0];
+      expect(cart?.id, "the user should have a cart").toBeTruthy();
+      await ctx.db
+        .update(cartItems)
+        .set({ unitPricePaise: cheap.pricePaise + 5_000 })
+        .where(eq(cartItems.cartId, cart!.id));
+
+      const placed = await client.callTool({
+        name: "place_order",
+        arguments: { confirmationId: preview.confirmationId }
+      });
+      expect(errorCode(placed)).toBe("CART_CHANGED");
+    });
+  });
+
+  it("places exactly the cart, total and address that was previewed", async () => {
+    const token = await mintToken({ diet: "veg", allergens: [], city: "Bengaluru" });
+
+    await withClient(server.url, token, async (client) => {
+      const { cheap } = await pickDishes(client);
+      const preview = await addAndPreview(client, cheap.id, 2);
+
+      const placed = await client.callTool({
+        name: "place_order",
+        arguments: { confirmationId: preview.confirmationId }
+      });
+      expect(errorCode(placed)).toBeNull();
+
+      const order = payload<{
+        totalPaise: number;
+        address: { line1: string; city: string };
+        lines: Array<{ dishId: string; quantity: number; unitPricePaise: number }>;
+      }>(placed);
+
+      // What lands on the order is exactly what the preview showed the customer.
+      expect(order.totalPaise).toBe(preview.totalPaise);
+      expect(order.address).toEqual(preview.address);
+      expect(order.lines.map((line) => [line.dishId, line.quantity, line.unitPricePaise])).toEqual(
+        preview.lines.map((line) => [line.dishId, line.quantity, line.unitPricePaise])
+      );
     });
   });
 

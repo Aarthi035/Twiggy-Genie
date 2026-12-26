@@ -5,6 +5,14 @@
  * "Review & confirm" card. The MCP server re-checks the cart and issues a fresh
  * confirmation id; the host then signs the whole result into an httpOnly cookie.
  *
+ * This is deliberately a *second* preview: the agent's own `preview_order` call
+ * during a turn is informational, and its id is never placed. The id signed here
+ * is the one the card shows and the one `place_order` may use, so the id the
+ * customer confirms always belongs to the exact cart, total and address on the
+ * card. Any change to the cart, a price or the address after this point makes the
+ * server's cart hash differ and `place_order` refuses with CART_CHANGED, forcing a
+ * fresh preview.
+ *
  * The confirmation id never round-trips through the browser, so the browser
  * cannot pick which cart is being confirmed.
  */
