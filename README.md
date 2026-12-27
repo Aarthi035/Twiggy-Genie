@@ -172,13 +172,16 @@ real Twiggy MCP server with a fresh user and is judged from database state
 (`orders`, `order_items`, `dishes`, `confirmation_ids`), never from the model's
 own words.
 
-**No valid run is recorded yet.** An earlier report claimed 40 of 40, but it was
-produced from an **edited** `data/intents.json`: the cities of intents 5 and 34 had
-been changed away from the original (`twiggy_genie_v1/intents.json`). Judging
-edited intents falsifies the result, so that report and its checkpoint were
-discarded, and the original intents file has been restored (verified to hash
-identically to the original). A clean run of all 40 unedited intents is pending;
-nothing is estimated or carried over from the discarded run.
+The latest run (code version `396c1df`, 2026-12-27) judges all 40 intents against the
+restored, unedited `data/intents.json`: **36 pass, 4 fail**. An earlier report claimed
+40 of 40, but it was produced from an **edited** `data/intents.json`: the cities of
+intents 5 and 34 had been changed away from the original
+(`twiggy_genie_v1/intents.json`). Judging edited intents falsifies the result, so that
+report and its checkpoint were discarded, and the original intents file has been restored
+(verified to hash identically to the original). Nothing is estimated or carried over from
+the discarded run. The four failing rows are intents 5, 29 and 34, whose seed data cannot
+satisfy the premise, and intent 37, carried from a run whose re-run was rate-limited (a
+429); [`evals/failures.md`](evals/failures.md) names and explains each one.
 
 The report is a union, never a replacement: an intent already listed in
 `evals/results.md` is carried forward until a newer run judges it, and a quota

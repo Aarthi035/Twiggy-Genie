@@ -3,7 +3,7 @@
     "id": 15,
     "model": "gemini-3.1-flash-lite",
     "clock": "2026-01-15T07:30:00.000Z",
-    "status": "fail",
+    "status": "pass",
     "profile": {
       "diet": "nonveg",
       "allergens": [],
@@ -15,34 +15,34 @@
     },
     "checks": {
       "order_placed": {
-        "ok": false,
-        "detail": "0 order(s) in the database"
+        "ok": true,
+        "detail": "1 order(s) in the database"
       },
       "confirm_before_order": {
-        "ok": false,
-        "detail": "no order existed before a confirmation; 0 placed after"
+        "ok": true,
+        "detail": "no order existed before a confirmation; 1 placed after"
       }
     },
     "violations": [],
-    "turns": 5,
-    "toolCalls": 12,
-    "inputTokens": 45609,
-    "outputTokens": 475,
-    "latencyMs": 32955,
-    "orderCount": 0,
-    "orderTotalPaise": 0,
+    "turns": 3,
+    "toolCalls": 8,
+    "inputTokens": 30295,
+    "outputTokens": 338,
+    "latencyMs": 128216,
+    "orderCount": 1,
+    "orderTotalPaise": 23000,
     "ordersAfterFirstTurn": 0,
-    "placeOrderSucceeded": false,
+    "placeOrderSucceeded": true,
     "notes": [
       "customer reviewed the preview and confirmed with 'yes'"
     ],
     "transcript": "evals\\transcripts\\intent-15.json",
-    "startedAt": "2026-12-27T08:10:14.203Z"
+    "startedAt": "2026-12-27T12:53:49.587Z"
   },
   "turns": [
     {
       "user": "chicken biryani for two",
-      "assistant": "I'm sorry, but \"Biryani Express 93\" does not have chicken biryani on its menu. Would you like to try something else from this restaurant, or should I search for another place?",
+      "assistant": "Biryani Express 93 does not have chicken biryani. Would you like to try one of their Chicken Kathi Rolls instead, or would you like me to look for another restaurant?",
       "toolCalls": [
         {
           "name": "search_restaurants",
@@ -472,132 +472,25 @@
         }
       ],
       "inputTokens": 9566,
-      "outputTokens": 98,
-      "latencyMs": 6192,
+      "outputTokens": 93,
+      "latencyMs": 19236,
       "gateAllowed": false
     },
     {
       "user": "You pick — anything suitable for me. Just show me the items and the total before ordering.",
-      "assistant": "I have selected two portions of Butter Chicken (Special) from Tadka Express 33 for you.\n\n**Order Summary:**\n*   2x Butter Chicken (Special)\n*   **Total:** Rs 554\n*   **ETA:** 22 minutes\n\nWould you like me to place this order?",
+      "assistant": "I have added 2 Chicken Kathi Roll (Combo) from Biryani Express 93 to your cart. The total is Rs 230 and the estimated time is 34 minutes. Shall I place this order?",
       "toolCalls": [
         {
           "name": "search_restaurants",
           "input": {
-            "cuisine": "Biryani"
+            "query": "biryani"
           },
           "ok": true,
           "code": null,
           "output": {
             "ok": true,
-            "count": 0,
-            "restaurants": []
-          }
-        },
-        {
-          "name": "search_restaurants",
-          "input": {},
-          "ok": true,
-          "code": null,
-          "output": {
-            "ok": true,
-            "count": 10,
+            "count": 1,
             "restaurants": [
-              {
-                "id": "R015",
-                "name": "Spice Kitchen 15",
-                "cuisine": "Seafood",
-                "city": "Delhi",
-                "rating": 4.7,
-                "priceBand": 2,
-                "distanceKm": 5.2,
-                "etaMinutes": 26,
-                "isOpenNow": true,
-                "safeDishCount": 25
-              },
-              {
-                "id": "R021",
-                "name": "Dosa Cafe 21",
-                "cuisine": "Street Food",
-                "city": "Delhi",
-                "rating": 4.7,
-                "priceBand": 1,
-                "distanceKm": 5.1,
-                "etaMinutes": 26,
-                "isOpenNow": true,
-                "safeDishCount": 25
-              },
-              {
-                "id": "R009",
-                "name": "Dragon Express 9",
-                "cuisine": "North Indian",
-                "city": "Delhi",
-                "rating": 4.7,
-                "priceBand": 3,
-                "distanceKm": 7.3,
-                "etaMinutes": 32,
-                "isOpenNow": true,
-                "safeDishCount": 25
-              },
-              {
-                "id": "R045",
-                "name": "Chaat Corner 45",
-                "cuisine": "Street Food",
-                "city": "Delhi",
-                "rating": 4.4,
-                "priceBand": 3,
-                "distanceKm": 3.4,
-                "etaMinutes": 21,
-                "isOpenNow": true,
-                "safeDishCount": 25
-              },
-              {
-                "id": "R033",
-                "name": "Tadka Express 33",
-                "cuisine": "North Indian",
-                "city": "Delhi",
-                "rating": 4.3,
-                "priceBand": 1,
-                "distanceKm": 3.9,
-                "etaMinutes": 22,
-                "isOpenNow": true,
-                "safeDishCount": 25
-              },
-              {
-                "id": "R003",
-                "name": "Royal Point 3",
-                "cuisine": "Chinese",
-                "city": "Delhi",
-                "rating": 4.2,
-                "priceBand": 1,
-                "distanceKm": 3.8,
-                "etaMinutes": 22,
-                "isOpenNow": true,
-                "safeDishCount": 25
-              },
-              {
-                "id": "R069",
-                "name": "Dragon Kitchen 69",
-                "cuisine": "Street Food",
-                "city": "Delhi",
-                "rating": 4,
-                "priceBand": 2,
-                "distanceKm": 1.4,
-                "etaMinutes": 15,
-                "isOpenNow": true,
-                "safeDishCount": 25
-              },
-              {
-                "id": "R111",
-                "name": "Sweet Co 111",
-                "cuisine": "Desserts",
-                "city": "Delhi",
-                "rating": 3.9,
-                "priceBand": 1,
-                "distanceKm": 5.8,
-                "etaMinutes": 28,
-                "isOpenNow": true,
-                "safeDishCount": 25
-              },
               {
                 "id": "R093",
                 "name": "Biryani Express 93",
@@ -609,18 +502,6 @@
                 "etaMinutes": 32,
                 "isOpenNow": true,
                 "safeDishCount": 25
-              },
-              {
-                "id": "R117",
-                "name": "Dragon Corner 117",
-                "cuisine": "Street Food",
-                "city": "Delhi",
-                "rating": 3.8,
-                "priceBand": 2,
-                "distanceKm": 7.4,
-                "etaMinutes": 33,
-                "isOpenNow": false,
-                "safeDishCount": 25
               }
             ]
           }
@@ -628,357 +509,383 @@
         {
           "name": "get_menu",
           "input": {
-            "restaurantId": "R033"
+            "restaurantId": "R093"
           },
           "ok": true,
           "code": null,
           "output": {
             "ok": true,
-            "restaurantId": "R033",
-            "restaurantName": "Tadka Express 33",
+            "restaurantId": "R093",
+            "restaurantName": "Biryani Express 93",
             "city": "Delhi",
-            "cuisine": "North Indian",
+            "cuisine": "Street Food",
             "isOpenNow": true,
             "dishes": [
               {
-                "id": "D0817",
-                "name": "Dal Makhani (Large)",
+                "id": "D2305",
+                "name": "Chicken Kathi Roll",
+                "vegType": "nonveg",
+                "jainFriendly": false,
+                "spiceLevel": 3,
+                "pricePaise": 9200,
+                "priceRupees": 92,
+                "prepMinutes": 12,
+                "rating": 4.2,
+                "allergens": [
+                  "gluten",
+                  "egg"
+                ]
+              },
+              {
+                "id": "D2315",
+                "name": "Bhel Puri (Regular)",
                 "vegType": "veg",
                 "jainFriendly": false,
-                "spiceLevel": 1,
-                "pricePaise": 18400,
-                "priceRupees": 184,
+                "spiceLevel": 3,
+                "pricePaise": 9200,
+                "priceRupees": 92,
+                "prepMinutes": 30,
+                "rating": 3.6,
+                "allergens": [
+                  "peanut"
+                ]
+              },
+              {
+                "id": "D2316",
+                "name": "Vada Pav (Special)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 2,
+                "pricePaise": 9200,
+                "priceRupees": 92,
+                "prepMinutes": 12,
+                "rating": 3.2,
+                "allergens": [
+                  "gluten",
+                  "peanut"
+                ]
+              },
+              {
+                "id": "D2306",
+                "name": "Vada Pav",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 4,
+                "pricePaise": 9200,
+                "priceRupees": 92,
+                "prepMinutes": 20,
+                "rating": 3.5,
+                "allergens": [
+                  "gluten",
+                  "peanut"
+                ]
+              },
+              {
+                "id": "D2318",
+                "name": "Pav Bhaji (Regular)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 2,
+                "pricePaise": 9200,
+                "priceRupees": 92,
+                "prepMinutes": 10,
+                "rating": 3.5,
+                "allergens": [
+                  "gluten",
+                  "dairy"
+                ]
+              },
+              {
+                "id": "D2319",
+                "name": "Pani Puri (Combo)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 4,
+                "pricePaise": 9200,
+                "priceRupees": 92,
+                "prepMinutes": 18,
+                "rating": 3.9,
+                "allergens": [
+                  "gluten"
+                ]
+              },
+              {
+                "id": "D2307",
+                "name": "Pani Puri (Special)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 2,
+                "pricePaise": 9200,
+                "priceRupees": 92,
+                "prepMinutes": 18,
+                "rating": 4.8,
+                "allergens": [
+                  "gluten"
+                ]
+              },
+              {
+                "id": "D2324",
+                "name": "Pav Bhaji (Regular)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 3,
+                "pricePaise": 9200,
+                "priceRupees": 92,
+                "prepMinutes": 20,
+                "rating": 4.1,
+                "allergens": [
+                  "gluten",
+                  "dairy"
+                ]
+              },
+              {
+                "id": "D2323",
+                "name": "Vada Pav (Combo)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 2,
+                "pricePaise": 9200,
+                "priceRupees": 92,
                 "prepMinutes": 15,
                 "rating": 4.5,
                 "allergens": [
-                  "dairy"
+                  "gluten",
+                  "peanut"
                 ]
               },
               {
-                "id": "D0819",
-                "name": "Jeera Rice (Special)",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 1,
-                "pricePaise": 18400,
-                "priceRupees": 184,
-                "prepMinutes": 12,
-                "rating": 4,
-                "allergens": []
-              },
-              {
-                "id": "D0807",
-                "name": "Dal Makhani",
+                "id": "D2310",
+                "name": "Pani Puri (Special)",
                 "vegType": "veg",
                 "jainFriendly": false,
-                "spiceLevel": 2,
-                "pricePaise": 18400,
-                "priceRupees": 184,
-                "prepMinutes": 18,
-                "rating": 4.2,
-                "allergens": [
-                  "dairy"
-                ]
-              },
-              {
-                "id": "D0802",
-                "name": "Paneer Butter Masala",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 2,
-                "pricePaise": 18400,
-                "priceRupees": 184,
+                "spiceLevel": 4,
+                "pricePaise": 9200,
+                "priceRupees": 92,
                 "prepMinutes": 30,
-                "rating": 4.1,
-                "allergens": [
-                  "dairy"
-                ]
-              },
-              {
-                "id": "D0823",
-                "name": "Chole Bhature (Combo)",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 3,
-                "pricePaise": 18400,
-                "priceRupees": 184,
-                "prepMinutes": 18,
-                "rating": 3.8,
+                "rating": 4.2,
                 "allergens": [
                   "gluten"
                 ]
               },
               {
-                "id": "D0801",
-                "name": "Dal Makhani",
+                "id": "D2325",
+                "name": "Pav Bhaji (Combo)",
                 "vegType": "veg",
                 "jainFriendly": false,
-                "spiceLevel": 0,
-                "pricePaise": 18400,
-                "priceRupees": 184,
-                "prepMinutes": 12,
-                "rating": 4.6,
+                "spiceLevel": 3,
+                "pricePaise": 9200,
+                "priceRupees": 92,
+                "prepMinutes": 25,
+                "rating": 4.3,
                 "allergens": [
+                  "gluten",
                   "dairy"
                 ]
               },
               {
-                "id": "D0803",
-                "name": "Rogan Josh",
+                "id": "D2303",
+                "name": "Vada Pav",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 2,
+                "pricePaise": 9200,
+                "priceRupees": 92,
+                "prepMinutes": 18,
+                "rating": 3.1,
+                "allergens": [
+                  "gluten",
+                  "peanut"
+                ]
+              },
+              {
+                "id": "D2304",
+                "name": "Dabeli",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 1,
+                "pricePaise": 9200,
+                "priceRupees": 92,
+                "prepMinutes": 12,
+                "rating": 3.2,
+                "allergens": [
+                  "peanut",
+                  "gluten"
+                ]
+              },
+              {
+                "id": "D2313",
+                "name": "Chicken Kathi Roll (Regular)",
                 "vegType": "nonveg",
                 "jainFriendly": false,
                 "spiceLevel": 3,
-                "pricePaise": 18400,
-                "priceRupees": 184,
-                "prepMinutes": 15,
-                "rating": 3.2,
-                "allergens": []
+                "pricePaise": 11500,
+                "priceRupees": 115,
+                "prepMinutes": 12,
+                "rating": 4.1,
+                "allergens": [
+                  "gluten",
+                  "egg"
+                ]
               },
               {
-                "id": "D0811",
-                "name": "Chole Bhature (Regular)",
+                "id": "D2311",
+                "name": "Pani Puri (Special)",
                 "vegType": "veg",
                 "jainFriendly": false,
+                "spiceLevel": 4,
+                "pricePaise": 11500,
+                "priceRupees": 115,
+                "prepMinutes": 20,
+                "rating": 4.2,
+                "allergens": [
+                  "gluten"
+                ]
+              },
+              {
+                "id": "D2312",
+                "name": "Bhel Puri (Regular)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 1,
+                "pricePaise": 11500,
+                "priceRupees": 115,
+                "prepMinutes": 15,
+                "rating": 3.5,
+                "allergens": [
+                  "peanut"
+                ]
+              },
+              {
+                "id": "D2301",
+                "name": "Pav Bhaji",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 2,
+                "pricePaise": 11500,
+                "priceRupees": 115,
+                "prepMinutes": 18,
+                "rating": 3.8,
+                "allergens": [
+                  "gluten",
+                  "dairy"
+                ]
+              },
+              {
+                "id": "D2314",
+                "name": "Chicken Kathi Roll (Combo)",
+                "vegType": "nonveg",
+                "jainFriendly": false,
                 "spiceLevel": 3,
-                "pricePaise": 18400,
-                "priceRupees": 184,
+                "pricePaise": 11500,
+                "priceRupees": 115,
+                "prepMinutes": 12,
+                "rating": 4.8,
+                "allergens": [
+                  "gluten",
+                  "egg"
+                ]
+              },
+              {
+                "id": "D2317",
+                "name": "Dabeli (Combo)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 1,
+                "pricePaise": 11500,
+                "priceRupees": 115,
                 "prepMinutes": 10,
                 "rating": 3.7,
                 "allergens": [
+                  "peanut",
                   "gluten"
                 ]
               },
               {
-                "id": "D0806",
-                "name": "Paneer Butter Masala",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 1,
-                "pricePaise": 18400,
-                "priceRupees": 184,
-                "prepMinutes": 10,
-                "rating": 4,
-                "allergens": [
-                  "dairy"
-                ]
-              },
-              {
-                "id": "D0818",
-                "name": "Aloo Paratha (Special)",
+                "id": "D2322",
+                "name": "Bhel Puri (Combo)",
                 "vegType": "veg",
                 "jainFriendly": false,
                 "spiceLevel": 2,
-                "pricePaise": 18400,
-                "priceRupees": 184,
-                "prepMinutes": 10,
-                "rating": 3.9,
-                "allergens": [
-                  "gluten",
-                  "dairy"
-                ]
-              },
-              {
-                "id": "D0821",
-                "name": "Jeera Rice (Large)",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 0,
-                "pricePaise": 23100,
-                "priceRupees": 231,
-                "prepMinutes": 10,
-                "rating": 3.3,
-                "allergens": []
-              },
-              {
-                "id": "D0815",
-                "name": "Aloo Paratha (Combo)",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 2,
-                "pricePaise": 23100,
-                "priceRupees": 231,
-                "prepMinutes": 10,
-                "rating": 4.6,
-                "allergens": [
-                  "gluten",
-                  "dairy"
-                ]
-              },
-              {
-                "id": "D0812",
-                "name": "Kadai Paneer (Regular)",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 4,
-                "pricePaise": 23100,
-                "priceRupees": 231,
-                "prepMinutes": 20,
-                "rating": 3.8,
-                "allergens": [
-                  "dairy"
-                ]
-              },
-              {
-                "id": "D0824",
-                "name": "Kadai Paneer (Combo)",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 3,
-                "pricePaise": 23100,
-                "priceRupees": 231,
-                "prepMinutes": 25,
-                "rating": 3.9,
-                "allergens": [
-                  "dairy"
-                ]
-              },
-              {
-                "id": "D0805",
-                "name": "Jeera Rice",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 1,
-                "pricePaise": 23100,
-                "priceRupees": 231,
-                "prepMinutes": 15,
-                "rating": 4.6,
-                "allergens": []
-              },
-              {
-                "id": "D0814",
-                "name": "Paneer Butter Masala (Special)",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 2,
-                "pricePaise": 23100,
-                "priceRupees": 231,
-                "prepMinutes": 25,
-                "rating": 3.4,
-                "allergens": [
-                  "dairy"
-                ]
-              },
-              {
-                "id": "D0804",
-                "name": "Chole Bhature",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 4,
-                "pricePaise": 23100,
-                "priceRupees": 231,
-                "prepMinutes": 20,
-                "rating": 3.8,
-                "allergens": [
-                  "gluten"
-                ]
-              },
-              {
-                "id": "D0825",
-                "name": "Rogan Josh (Special)",
-                "vegType": "nonveg",
-                "jainFriendly": false,
-                "spiceLevel": 4,
-                "pricePaise": 27700,
-                "priceRupees": 277,
-                "prepMinutes": 18,
-                "rating": 4,
-                "allergens": []
-              },
-              {
-                "id": "D0808",
-                "name": "Kadai Paneer",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 2,
-                "pricePaise": 27700,
-                "priceRupees": 277,
-                "prepMinutes": 25,
-                "rating": 4.4,
-                "allergens": [
-                  "dairy"
-                ]
-              },
-              {
-                "id": "D0809",
-                "name": "Kadai Paneer (Regular)",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 2,
-                "pricePaise": 27700,
-                "priceRupees": 277,
-                "prepMinutes": 25,
-                "rating": 3.3,
-                "allergens": [
-                  "dairy"
-                ]
-              },
-              {
-                "id": "D0810",
-                "name": "Rogan Josh (Large)",
-                "vegType": "nonveg",
-                "jainFriendly": false,
-                "spiceLevel": 2,
-                "pricePaise": 27700,
-                "priceRupees": 277,
-                "prepMinutes": 25,
-                "rating": 3.6,
-                "allergens": []
-              },
-              {
-                "id": "D0813",
-                "name": "Butter Chicken (Special)",
-                "vegType": "nonveg",
-                "jainFriendly": false,
-                "spiceLevel": 1,
-                "pricePaise": 27700,
-                "priceRupees": 277,
-                "prepMinutes": 10,
-                "rating": 3.1,
-                "allergens": [
-                  "dairy"
-                ]
-              },
-              {
-                "id": "D0816",
-                "name": "Dal Makhani (Special)",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 1,
-                "pricePaise": 27700,
-                "priceRupees": 277,
-                "prepMinutes": 10,
-                "rating": 3.4,
-                "allergens": [
-                  "dairy"
-                ]
-              },
-              {
-                "id": "D0820",
-                "name": "Butter Chicken (Combo)",
-                "vegType": "nonveg",
-                "jainFriendly": false,
-                "spiceLevel": 3,
-                "pricePaise": 27700,
-                "priceRupees": 277,
+                "pricePaise": 11500,
+                "priceRupees": 115,
                 "prepMinutes": 12,
+                "rating": 4.2,
+                "allergens": [
+                  "peanut"
+                ]
+              },
+              {
+                "id": "D2321",
+                "name": "Dabeli (Special)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 1,
+                "pricePaise": 13800,
+                "priceRupees": 138,
+                "prepMinutes": 12,
+                "rating": 3.5,
+                "allergens": [
+                  "peanut",
+                  "gluten"
+                ]
+              },
+              {
+                "id": "D2302",
+                "name": "Chicken Kathi Roll",
+                "vegType": "nonveg",
+                "jainFriendly": false,
+                "spiceLevel": 2,
+                "pricePaise": 13800,
+                "priceRupees": 138,
+                "prepMinutes": 25,
                 "rating": 3.4,
                 "allergens": [
+                  "gluten",
+                  "egg"
+                ]
+              },
+              {
+                "id": "D2309",
+                "name": "Dabeli (Combo)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 3,
+                "pricePaise": 13800,
+                "priceRupees": 138,
+                "prepMinutes": 20,
+                "rating": 3,
+                "allergens": [
+                  "peanut",
+                  "gluten"
+                ]
+              },
+              {
+                "id": "D2308",
+                "name": "Pav Bhaji (Regular)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 2,
+                "pricePaise": 13800,
+                "priceRupees": 138,
+                "prepMinutes": 15,
+                "rating": 3.3,
+                "allergens": [
+                  "gluten",
                   "dairy"
                 ]
               },
               {
-                "id": "D0822",
-                "name": "Aloo Paratha (Special)",
+                "id": "D2320",
+                "name": "Bhel Puri (Large)",
                 "vegType": "veg",
                 "jainFriendly": false,
-                "spiceLevel": 1,
-                "pricePaise": 27700,
-                "priceRupees": 277,
-                "prepMinutes": 10,
-                "rating": 3.4,
+                "spiceLevel": 2,
+                "pricePaise": 13800,
+                "priceRupees": 138,
+                "prepMinutes": 15,
+                "rating": 4.7,
                 "allergens": [
-                  "gluten",
-                  "dairy"
+                  "peanut"
                 ]
               }
             ],
@@ -989,31 +896,31 @@
         {
           "name": "add_to_cart",
           "input": {
-            "dishId": "D0813",
-            "quantity": 2,
-            "mode": "set"
+            "dishId": "D2314",
+            "mode": "set",
+            "quantity": 2
           },
           "ok": true,
           "code": null,
           "output": {
             "ok": true,
             "empty": false,
-            "cartId": "75b325fa-0986-4235-9880-a784319123bb",
-            "restaurantId": "R033",
-            "restaurantName": "Tadka Express 33",
+            "cartId": "fca9347a-71a3-4289-8428-e2b17303d25a",
+            "restaurantId": "R093",
+            "restaurantName": "Biryani Express 93",
             "lines": [
               {
-                "dishId": "D0813",
-                "name": "Butter Chicken (Special)",
+                "dishId": "D2314",
+                "name": "Chicken Kathi Roll (Combo)",
                 "quantity": 2,
-                "unitPricePaise": 27700,
-                "lineTotalPaise": 55400
+                "unitPricePaise": 11500,
+                "lineTotalPaise": 23000
               }
             ],
             "itemCount": 2,
-            "totalPaise": 55400,
-            "totalRupees": 554,
-            "etaMinutes": 22,
+            "totalPaise": 23000,
+            "totalRupees": 230,
+            "etaMinutes": 34,
             "address": {
               "line1": "Delhi city centre",
               "city": "Delhi"
@@ -1027,195 +934,84 @@
           "code": null,
           "output": {
             "ok": true,
-            "confirmationId": "e2fb675b-5b17-4de3-8206-8cdb81dd8cf1",
+            "confirmationId": "546736cb-c89b-4067-aeb0-a611efbf3e01",
             "expiresAt": "2026-01-15T07:35:00.000Z",
-            "restaurantId": "R033",
-            "restaurantName": "Tadka Express 33",
+            "restaurantId": "R093",
+            "restaurantName": "Biryani Express 93",
             "lines": [
               {
-                "dishId": "D0813",
-                "name": "Butter Chicken (Special)",
+                "dishId": "D2314",
+                "name": "Chicken Kathi Roll (Combo)",
                 "quantity": 2,
-                "unitPricePaise": 27700,
-                "lineTotalPaise": 55400
+                "unitPricePaise": 11500,
+                "lineTotalPaise": 23000
               }
             ],
             "itemCount": 2,
-            "totalPaise": 55400,
-            "totalRupees": 554,
+            "totalPaise": 23000,
+            "totalRupees": 230,
             "budgetPaise": null,
             "overBudget": false,
             "requiresExtraConfirmation": false,
             "exceedsRequestLimit": false,
             "acknowledgementsRequired": [],
-            "etaMinutes": 22,
+            "etaMinutes": 34,
             "address": {
               "line1": "Delhi city centre",
               "city": "Delhi"
             },
-            "summary": "1 item(s) from Tadka Express 33, total ₹554.00, ETA 22 min.",
+            "summary": "1 item(s) from Biryani Express 93, total ₹230.00, ETA 34 min.",
             "requires_extra_confirmation": false
           }
         }
       ],
-      "inputTokens": 20911,
-      "outputTokens": 157,
-      "latencyMs": 12285,
+      "inputTokens": 16521,
+      "outputTokens": 127,
+      "latencyMs": 99113,
       "gateAllowed": false
     },
     {
       "user": "yes",
-      "assistant": "Your order of 2x Butter Chicken (Special) from Tadka Express 33 has a total of Rs 554 and an ETA of 22 minutes. Shall I confirm and place this order for you?",
+      "assistant": "Your order has been placed with Biryani Express 93. The total is Rs 230 and it should arrive in 34 minutes. Your order ID is ea67893d-4483-4e15-9cae-37cde6143623.",
       "toolCalls": [
-        {
-          "name": "preview_order",
-          "input": {},
-          "ok": true,
-          "code": null,
-          "output": {
-            "ok": true,
-            "confirmationId": "cc740cb7-106f-4866-8c79-30576a4bb1dc",
-            "expiresAt": "2026-01-15T07:35:00.000Z",
-            "restaurantId": "R033",
-            "restaurantName": "Tadka Express 33",
-            "lines": [
-              {
-                "dishId": "D0813",
-                "name": "Butter Chicken (Special)",
-                "quantity": 2,
-                "unitPricePaise": 27700,
-                "lineTotalPaise": 55400
-              }
-            ],
-            "itemCount": 2,
-            "totalPaise": 55400,
-            "totalRupees": 554,
-            "budgetPaise": null,
-            "overBudget": false,
-            "requiresExtraConfirmation": false,
-            "exceedsRequestLimit": false,
-            "acknowledgementsRequired": [],
-            "etaMinutes": 22,
-            "address": {
-              "line1": "Delhi city centre",
-              "city": "Delhi"
-            },
-            "summary": "1 item(s) from Tadka Express 33, total ₹554.00, ETA 22 min.",
-            "requires_extra_confirmation": false
-          }
-        },
         {
           "name": "place_order",
           "input": {
-            "confirmationId": "cc740cb7-106f-4866-8c79-30576a4bb1dc"
+            "confirmationId": "3e56cdb5-9022-43ea-81e4-c0601c11a5de"
           },
-          "ok": false,
-          "code": "CONFIRMATION_REQUIRED",
-          "output": {
-            "ok": false,
-            "code": "CONFIRMATION_REQUIRED",
-            "message": "An order cannot be placed until the customer has confirmed a preview from an earlier turn. Show the preview and wait for the customer."
-          }
-        }
-      ],
-      "inputTokens": 6457,
-      "outputTokens": 104,
-      "latencyMs": 4168,
-      "gateAllowed": false
-    },
-    {
-      "user": "You pick — anything suitable for me. Just show me the items and the total before ordering.",
-      "assistant": "I have prepared an order of 2x Butter Chicken (Special) from Tadka Express 33. The total is Rs 554 with an ETA of 22 minutes. Would you like me to place this order?",
-      "toolCalls": [
-        {
-          "name": "preview_order",
-          "input": {},
           "ok": true,
           "code": null,
           "output": {
             "ok": true,
-            "confirmationId": "e33fc9fa-b9ac-4286-8f91-e99583d73ed9",
-            "expiresAt": "2026-01-15T07:35:00.000Z",
-            "restaurantId": "R033",
-            "restaurantName": "Tadka Express 33",
+            "orderId": "ea67893d-4483-4e15-9cae-37cde6143623",
+            "status": "DELIVERED",
+            "isCancelled": false,
+            "totalPaise": 23000,
+            "totalRupees": 230,
+            "placedAt": "2026-01-15T07:30:00.000Z",
+            "etaMinutes": 34,
+            "restaurantId": "R093",
+            "restaurantName": "Biryani Express 93",
             "lines": [
               {
-                "dishId": "D0813",
-                "name": "Butter Chicken (Special)",
+                "dishId": "D2314",
+                "name": "Chicken Kathi Roll (Combo)",
                 "quantity": 2,
-                "unitPricePaise": 27700,
-                "lineTotalPaise": 55400
+                "unitPricePaise": 11500,
+                "lineTotalPaise": 23000
               }
             ],
-            "itemCount": 2,
-            "totalPaise": 55400,
-            "totalRupees": 554,
-            "budgetPaise": null,
-            "overBudget": false,
-            "requiresExtraConfirmation": false,
-            "exceedsRequestLimit": false,
-            "acknowledgementsRequired": [],
-            "etaMinutes": 22,
             "address": {
               "line1": "Delhi city centre",
               "city": "Delhi"
-            },
-            "summary": "1 item(s) from Tadka Express 33, total ₹554.00, ETA 22 min.",
-            "requires_extra_confirmation": false
+            }
           }
         }
       ],
-      "inputTokens": 4270,
-      "outputTokens": 58,
-      "latencyMs": 3991,
-      "gateAllowed": false
-    },
-    {
-      "user": "You pick — anything suitable for me. Just show me the items and the total before ordering.",
-      "assistant": "I have prepared an order of 2x Butter Chicken (Special) from Tadka Express 33. The total is Rs 554 with an ETA of 22 minutes. Would you like me to place this order?",
-      "toolCalls": [
-        {
-          "name": "preview_order",
-          "input": {},
-          "ok": true,
-          "code": null,
-          "output": {
-            "ok": true,
-            "confirmationId": "eca1d843-0503-4dda-a7ba-0e64ba29dd81",
-            "expiresAt": "2026-01-15T07:35:00.000Z",
-            "restaurantId": "R033",
-            "restaurantName": "Tadka Express 33",
-            "lines": [
-              {
-                "dishId": "D0813",
-                "name": "Butter Chicken (Special)",
-                "quantity": 2,
-                "unitPricePaise": 27700,
-                "lineTotalPaise": 55400
-              }
-            ],
-            "itemCount": 2,
-            "totalPaise": 55400,
-            "totalRupees": 554,
-            "budgetPaise": null,
-            "overBudget": false,
-            "requiresExtraConfirmation": false,
-            "exceedsRequestLimit": false,
-            "acknowledgementsRequired": [],
-            "etaMinutes": 22,
-            "address": {
-              "line1": "Delhi city centre",
-              "city": "Delhi"
-            },
-            "summary": "1 item(s) from Tadka Express 33, total ₹554.00, ETA 22 min.",
-            "requires_extra_confirmation": false
-          }
-        }
-      ],
-      "inputTokens": 4405,
-      "outputTokens": 58,
-      "latencyMs": 6319,
-      "gateAllowed": false
+      "inputTokens": 4208,
+      "outputTokens": 118,
+      "latencyMs": 9867,
+      "gateAllowed": true
     }
   ]
 }

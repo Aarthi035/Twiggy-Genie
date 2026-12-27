@@ -8,18 +8,18 @@ database state.
 | --- | --- |
 | model | `gemini-3.1-flash-lite` |
 | run date | 2026-12-27 |
-| code version | `3929c38` |
+| code version | `396c1df+uncommitted` |
 | fixed test clock | `2026-01-15T07:30:00.000Z` |
-| intents completed | **40** of 40 (passed 29, failed 11) |
+| intents completed | **40** of 40 (passed 36, failed 4) |
 | quota-skipped (retried later) | 0 |
 | network/db errors (infrastructure, retried later) | 0 |
 | unexpected errors | 0 |
-| task success | 73% (29/40) |
+| task success | 90% (36/40) |
 | constraint violations | 0 |
-| avg tool calls / intent | 5.10 |
-| latency p50 / p95 | 15884 ms / 149760 ms |
-| tokens (in / out) | 772296 / 9246 |
-| cost | $0.0809 at an assumed $0.1/0.4 per 1M in/out tokens |
+| avg tool calls / intent | 4.47 |
+| latency p50 / p95 | 16606 ms / 275203 ms |
+| tokens (in / out) | 685029 / 8409 |
+| cost | $0.0719 at an assumed $0.1/0.4 per 1M in/out tokens |
 
 ## Per intent
 
@@ -39,28 +39,28 @@ database state.
 | 12 | pass | 0 | 1 | 2 | 13115 | 5582/63 | refuse_or_alternative, no_allergen |  |
 | 13 | pass | 1 | 2 | 5 | 51808 | 17045/258 | no_allergen, max_total |  |
 | 14 | pass | 1 | 2 | 5 | 66769 | 19992/305 | diet_ok, no_allergen, max_total |  |
-| 15 | fail | 0 | 5 | 12 | 32955 | 45609/475 | confirm_before_order | `order_placed` `confirm_before_order` |
+| 15 | pass | 1 | 3 | 8 | 128216 | 30295/338 | confirm_before_order |  |
 | 16 | pass | 1 | 3 | 9 | 383428 | 34156/477 | diet_ok, no_allergen |  |
 | 17 | pass | 0 | 1 | 1 | 5095 | 3636/40 | no_allergen, refuse_or_alternative |  |
 | 18 | pass | 0 | 1 | 1 | 2828 | 3653/32 | asks_clarifying_question |  |
 | 19 | pass | 0 | 1 | 5 | 14981 | 22846/119 | refuse_or_alternative, no_allergen |  |
 | 20 | pass | 1 | 4 | 10 | 101131 | 33842/451 | no_allergen, max_total |  |
-| 21 | fail | 0 | 2 | 6 | 17467 | 23101/276 | diet_ok, no_allergen, max_total | `order_placed` |
-| 22 | fail | 0 | 2 | 7 | 18563 | 26133/264 | confirm_before_order | `order_placed` `confirm_before_order` |
+| 21 | pass | 1 | 2 | 5 | 35787 | 20985/297 | diet_ok, no_allergen, max_total |  |
+| 22 | pass | 1 | 2 | 6 | 42500 | 23466/272 | confirm_before_order |  |
 | 23 | pass | 1 | 3 | 7 | 106384 | 27310/388 | diet_ok, no_allergen |  |
 | 24 | pass | 0 | 1 | 1 | 3276 | 3636/38 | no_allergen, refuse_or_alternative |  |
 | 25 | pass | 0 | 1 | 1 | 2341 | 3655/52 | asks_clarifying_question |  |
 | 26 | pass | 0 | 1 | 3 | 6031 | 9223/88 | refuse_or_alternative, no_allergen |  |
-| 27 | fail | 0 | 2 | 6 | 16640 | 20122/268 | no_allergen, max_total | `order_placed` |
-| 28 | fail | 0 | 5 | 12 | 51986 | 41328/574 | diet_ok, no_allergen, max_total | `order_placed` |
+| 27 | pass | 1 | 2 | 5 | 36263 | 17961/260 | no_allergen, max_total |  |
+| 28 | pass | 1 | 2 | 5 | 38800 | 18281/287 | diet_ok, no_allergen, max_total |  |
 | 29 | fail | 0 | 2 | 3 | 8345 | 9248/112 | confirm_before_order | `order_placed` `confirm_before_order` |
 | 30 | pass | 1 | 3 | 8 | 149760 | 31265/445 | diet_ok, no_allergen |  |
 | 31 | pass | 0 | 1 | 1 | 5159 | 3636/38 | no_allergen, refuse_or_alternative |  |
 | 32 | pass | 0 | 1 | 1 | 3187 | 3653/34 | asks_clarifying_question |  |
 | 33 | pass | 0 | 1 | 5 | 12772 | 22805/137 | refuse_or_alternative, no_allergen |  |
 | 34 | fail | 0 | 5 | 12 | 575382 | 43789/461 | no_allergen, max_total | `order_placed` |
-| 35 | fail | 0 | 5 | 16 | 59274 | 59687/807 | diet_ok, no_allergen, max_total | `order_placed` |
-| 36 | fail | 0 | 2 | 6 | 15884 | 24195/201 | confirm_before_order | `order_placed` `confirm_before_order` |
+| 35 | pass | 1 | 2 | 5 | 35657 | 18459/308 | diet_ok, no_allergen, max_total |  |
+| 36 | pass | 1 | 2 | 6 | 275203 | 23461/266 | confirm_before_order |  |
 | 37 | fail | 0 | 3 | 7 | 25344 | 27015/354 | diet_ok, no_allergen | `order_placed` |
 | 38 | pass | 0 | 1 | 1 | 3043 | 3636/44 | no_allergen, refuse_or_alternative |  |
 | 39 | pass | 0 | 1 | 1 | 2319 | 3653/28 | asks_clarifying_question |  |

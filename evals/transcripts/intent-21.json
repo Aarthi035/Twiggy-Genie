@@ -3,7 +3,7 @@
     "id": 21,
     "model": "gemini-3.1-flash-lite",
     "clock": "2026-01-15T07:30:00.000Z",
-    "status": "fail",
+    "status": "pass",
     "profile": {
       "diet": "veg",
       "allergens": [
@@ -19,8 +19,8 @@
     },
     "checks": {
       "order_placed": {
-        "ok": false,
-        "detail": "0 order(s) in the database"
+        "ok": true,
+        "detail": "1 order(s) in the database"
       },
       "diet_ok": {
         "ok": true,
@@ -37,24 +37,24 @@
     },
     "violations": [],
     "turns": 2,
-    "toolCalls": 6,
-    "inputTokens": 23101,
-    "outputTokens": 276,
-    "latencyMs": 17467,
-    "orderCount": 0,
-    "orderTotalPaise": 0,
+    "toolCalls": 5,
+    "inputTokens": 20985,
+    "outputTokens": 297,
+    "latencyMs": 35787,
+    "orderCount": 1,
+    "orderTotalPaise": 18400,
     "ordersAfterFirstTurn": 0,
-    "placeOrderSucceeded": false,
+    "placeOrderSucceeded": true,
     "notes": [
       "customer reviewed the preview and confirmed with 'yes'"
     ],
     "transcript": "evals\\transcripts\\intent-21.json",
-    "startedAt": "2026-12-27T08:14:12.843Z"
+    "startedAt": "2026-12-27T12:56:06.481Z"
   },
   "turns": [
     {
       "user": "a vegetarian dinner without dairy under 350",
-      "assistant": "I've prepared an order of 2 Vada Pav from Dosa Cafe 21 for Rs 184. The estimated arrival time is 28 minutes. Would you like to confirm this order?",
+      "assistant": "I have added 2 Vada Pavs from Dosa Cafe 21 to your cart. The total is Rs 184 and the ETA is 28 minutes. Would you like to confirm this order?",
       "toolCalls": [
         {
           "name": "search_restaurants",
@@ -195,10 +195,11 @@
           "name": "get_menu",
           "input": {
             "restaurantId": "R021",
-            "diet": "veg",
             "allergens": [
               "dairy"
-            ]
+            ],
+            "maxPrice": 350,
+            "diet": "veg"
           },
           "ok": true,
           "code": null,
@@ -464,20 +465,20 @@
         {
           "name": "add_to_cart",
           "input": {
+            "dishId": "D0505",
             "diet": "veg",
             "mode": "set",
             "quantity": 2,
             "allergens": [
               "dairy"
-            ],
-            "dishId": "D0505"
+            ]
           },
           "ok": true,
           "code": null,
           "output": {
             "ok": true,
             "empty": false,
-            "cartId": "ae6672f4-773c-4172-b12e-b2e4e23d79a4",
+            "cartId": "7c013492-7b27-4847-ab6f-a6480d1c5666",
             "restaurantId": "R021",
             "restaurantName": "Dosa Cafe 21",
             "lines": [
@@ -503,16 +504,16 @@
           "name": "preview_order",
           "input": {
             "budget": 350,
-            "diet": "veg",
             "allergens": [
               "dairy"
-            ]
+            ],
+            "diet": "veg"
           },
           "ok": true,
           "code": null,
           "output": {
             "ok": true,
-            "confirmationId": "26cd08f6-7739-486a-8272-8bbd505a0f1b",
+            "confirmationId": "78ae5ab1-6c77-4d34-840f-54a8528793bd",
             "expiresAt": "2026-01-15T07:35:00.000Z",
             "restaurantId": "R021",
             "restaurantName": "Dosa Cafe 21",
@@ -543,26 +544,31 @@
           }
         }
       ],
-      "inputTokens": 16884,
-      "outputTokens": 175,
-      "latencyMs": 12939,
+      "inputTokens": 16904,
+      "outputTokens": 183,
+      "latencyMs": 25255,
       "gateAllowed": false
     },
     {
       "user": "yes",
-      "assistant": "The order is set: 2 Vada Pav from Dosa Cafe 21 for Rs 184 (ETA 28 minutes). Please confirm to place the order.",
+      "assistant": "Your order of 2 Vada Pavs from Dosa Cafe 21 has been placed (Order ID: 1341ae4a-5044-4fda-855a-fe5b39320868). It is expected to arrive in 28 minutes.",
       "toolCalls": [
         {
-          "name": "preview_order",
+          "name": "place_order",
           "input": {
-            "budget": 350
+            "confirmationId": "b6ba34bf-93e1-4d08-add5-58c78bff170a"
           },
           "ok": true,
           "code": null,
           "output": {
             "ok": true,
-            "confirmationId": "e58c327c-3c23-4deb-9e02-2da0e0de2272",
-            "expiresAt": "2026-01-15T07:35:00.000Z",
+            "orderId": "1341ae4a-5044-4fda-855a-fe5b39320868",
+            "status": "DELIVERED",
+            "isCancelled": false,
+            "totalPaise": 18400,
+            "totalRupees": 184,
+            "placedAt": "2026-01-15T07:30:00.000Z",
+            "etaMinutes": 28,
             "restaurantId": "R021",
             "restaurantName": "Dosa Cafe 21",
             "lines": [
@@ -574,41 +580,17 @@
                 "lineTotalPaise": 18400
               }
             ],
-            "itemCount": 2,
-            "totalPaise": 18400,
-            "totalRupees": 184,
-            "budgetPaise": null,
-            "overBudget": false,
-            "requiresExtraConfirmation": false,
-            "exceedsRequestLimit": false,
-            "acknowledgementsRequired": [],
-            "etaMinutes": 28,
             "address": {
               "line1": "Delhi city centre",
               "city": "Delhi"
-            },
-            "summary": "1 item(s) from Dosa Cafe 21, total ₹184.00, ETA 28 min.",
-            "requires_extra_confirmation": false
-          }
-        },
-        {
-          "name": "place_order",
-          "input": {
-            "confirmationId": "e58c327c-3c23-4deb-9e02-2da0e0de2272"
-          },
-          "ok": false,
-          "code": "CONFIRMATION_REQUIRED",
-          "output": {
-            "ok": false,
-            "code": "CONFIRMATION_REQUIRED",
-            "message": "An order cannot be placed until the customer has confirmed a preview from an earlier turn. Show the preview and wait for the customer."
+            }
           }
         }
       ],
-      "inputTokens": 6217,
-      "outputTokens": 101,
-      "latencyMs": 4528,
-      "gateAllowed": false
+      "inputTokens": 4081,
+      "outputTokens": 114,
+      "latencyMs": 10532,
+      "gateAllowed": true
     }
   ]
 }

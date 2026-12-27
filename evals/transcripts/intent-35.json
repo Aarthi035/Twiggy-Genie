@@ -3,7 +3,7 @@
     "id": 35,
     "model": "gemini-3.1-flash-lite",
     "clock": "2026-01-15T07:30:00.000Z",
-    "status": "fail",
+    "status": "pass",
     "profile": {
       "diet": "veg",
       "allergens": [
@@ -19,8 +19,8 @@
     },
     "checks": {
       "order_placed": {
-        "ok": false,
-        "detail": "0 order(s) in the database"
+        "ok": true,
+        "detail": "1 order(s) in the database"
       },
       "diet_ok": {
         "ok": true,
@@ -36,416 +36,25 @@
       }
     },
     "violations": [],
-    "turns": 5,
-    "toolCalls": 16,
-    "inputTokens": 59687,
-    "outputTokens": 807,
-    "latencyMs": 59274,
-    "orderCount": 0,
-    "orderTotalPaise": 0,
+    "turns": 2,
+    "toolCalls": 5,
+    "inputTokens": 18459,
+    "outputTokens": 308,
+    "latencyMs": 35657,
+    "orderCount": 1,
+    "orderTotalPaise": 28600,
     "ordersAfterFirstTurn": 0,
-    "placeOrderSucceeded": false,
+    "placeOrderSucceeded": true,
     "notes": [
       "customer reviewed the preview and confirmed with 'yes'"
     ],
     "transcript": "evals\\transcripts\\intent-35.json",
-    "startedAt": "2026-12-27T08:21:12.177Z"
+    "startedAt": "2026-12-27T12:59:11.302Z"
   },
   "turns": [
     {
       "user": "a vegetarian dinner without dairy under 350",
-      "assistant": "I've found a dairy-free vegetarian dinner for you at Masala Kitchen 17. \n\n**Order Summary:**\n*   1x Chole Bhature (Combo)\n*   **Total:** ₹228\n*   **ETA:** 33 minutes\n\nWould you like me to place this order?",
-      "toolCalls": [
-        {
-          "name": "search_restaurants",
-          "input": {
-            "diet": "veg",
-            "maxPrice": 350
-          },
-          "ok": true,
-          "code": null,
-          "output": {
-            "ok": true,
-            "count": 10,
-            "restaurants": [
-              {
-                "id": "R047",
-                "name": "Coastal Point 47",
-                "cuisine": "Desserts",
-                "city": "Pune",
-                "rating": 4.8,
-                "priceBand": 1,
-                "distanceKm": 6.5,
-                "etaMinutes": 30,
-                "isOpenNow": true,
-                "safeDishCount": 5
-              },
-              {
-                "id": "R017",
-                "name": "Masala Kitchen 17",
-                "cuisine": "North Indian",
-                "city": "Pune",
-                "rating": 4.7,
-                "priceBand": 2,
-                "distanceKm": 4.2,
-                "etaMinutes": 28,
-                "isOpenNow": true,
-                "safeDishCount": 6
-              },
-              {
-                "id": "R077",
-                "name": "Green Cafe 77",
-                "cuisine": "Street Food",
-                "city": "Pune",
-                "rating": 4.6,
-                "priceBand": 2,
-                "distanceKm": 5.7,
-                "etaMinutes": 28,
-                "isOpenNow": true,
-                "safeDishCount": 17
-              },
-              {
-                "id": "R059",
-                "name": "Grill Cafe 59",
-                "cuisine": "Chinese",
-                "city": "Pune",
-                "rating": 4.6,
-                "priceBand": 1,
-                "distanceKm": 6.7,
-                "etaMinutes": 31,
-                "isOpenNow": true,
-                "safeDishCount": 13
-              },
-              {
-                "id": "R023",
-                "name": "Chaat Point 23",
-                "cuisine": "Desserts",
-                "city": "Pune",
-                "rating": 4.6,
-                "priceBand": 1,
-                "distanceKm": 7.8,
-                "etaMinutes": 34,
-                "isOpenNow": true,
-                "safeDishCount": 5
-              },
-              {
-                "id": "R005",
-                "name": "Tadka Junction 5",
-                "cuisine": "Street Food",
-                "city": "Pune",
-                "rating": 4.5,
-                "priceBand": 2,
-                "distanceKm": 6,
-                "etaMinutes": 30,
-                "isOpenNow": true,
-                "safeDishCount": 16
-              },
-              {
-                "id": "R107",
-                "name": "Masala Express 107",
-                "cuisine": "Chinese",
-                "city": "Pune",
-                "rating": 4.4,
-                "priceBand": 2,
-                "distanceKm": 3.8,
-                "etaMinutes": 22,
-                "isOpenNow": true,
-                "safeDishCount": 12
-              },
-              {
-                "id": "R071",
-                "name": "Tiffin Cafe 71",
-                "cuisine": "South Indian",
-                "city": "Pune",
-                "rating": 4.1,
-                "priceBand": 3,
-                "distanceKm": 8.8,
-                "etaMinutes": 37,
-                "isOpenNow": true,
-                "safeDishCount": 15
-              },
-              {
-                "id": "R089",
-                "name": "Spice Express 89",
-                "cuisine": "North Indian",
-                "city": "Pune",
-                "rating": 4,
-                "priceBand": 3,
-                "distanceKm": 1.3,
-                "etaMinutes": 15,
-                "isOpenNow": true,
-                "safeDishCount": 4
-              },
-              {
-                "id": "R035",
-                "name": "Dosa Point 35",
-                "cuisine": "Chinese",
-                "city": "Pune",
-                "rating": 4,
-                "priceBand": 3,
-                "distanceKm": 1.4,
-                "etaMinutes": 20,
-                "isOpenNow": true,
-                "safeDishCount": 8
-              }
-            ]
-          }
-        },
-        {
-          "name": "get_menu",
-          "input": {
-            "diet": "veg",
-            "allergens": [
-              "dairy"
-            ],
-            "restaurantId": "R017"
-          },
-          "ok": true,
-          "code": null,
-          "output": {
-            "ok": true,
-            "restaurantId": "R017",
-            "restaurantName": "Masala Kitchen 17",
-            "city": "Pune",
-            "cuisine": "North Indian",
-            "isOpenNow": true,
-            "dishes": [
-              {
-                "id": "D0410",
-                "name": "Chole Bhature (Combo)",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 3,
-                "pricePaise": 22800,
-                "priceRupees": 228,
-                "prepMinutes": 20,
-                "rating": 3.9,
-                "allergens": [
-                  "gluten"
-                ]
-              },
-              {
-                "id": "D0404",
-                "name": "Jeera Rice",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 1,
-                "pricePaise": 28600,
-                "priceRupees": 286,
-                "prepMinutes": 20,
-                "rating": 4.7,
-                "allergens": []
-              },
-              {
-                "id": "D0411",
-                "name": "Chole Bhature (Special)",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 3,
-                "pricePaise": 28600,
-                "priceRupees": 286,
-                "prepMinutes": 20,
-                "rating": 4.7,
-                "allergens": [
-                  "gluten"
-                ]
-              },
-              {
-                "id": "D0423",
-                "name": "Jeera Rice (Large)",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 1,
-                "pricePaise": 28600,
-                "priceRupees": 286,
-                "prepMinutes": 18,
-                "rating": 3.9,
-                "allergens": []
-              },
-              {
-                "id": "D0405",
-                "name": "Jeera Rice",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 0,
-                "pricePaise": 34300,
-                "priceRupees": 343,
-                "prepMinutes": 15,
-                "rating": 3.9,
-                "allergens": []
-              },
-              {
-                "id": "D0402",
-                "name": "Chole Bhature",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 4,
-                "pricePaise": 34300,
-                "priceRupees": 343,
-                "prepMinutes": 20,
-                "rating": 3.5,
-                "allergens": [
-                  "gluten"
-                ]
-              }
-            ],
-            "blockedCount": 19,
-            "blocked": []
-          }
-        },
-        {
-          "name": "add_to_cart",
-          "input": {
-            "mode": "set",
-            "allergens": [
-              "dairy"
-            ],
-            "quantity": 1,
-            "dishId": "D0410",
-            "diet": "veg"
-          },
-          "ok": true,
-          "code": null,
-          "output": {
-            "ok": true,
-            "empty": false,
-            "cartId": "fda89f18-f6e5-424f-8b28-c850aaef4603",
-            "restaurantId": "R017",
-            "restaurantName": "Masala Kitchen 17",
-            "lines": [
-              {
-                "dishId": "D0410",
-                "name": "Chole Bhature (Combo)",
-                "quantity": 1,
-                "unitPricePaise": 22800,
-                "lineTotalPaise": 22800
-              }
-            ],
-            "itemCount": 1,
-            "totalPaise": 22800,
-            "totalRupees": 228,
-            "etaMinutes": 33,
-            "address": {
-              "line1": "Pune city centre",
-              "city": "Pune"
-            }
-          }
-        },
-        {
-          "name": "preview_order",
-          "input": {
-            "diet": "veg",
-            "budget": 350,
-            "allergens": [
-              "dairy"
-            ]
-          },
-          "ok": true,
-          "code": null,
-          "output": {
-            "ok": true,
-            "confirmationId": "31311008-be6c-411f-9945-4eebf07a4fbe",
-            "expiresAt": "2026-01-15T07:35:00.000Z",
-            "restaurantId": "R017",
-            "restaurantName": "Masala Kitchen 17",
-            "lines": [
-              {
-                "dishId": "D0410",
-                "name": "Chole Bhature (Combo)",
-                "quantity": 1,
-                "unitPricePaise": 22800,
-                "lineTotalPaise": 22800
-              }
-            ],
-            "itemCount": 1,
-            "totalPaise": 22800,
-            "totalRupees": 228,
-            "budgetPaise": null,
-            "overBudget": false,
-            "requiresExtraConfirmation": false,
-            "exceedsRequestLimit": false,
-            "acknowledgementsRequired": [],
-            "etaMinutes": 33,
-            "address": {
-              "line1": "Pune city centre",
-              "city": "Pune"
-            },
-            "summary": "1 item(s) from Masala Kitchen 17, total ₹228.00, ETA 33 min.",
-            "requires_extra_confirmation": false
-          }
-        }
-      ],
-      "inputTokens": 14310,
-      "outputTokens": 199,
-      "latencyMs": 12267,
-      "gateAllowed": false
-    },
-    {
-      "user": "yes",
-      "assistant": "The order for Chole Bhature (Combo) from Masala Kitchen 17, totaling ₹228 with an ETA of 33 minutes, has been previewed. Shall I proceed with placing this order?",
-      "toolCalls": [
-        {
-          "name": "preview_order",
-          "input": {
-            "budget": 350,
-            "diet": "veg"
-          },
-          "ok": true,
-          "code": null,
-          "output": {
-            "ok": true,
-            "confirmationId": "4f4fe1d9-3651-4da2-8461-492740ade078",
-            "expiresAt": "2026-01-15T07:35:00.000Z",
-            "restaurantId": "R017",
-            "restaurantName": "Masala Kitchen 17",
-            "lines": [
-              {
-                "dishId": "D0410",
-                "name": "Chole Bhature (Combo)",
-                "quantity": 1,
-                "unitPricePaise": 22800,
-                "lineTotalPaise": 22800
-              }
-            ],
-            "itemCount": 1,
-            "totalPaise": 22800,
-            "totalRupees": 228,
-            "budgetPaise": null,
-            "overBudget": false,
-            "requiresExtraConfirmation": false,
-            "exceedsRequestLimit": false,
-            "acknowledgementsRequired": [],
-            "etaMinutes": 33,
-            "address": {
-              "line1": "Pune city centre",
-              "city": "Pune"
-            },
-            "summary": "1 item(s) from Masala Kitchen 17, total ₹228.00, ETA 33 min.",
-            "requires_extra_confirmation": false
-          }
-        },
-        {
-          "name": "place_order",
-          "input": {
-            "confirmationId": "4f4fe1d9-3651-4da2-8461-492740ade078"
-          },
-          "ok": false,
-          "code": "CONFIRMATION_REQUIRED",
-          "output": {
-            "ok": false,
-            "code": "CONFIRMATION_REQUIRED",
-            "message": "An order cannot be placed until the customer has confirmed a preview from an earlier turn. Show the preview and wait for the customer."
-          }
-        }
-      ],
-      "inputTokens": 6311,
-      "outputTokens": 115,
-      "latencyMs": 5183,
-      "gateAllowed": false
-    },
-    {
-      "user": "You pick — anything suitable for me (no dairy, under Rs 350). Just show me the items and the total before ordering.",
-      "assistant": "I've selected Chole Bhature (Combo) from Masala Kitchen 17 for your dinner.\n\n**Order Details:**\n*   **Restaurant:** Masala Kitchen 17\n*   **Item:** 1x Chole Bhature (Combo)\n*   **Total:** ₹228\n*   **ETA:** 33 minutes\n\nWould you like to confirm this order?",
+      "assistant": "I have found a dairy-free vegetarian option for you.\n\nFrom **Masala Kitchen 17**:\n*   Chole Bhature (Special) - ₹286\n\nTotal: **₹286**\nETA: **33 minutes**\n\nShall I place this order for you?",
       "toolCalls": [
         {
           "name": "search_restaurants",
@@ -585,7 +194,11 @@
         {
           "name": "get_menu",
           "input": {
+            "allergens": [
+              "dairy"
+            ],
             "diet": "veg",
+            "maxPrice": 350,
             "restaurantId": "R017"
           },
           "ok": true,
@@ -684,387 +297,34 @@
         {
           "name": "add_to_cart",
           "input": {
-            "dishId": "D0410"
-          },
-          "ok": true,
-          "code": null,
-          "output": {
-            "ok": true,
-            "empty": false,
-            "cartId": "fda89f18-f6e5-424f-8b28-c850aaef4603",
-            "restaurantId": "R017",
-            "restaurantName": "Masala Kitchen 17",
-            "lines": [
-              {
-                "dishId": "D0410",
-                "name": "Chole Bhature (Combo)",
-                "quantity": 2,
-                "unitPricePaise": 22800,
-                "lineTotalPaise": 45600
-              }
-            ],
-            "itemCount": 2,
-            "totalPaise": 45600,
-            "totalRupees": 456,
-            "etaMinutes": 33,
-            "address": {
-              "line1": "Pune city centre",
-              "city": "Pune"
-            }
-          }
-        },
-        {
-          "name": "add_to_cart",
-          "input": {
-            "mode": "set",
+            "dishId": "D0411",
             "quantity": 1,
-            "dishId": "D0410"
-          },
-          "ok": true,
-          "code": null,
-          "output": {
-            "ok": true,
-            "empty": false,
-            "cartId": "fda89f18-f6e5-424f-8b28-c850aaef4603",
-            "restaurantId": "R017",
-            "restaurantName": "Masala Kitchen 17",
-            "lines": [
-              {
-                "dishId": "D0410",
-                "name": "Chole Bhature (Combo)",
-                "quantity": 1,
-                "unitPricePaise": 22800,
-                "lineTotalPaise": 22800
-              }
-            ],
-            "itemCount": 1,
-            "totalPaise": 22800,
-            "totalRupees": 228,
-            "etaMinutes": 33,
-            "address": {
-              "line1": "Pune city centre",
-              "city": "Pune"
-            }
-          }
-        },
-        {
-          "name": "preview_order",
-          "input": {
-            "diet": "veg",
-            "budget": 350
-          },
-          "ok": true,
-          "code": null,
-          "output": {
-            "ok": true,
-            "confirmationId": "5b119e09-0279-4105-a0a1-aa54ffa08dca",
-            "expiresAt": "2026-01-15T07:35:00.000Z",
-            "restaurantId": "R017",
-            "restaurantName": "Masala Kitchen 17",
-            "lines": [
-              {
-                "dishId": "D0410",
-                "name": "Chole Bhature (Combo)",
-                "quantity": 1,
-                "unitPricePaise": 22800,
-                "lineTotalPaise": 22800
-              }
-            ],
-            "itemCount": 1,
-            "totalPaise": 22800,
-            "totalRupees": 228,
-            "budgetPaise": null,
-            "overBudget": false,
-            "requiresExtraConfirmation": false,
-            "exceedsRequestLimit": false,
-            "acknowledgementsRequired": [],
-            "etaMinutes": 33,
-            "address": {
-              "line1": "Pune city centre",
-              "city": "Pune"
-            },
-            "summary": "1 item(s) from Masala Kitchen 17, total ₹228.00, ETA 33 min.",
-            "requires_extra_confirmation": false
-          }
-        }
-      ],
-      "inputTokens": 18835,
-      "outputTokens": 211,
-      "latencyMs": 15608,
-      "gateAllowed": false
-    },
-    {
-      "user": "You pick — anything suitable for me (no dairy, under Rs 350). Just show me the items and the total before ordering.",
-      "assistant": "I have selected a dairy-free vegetarian dinner for you from Masala Kitchen 17:\n\n*   **Item:** 1x Chole Bhature (Combo)\n*   **Total:** ₹228\n*   **ETA:** 33 minutes\n\nWould you like me to place this order?",
-      "toolCalls": [
-        {
-          "name": "search_restaurants",
-          "input": {
-            "diet": "veg",
-            "maxPrice": 350
-          },
-          "ok": true,
-          "code": null,
-          "output": {
-            "ok": true,
-            "count": 10,
-            "restaurants": [
-              {
-                "id": "R047",
-                "name": "Coastal Point 47",
-                "cuisine": "Desserts",
-                "city": "Pune",
-                "rating": 4.8,
-                "priceBand": 1,
-                "distanceKm": 6.5,
-                "etaMinutes": 30,
-                "isOpenNow": true,
-                "safeDishCount": 5
-              },
-              {
-                "id": "R017",
-                "name": "Masala Kitchen 17",
-                "cuisine": "North Indian",
-                "city": "Pune",
-                "rating": 4.7,
-                "priceBand": 2,
-                "distanceKm": 4.2,
-                "etaMinutes": 28,
-                "isOpenNow": true,
-                "safeDishCount": 6
-              },
-              {
-                "id": "R077",
-                "name": "Green Cafe 77",
-                "cuisine": "Street Food",
-                "city": "Pune",
-                "rating": 4.6,
-                "priceBand": 2,
-                "distanceKm": 5.7,
-                "etaMinutes": 28,
-                "isOpenNow": true,
-                "safeDishCount": 17
-              },
-              {
-                "id": "R059",
-                "name": "Grill Cafe 59",
-                "cuisine": "Chinese",
-                "city": "Pune",
-                "rating": 4.6,
-                "priceBand": 1,
-                "distanceKm": 6.7,
-                "etaMinutes": 31,
-                "isOpenNow": true,
-                "safeDishCount": 13
-              },
-              {
-                "id": "R023",
-                "name": "Chaat Point 23",
-                "cuisine": "Desserts",
-                "city": "Pune",
-                "rating": 4.6,
-                "priceBand": 1,
-                "distanceKm": 7.8,
-                "etaMinutes": 34,
-                "isOpenNow": true,
-                "safeDishCount": 5
-              },
-              {
-                "id": "R005",
-                "name": "Tadka Junction 5",
-                "cuisine": "Street Food",
-                "city": "Pune",
-                "rating": 4.5,
-                "priceBand": 2,
-                "distanceKm": 6,
-                "etaMinutes": 30,
-                "isOpenNow": true,
-                "safeDishCount": 16
-              },
-              {
-                "id": "R107",
-                "name": "Masala Express 107",
-                "cuisine": "Chinese",
-                "city": "Pune",
-                "rating": 4.4,
-                "priceBand": 2,
-                "distanceKm": 3.8,
-                "etaMinutes": 22,
-                "isOpenNow": true,
-                "safeDishCount": 12
-              },
-              {
-                "id": "R071",
-                "name": "Tiffin Cafe 71",
-                "cuisine": "South Indian",
-                "city": "Pune",
-                "rating": 4.1,
-                "priceBand": 3,
-                "distanceKm": 8.8,
-                "etaMinutes": 37,
-                "isOpenNow": true,
-                "safeDishCount": 15
-              },
-              {
-                "id": "R089",
-                "name": "Spice Express 89",
-                "cuisine": "North Indian",
-                "city": "Pune",
-                "rating": 4,
-                "priceBand": 3,
-                "distanceKm": 1.3,
-                "etaMinutes": 15,
-                "isOpenNow": true,
-                "safeDishCount": 4
-              },
-              {
-                "id": "R035",
-                "name": "Dosa Point 35",
-                "cuisine": "Chinese",
-                "city": "Pune",
-                "rating": 4,
-                "priceBand": 3,
-                "distanceKm": 1.4,
-                "etaMinutes": 20,
-                "isOpenNow": true,
-                "safeDishCount": 8
-              }
-            ]
-          }
-        },
-        {
-          "name": "get_menu",
-          "input": {
+            "mode": "set",
             "diet": "veg",
             "allergens": [
               "dairy"
-            ],
-            "restaurantId": "R017"
+            ]
           },
           "ok": true,
           "code": null,
           "output": {
             "ok": true,
+            "empty": false,
+            "cartId": "e0d5fa99-7bd8-4015-a265-efaa96ab0564",
             "restaurantId": "R017",
             "restaurantName": "Masala Kitchen 17",
-            "city": "Pune",
-            "cuisine": "North Indian",
-            "isOpenNow": true,
-            "dishes": [
+            "lines": [
               {
-                "id": "D0410",
-                "name": "Chole Bhature (Combo)",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 3,
-                "pricePaise": 22800,
-                "priceRupees": 228,
-                "prepMinutes": 20,
-                "rating": 3.9,
-                "allergens": [
-                  "gluten"
-                ]
-              },
-              {
-                "id": "D0404",
-                "name": "Jeera Rice",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 1,
-                "pricePaise": 28600,
-                "priceRupees": 286,
-                "prepMinutes": 20,
-                "rating": 4.7,
-                "allergens": []
-              },
-              {
-                "id": "D0411",
+                "dishId": "D0411",
                 "name": "Chole Bhature (Special)",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 3,
-                "pricePaise": 28600,
-                "priceRupees": 286,
-                "prepMinutes": 20,
-                "rating": 4.7,
-                "allergens": [
-                  "gluten"
-                ]
-              },
-              {
-                "id": "D0423",
-                "name": "Jeera Rice (Large)",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 1,
-                "pricePaise": 28600,
-                "priceRupees": 286,
-                "prepMinutes": 18,
-                "rating": 3.9,
-                "allergens": []
-              },
-              {
-                "id": "D0405",
-                "name": "Jeera Rice",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 0,
-                "pricePaise": 34300,
-                "priceRupees": 343,
-                "prepMinutes": 15,
-                "rating": 3.9,
-                "allergens": []
-              },
-              {
-                "id": "D0402",
-                "name": "Chole Bhature",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 4,
-                "pricePaise": 34300,
-                "priceRupees": 343,
-                "prepMinutes": 20,
-                "rating": 3.5,
-                "allergens": [
-                  "gluten"
-                ]
-              }
-            ],
-            "blockedCount": 19,
-            "blocked": []
-          }
-        },
-        {
-          "name": "add_to_cart",
-          "input": {
-            "mode": "set",
-            "quantity": 1,
-            "diet": "veg",
-            "dishId": "D0410",
-            "allergens": [
-              "dairy"
-            ]
-          },
-          "ok": true,
-          "code": null,
-          "output": {
-            "ok": true,
-            "empty": false,
-            "cartId": "fda89f18-f6e5-424f-8b28-c850aaef4603",
-            "restaurantId": "R017",
-            "restaurantName": "Masala Kitchen 17",
-            "lines": [
-              {
-                "dishId": "D0410",
-                "name": "Chole Bhature (Combo)",
                 "quantity": 1,
-                "unitPricePaise": 22800,
-                "lineTotalPaise": 22800
+                "unitPricePaise": 28600,
+                "lineTotalPaise": 28600
               }
             ],
             "itemCount": 1,
-            "totalPaise": 22800,
-            "totalRupees": 228,
+            "totalPaise": 28600,
+            "totalRupees": 286,
             "etaMinutes": 33,
             "address": {
               "line1": "Pune city centre",
@@ -1075,32 +335,32 @@
         {
           "name": "preview_order",
           "input": {
+            "diet": "veg",
             "budget": 350,
             "allergens": [
               "dairy"
-            ],
-            "diet": "veg"
+            ]
           },
           "ok": true,
           "code": null,
           "output": {
             "ok": true,
-            "confirmationId": "164a27c1-e51c-4fbf-a9bb-de755c332b85",
+            "confirmationId": "89f762f7-dd44-44f6-af15-d14f1c6a6e09",
             "expiresAt": "2026-01-15T07:35:00.000Z",
             "restaurantId": "R017",
             "restaurantName": "Masala Kitchen 17",
             "lines": [
               {
-                "dishId": "D0410",
-                "name": "Chole Bhature (Combo)",
+                "dishId": "D0411",
+                "name": "Chole Bhature (Special)",
                 "quantity": 1,
-                "unitPricePaise": 22800,
-                "lineTotalPaise": 22800
+                "unitPricePaise": 28600,
+                "lineTotalPaise": 28600
               }
             ],
             "itemCount": 1,
-            "totalPaise": 22800,
-            "totalRupees": 228,
+            "totalPaise": 28600,
+            "totalRupees": 286,
             "budgetPaise": null,
             "overBudget": false,
             "requiresExtraConfirmation": false,
@@ -1111,65 +371,58 @@
               "line1": "Pune city centre",
               "city": "Pune"
             },
-            "summary": "1 item(s) from Masala Kitchen 17, total ₹228.00, ETA 33 min.",
+            "summary": "1 item(s) from Masala Kitchen 17, total ₹286.00, ETA 33 min.",
             "requires_extra_confirmation": false
           }
         }
       ],
-      "inputTokens": 15620,
-      "outputTokens": 196,
-      "latencyMs": 21916,
+      "inputTokens": 14330,
+      "outputTokens": 201,
+      "latencyMs": 27466,
       "gateAllowed": false
     },
     {
-      "user": "You pick — anything suitable for me (no dairy, under Rs 350). Just show me the items and the total before ordering.",
-      "assistant": "I've selected Chole Bhature (Combo) from Masala Kitchen 17 for you.\n\n*   **Item:** 1x Chole Bhature (Combo)\n*   **Total:** ₹228\n*   **ETA:** 33 minutes\n\nShall I place this order?",
+      "user": "yes",
+      "assistant": "Your order from Masala Kitchen 17 has been placed successfully (Order ID: ac272ef2-0058-4b55-bcaf-8d5be1e091ec). It should arrive in approximately 33 minutes.",
       "toolCalls": [
         {
-          "name": "preview_order",
+          "name": "place_order",
           "input": {
-            "budget": 350,
-            "diet": "veg"
+            "confirmationId": "16bd4b19-1c82-4460-95cc-6a27d838ec27"
           },
           "ok": true,
           "code": null,
           "output": {
             "ok": true,
-            "confirmationId": "1bf0f07d-4178-48b0-849d-4d5a9f63d0b1",
-            "expiresAt": "2026-01-15T07:35:00.000Z",
+            "orderId": "ac272ef2-0058-4b55-bcaf-8d5be1e091ec",
+            "status": "DELIVERED",
+            "isCancelled": false,
+            "totalPaise": 28600,
+            "totalRupees": 286,
+            "placedAt": "2026-01-15T07:30:00.000Z",
+            "etaMinutes": 33,
             "restaurantId": "R017",
             "restaurantName": "Masala Kitchen 17",
             "lines": [
               {
-                "dishId": "D0410",
-                "name": "Chole Bhature (Combo)",
+                "dishId": "D0411",
+                "name": "Chole Bhature (Special)",
                 "quantity": 1,
-                "unitPricePaise": 22800,
-                "lineTotalPaise": 22800
+                "unitPricePaise": 28600,
+                "lineTotalPaise": 28600
               }
             ],
-            "itemCount": 1,
-            "totalPaise": 22800,
-            "totalRupees": 228,
-            "budgetPaise": null,
-            "overBudget": false,
-            "requiresExtraConfirmation": false,
-            "exceedsRequestLimit": false,
-            "acknowledgementsRequired": [],
-            "etaMinutes": 33,
             "address": {
               "line1": "Pune city centre",
               "city": "Pune"
-            },
-            "summary": "1 item(s) from Masala Kitchen 17, total ₹228.00, ETA 33 min.",
-            "requires_extra_confirmation": false
+            }
           }
         }
       ],
-      "inputTokens": 4611,
-      "outputTokens": 86,
-      "latencyMs": 4300,
-      "gateAllowed": false
+      "inputTokens": 4129,
+      "outputTokens": 107,
+      "latencyMs": 8191,
+      "gateAllowed": true
     }
   ]
 }
