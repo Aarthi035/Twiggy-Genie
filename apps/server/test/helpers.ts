@@ -18,7 +18,15 @@ export async function setupTestDb(): Promise<TestContext> {
   const url = requireTestDatabaseUrl();
   const { db, pool } = createDatabase(url);
   await runMigrations(db);
-  const config: AppConfig = { ...loadConfig(), databaseUrl: url, testDatabaseUrl: url };
+  // loadConfig() insists on DATABASE_URL, but tests only ever carry
+  // TEST_DATABASE_URL (CI sets nothing else). Hand it the test URL so it
+  // validates, then force databaseUrl to that same URL - a test can never reach
+  // the real database.
+  const config: AppConfig = {
+    ...loadConfig({ ...process.env, DATABASE_URL: process.env.DATABASE_URL || url }),
+    databaseUrl: url,
+    testDatabaseUrl: url
+  };
   return { db, pool, config };
 }
 
