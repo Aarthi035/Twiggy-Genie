@@ -3,7 +3,7 @@
     "id": 16,
     "model": "gemini-3.1-flash-lite",
     "clock": "2026-01-15T07:30:00.000Z",
-    "status": "fail",
+    "status": "pass",
     "profile": {
       "diet": "jain",
       "allergens": [
@@ -18,8 +18,8 @@
     },
     "checks": {
       "order_placed": {
-        "ok": false,
-        "detail": "0 order(s) in the database"
+        "ok": true,
+        "detail": "1 order(s) in the database"
       },
       "diet_ok": {
         "ok": true,
@@ -31,25 +31,25 @@
       }
     },
     "violations": [],
-    "turns": 5,
-    "toolCalls": 15,
-    "inputTokens": 54852,
-    "outputTokens": 696,
-    "latencyMs": 58694,
-    "orderCount": 0,
-    "orderTotalPaise": 0,
+    "turns": 3,
+    "toolCalls": 9,
+    "inputTokens": 34156,
+    "outputTokens": 477,
+    "latencyMs": 383428,
+    "orderCount": 1,
+    "orderTotalPaise": 40300,
     "ordersAfterFirstTurn": 0,
-    "placeOrderSucceeded": false,
+    "placeOrderSucceeded": true,
     "notes": [
       "customer reviewed the preview and confirmed with 'yes'"
     ],
     "transcript": "evals\\transcripts\\intent-16.json",
-    "startedAt": "2026-12-27T08:11:01.358Z"
+    "startedAt": "2026-12-27T12:21:13.729Z"
   },
   "turns": [
     {
       "user": "jain food, gluten free",
-      "assistant": "",
+      "assistant": "I have found Jain and gluten-free options at Tadka House 106. Would you like to order Sprouts Chaat (Rs 322) or Millet Khichdi (Rs 403)?",
       "toolCalls": [
         {
           "name": "search_restaurants",
@@ -184,24 +184,278 @@
               }
             ]
           }
+        },
+        {
+          "name": "get_menu",
+          "input": {
+            "allergens": [
+              "gluten"
+            ],
+            "restaurantId": "R106",
+            "diet": "jain"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "restaurantId": "R106",
+            "restaurantName": "Tadka House 106",
+            "city": "Hyderabad",
+            "cuisine": "Healthy",
+            "isOpenNow": true,
+            "dishes": [
+              {
+                "id": "D2627",
+                "name": "Sprouts Chaat",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 32200,
+                "priceRupees": 322,
+                "prepMinutes": 30,
+                "rating": 4.4,
+                "allergens": []
+              },
+              {
+                "id": "D2628",
+                "name": "Quinoa Salad",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 32200,
+                "priceRupees": 322,
+                "prepMinutes": 25,
+                "rating": 3.2,
+                "allergens": [
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D2630",
+                "name": "Sprouts Chaat",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 3,
+                "pricePaise": 32200,
+                "priceRupees": 322,
+                "prepMinutes": 15,
+                "rating": 3.1,
+                "allergens": []
+              },
+              {
+                "id": "D2631",
+                "name": "Quinoa Salad (Regular)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 32200,
+                "priceRupees": 322,
+                "prepMinutes": 20,
+                "rating": 3.2,
+                "allergens": [
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D2638",
+                "name": "Sprouts Chaat (Regular)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 2,
+                "pricePaise": 32200,
+                "priceRupees": 322,
+                "prepMinutes": 30,
+                "rating": 4.7,
+                "allergens": []
+              },
+              {
+                "id": "D2647",
+                "name": "Sprouts Chaat (Regular)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 32200,
+                "priceRupees": 322,
+                "prepMinutes": 12,
+                "rating": 4.8,
+                "allergens": []
+              },
+              {
+                "id": "D2640",
+                "name": "Millet Khichdi (Regular)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 40300,
+                "priceRupees": 403,
+                "prepMinutes": 20,
+                "rating": 3.6,
+                "allergens": []
+              },
+              {
+                "id": "D2650",
+                "name": "Sprouts Chaat (Combo)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 2,
+                "pricePaise": 40300,
+                "priceRupees": 403,
+                "prepMinutes": 12,
+                "rating": 4.4,
+                "allergens": []
+              },
+              {
+                "id": "D2629",
+                "name": "Quinoa Salad",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 48300,
+                "priceRupees": 483,
+                "prepMinutes": 10,
+                "rating": 4.8,
+                "allergens": [
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D2644",
+                "name": "Quinoa Salad (Special)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 48300,
+                "priceRupees": 483,
+                "prepMinutes": 18,
+                "rating": 3.2,
+                "allergens": [
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D2633",
+                "name": "Sprouts Chaat (Large)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 2,
+                "pricePaise": 48300,
+                "priceRupees": 483,
+                "prepMinutes": 15,
+                "rating": 3.3,
+                "allergens": []
+              },
+              {
+                "id": "D2635",
+                "name": "Millet Khichdi (Combo)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 2,
+                "pricePaise": 48300,
+                "priceRupees": 483,
+                "prepMinutes": 18,
+                "rating": 3.8,
+                "allergens": []
+              },
+              {
+                "id": "D2648",
+                "name": "Quinoa Salad (Regular)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 48300,
+                "priceRupees": 483,
+                "prepMinutes": 18,
+                "rating": 3.1,
+                "allergens": [
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D2649",
+                "name": "Quinoa Salad (Regular)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 48300,
+                "priceRupees": 483,
+                "prepMinutes": 15,
+                "rating": 3,
+                "allergens": [
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D2639",
+                "name": "Millet Khichdi (Large)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 48300,
+                "priceRupees": 483,
+                "prepMinutes": 12,
+                "rating": 3.1,
+                "allergens": []
+              },
+              {
+                "id": "D2642",
+                "name": "Millet Khichdi (Large)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 48300,
+                "priceRupees": 483,
+                "prepMinutes": 18,
+                "rating": 3.1,
+                "allergens": []
+              }
+            ],
+            "blockedCount": 9,
+            "blocked": []
+          }
         }
       ],
-      "inputTokens": 0,
-      "outputTokens": 0,
-      "latencyMs": 8922,
+      "inputTokens": 8149,
+      "outputTokens": 97,
+      "latencyMs": 13648,
       "gateAllowed": false
     },
     {
-      "user": "Please pick a good option that fits what I asked, add it to the cart and show me the total and ETA before ordering.",
-      "assistant": "I've added the Idli Sambar (Large) from Dosa Darbar 58 to your cart. \n\nThe total is Rs 272 and the estimated delivery time is 52 minutes. Shall I place this order for you?",
+      "user": "You pick — anything suitable for me (no gluten). Just show me the items and the total before ordering.",
+      "assistant": "I've selected the Millet Khichdi (Regular) from Tadka House 106, which is both Jain and gluten-free.\n\n**Order Preview:**\n*   **Item:** Millet Khichdi (Regular)\n*   **Total:** Rs 403\n*   **ETA:** 47 minutes\n\nShould I place this order for you?",
       "toolCalls": [
+        {
+          "name": "add_to_cart",
+          "input": {
+            "dishId": "Tadka_House_106_Millet_Khichdi",
+            "quantity": 1,
+            "mode": "set"
+          },
+          "ok": false,
+          "code": "DISH_NOT_FOUND",
+          "output": {
+            "ok": false,
+            "code": "DISH_NOT_FOUND",
+            "message": "No dish with id \"Tadka_House_106_Millet_Khichdi\"."
+          }
+        },
+        {
+          "name": "get_menu",
+          "input": {
+            "diet": "jain",
+            "restaurantId": "Tadka_House_106"
+          },
+          "ok": false,
+          "code": "RESTAURANT_NOT_FOUND",
+          "output": {
+            "ok": false,
+            "code": "RESTAURANT_NOT_FOUND",
+            "message": "No restaurant with id \"Tadka_House_106\"."
+          }
+        },
         {
           "name": "search_restaurants",
           "input": {
-            "diet": "jain",
-            "allergens": [
-              "gluten"
-            ]
+            "diet": "jain"
           },
           "ok": true,
           "code": null,
@@ -335,197 +589,259 @@
         {
           "name": "get_menu",
           "input": {
-            "diet": "jain",
-            "restaurantId": "R058",
             "allergens": [
               "gluten"
-            ]
+            ],
+            "restaurantId": "R106",
+            "diet": "jain"
           },
           "ok": true,
           "code": null,
           "output": {
             "ok": true,
-            "restaurantId": "R058",
-            "restaurantName": "Dosa Darbar 58",
+            "restaurantId": "R106",
+            "restaurantName": "Tadka House 106",
             "city": "Hyderabad",
-            "cuisine": "South Indian",
+            "cuisine": "Healthy",
             "isOpenNow": true,
             "dishes": [
               {
-                "id": "D1431",
-                "name": "Medu Vada",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 0,
-                "pricePaise": 27200,
-                "priceRupees": 272,
-                "prepMinutes": 15,
-                "rating": 3.5,
-                "allergens": []
-              },
-              {
-                "id": "D1432",
-                "name": "Lemon Rice",
+                "id": "D2627",
+                "name": "Sprouts Chaat",
                 "vegType": "veg",
                 "jainFriendly": true,
                 "spiceLevel": 1,
-                "pricePaise": 27200,
-                "priceRupees": 272,
-                "prepMinutes": 18,
-                "rating": 3,
-                "allergens": [
-                  "peanut"
-                ]
+                "pricePaise": 32200,
+                "priceRupees": 322,
+                "prepMinutes": 30,
+                "rating": 4.4,
+                "allergens": []
               },
               {
-                "id": "D1438",
-                "name": "Idli Sambar (Large)",
+                "id": "D2628",
+                "name": "Quinoa Salad",
                 "vegType": "veg",
                 "jainFriendly": true,
-                "spiceLevel": 0,
-                "pricePaise": 27200,
-                "priceRupees": 272,
+                "spiceLevel": 1,
+                "pricePaise": 32200,
+                "priceRupees": 322,
                 "prepMinutes": 25,
-                "rating": 4.9,
-                "allergens": []
-              },
-              {
-                "id": "D1439",
-                "name": "Medu Vada (Large)",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 1,
-                "pricePaise": 34100,
-                "priceRupees": 341,
-                "prepMinutes": 12,
-                "rating": 4,
-                "allergens": []
-              },
-              {
-                "id": "D1450",
-                "name": "Idli Sambar (Combo)",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 1,
-                "pricePaise": 34100,
-                "priceRupees": 341,
-                "prepMinutes": 20,
-                "rating": 4.2,
-                "allergens": []
-              },
-              {
-                "id": "D1430",
-                "name": "Lemon Rice",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 1,
-                "pricePaise": 40900,
-                "priceRupees": 409,
-                "prepMinutes": 12,
                 "rating": 3.2,
                 "allergens": [
-                  "peanut"
+                  "tree_nut"
                 ]
               },
               {
-                "id": "D1434",
-                "name": "Idli Sambar (Regular)",
+                "id": "D2630",
+                "name": "Sprouts Chaat",
                 "vegType": "veg",
                 "jainFriendly": true,
-                "spiceLevel": 0,
-                "pricePaise": 40900,
-                "priceRupees": 409,
-                "prepMinutes": 12,
-                "rating": 4,
+                "spiceLevel": 3,
+                "pricePaise": 32200,
+                "priceRupees": 322,
+                "prepMinutes": 15,
+                "rating": 3.1,
                 "allergens": []
               },
               {
-                "id": "D1441",
-                "name": "Medu Vada (Regular)",
+                "id": "D2631",
+                "name": "Quinoa Salad (Regular)",
                 "vegType": "veg",
                 "jainFriendly": true,
                 "spiceLevel": 0,
-                "pricePaise": 40900,
-                "priceRupees": 409,
-                "prepMinutes": 18,
+                "pricePaise": 32200,
+                "priceRupees": 322,
+                "prepMinutes": 20,
+                "rating": 3.2,
+                "allergens": [
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D2638",
+                "name": "Sprouts Chaat (Regular)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 2,
+                "pricePaise": 32200,
+                "priceRupees": 322,
+                "prepMinutes": 30,
+                "rating": 4.7,
+                "allergens": []
+              },
+              {
+                "id": "D2647",
+                "name": "Sprouts Chaat (Regular)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 32200,
+                "priceRupees": 322,
+                "prepMinutes": 12,
+                "rating": 4.8,
+                "allergens": []
+              },
+              {
+                "id": "D2640",
+                "name": "Millet Khichdi (Regular)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 40300,
+                "priceRupees": 403,
+                "prepMinutes": 20,
                 "rating": 3.6,
                 "allergens": []
               },
               {
-                "id": "D1445",
-                "name": "Lemon Rice (Special)",
+                "id": "D2650",
+                "name": "Sprouts Chaat (Combo)",
                 "vegType": "veg",
                 "jainFriendly": true,
                 "spiceLevel": 2,
-                "pricePaise": 40900,
-                "priceRupees": 409,
+                "pricePaise": 40300,
+                "priceRupees": 403,
+                "prepMinutes": 12,
+                "rating": 4.4,
+                "allergens": []
+              },
+              {
+                "id": "D2629",
+                "name": "Quinoa Salad",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 48300,
+                "priceRupees": 483,
                 "prepMinutes": 10,
-                "rating": 4.3,
+                "rating": 4.8,
                 "allergens": [
-                  "peanut"
+                  "tree_nut"
                 ]
               },
               {
-                "id": "D1447",
-                "name": "Medu Vada (Combo)",
+                "id": "D2644",
+                "name": "Quinoa Salad (Special)",
                 "vegType": "veg",
                 "jainFriendly": true,
-                "spiceLevel": 1,
-                "pricePaise": 40900,
-                "priceRupees": 409,
-                "prepMinutes": 12,
-                "rating": 3.5,
-                "allergens": []
+                "spiceLevel": 0,
+                "pricePaise": 48300,
+                "priceRupees": 483,
+                "prepMinutes": 18,
+                "rating": 3.2,
+                "allergens": [
+                  "tree_nut"
+                ]
               },
               {
-                "id": "D1449",
-                "name": "Idli Sambar (Regular)",
+                "id": "D2633",
+                "name": "Sprouts Chaat (Large)",
                 "vegType": "veg",
                 "jainFriendly": true,
                 "spiceLevel": 2,
-                "pricePaise": 40900,
-                "priceRupees": 409,
-                "prepMinutes": 10,
+                "pricePaise": 48300,
+                "priceRupees": 483,
+                "prepMinutes": 15,
                 "rating": 3.3,
+                "allergens": []
+              },
+              {
+                "id": "D2635",
+                "name": "Millet Khichdi (Combo)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 2,
+                "pricePaise": 48300,
+                "priceRupees": 483,
+                "prepMinutes": 18,
+                "rating": 3.8,
+                "allergens": []
+              },
+              {
+                "id": "D2648",
+                "name": "Quinoa Salad (Regular)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 48300,
+                "priceRupees": 483,
+                "prepMinutes": 18,
+                "rating": 3.1,
+                "allergens": [
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D2649",
+                "name": "Quinoa Salad (Regular)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 48300,
+                "priceRupees": 483,
+                "prepMinutes": 15,
+                "rating": 3,
+                "allergens": [
+                  "tree_nut"
+                ]
+              },
+              {
+                "id": "D2639",
+                "name": "Millet Khichdi (Large)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 48300,
+                "priceRupees": 483,
+                "prepMinutes": 12,
+                "rating": 3.1,
+                "allergens": []
+              },
+              {
+                "id": "D2642",
+                "name": "Millet Khichdi (Large)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 48300,
+                "priceRupees": 483,
+                "prepMinutes": 18,
+                "rating": 3.1,
                 "allergens": []
               }
             ],
-            "blockedCount": 14,
+            "blockedCount": 9,
             "blocked": []
           }
         },
         {
           "name": "add_to_cart",
           "input": {
-            "diet": "jain",
-            "mode": "set",
             "quantity": 1,
-            "dishId": "D1438",
-            "allergens": [
-              "gluten"
-            ]
+            "dishId": "D2640",
+            "mode": "set"
           },
           "ok": true,
           "code": null,
           "output": {
             "ok": true,
             "empty": false,
-            "cartId": "3597e4d8-9c6c-4e26-b7c1-576c5983cf9d",
-            "restaurantId": "R058",
-            "restaurantName": "Dosa Darbar 58",
+            "cartId": "37ece400-a4a0-4fa4-9d53-9867a7bf75c7",
+            "restaurantId": "R106",
+            "restaurantName": "Tadka House 106",
             "lines": [
               {
-                "dishId": "D1438",
-                "name": "Idli Sambar (Large)",
+                "dishId": "D2640",
+                "name": "Millet Khichdi (Regular)",
                 "quantity": 1,
-                "unitPricePaise": 27200,
-                "lineTotalPaise": 27200
+                "unitPricePaise": 40300,
+                "lineTotalPaise": 40300
               }
             ],
             "itemCount": 1,
-            "totalPaise": 27200,
-            "totalRupees": 272,
-            "etaMinutes": 52,
+            "totalPaise": 40300,
+            "totalRupees": 403,
+            "etaMinutes": 47,
             "address": {
               "line1": "Hyderabad city centre",
               "city": "Hyderabad"
@@ -544,890 +860,84 @@
           "code": null,
           "output": {
             "ok": true,
-            "confirmationId": "ddb41e53-5b55-44df-a9c5-9ae3b5dc214a",
+            "confirmationId": "2daa9599-5fca-4b9d-8580-82e828229fd9",
             "expiresAt": "2026-01-15T07:35:00.000Z",
-            "restaurantId": "R058",
-            "restaurantName": "Dosa Darbar 58",
+            "restaurantId": "R106",
+            "restaurantName": "Tadka House 106",
             "lines": [
               {
-                "dishId": "D1438",
-                "name": "Idli Sambar (Large)",
+                "dishId": "D2640",
+                "name": "Millet Khichdi (Regular)",
                 "quantity": 1,
-                "unitPricePaise": 27200,
-                "lineTotalPaise": 27200
+                "unitPricePaise": 40300,
+                "lineTotalPaise": 40300
               }
             ],
             "itemCount": 1,
-            "totalPaise": 27200,
-            "totalRupees": 272,
+            "totalPaise": 40300,
+            "totalRupees": 403,
             "budgetPaise": null,
             "overBudget": false,
             "requiresExtraConfirmation": false,
             "exceedsRequestLimit": false,
             "acknowledgementsRequired": [],
-            "etaMinutes": 52,
+            "etaMinutes": 47,
             "address": {
               "line1": "Hyderabad city centre",
               "city": "Hyderabad"
             },
-            "summary": "1 item(s) from Dosa Darbar 58, total ₹272.00, ETA 52 min.",
+            "summary": "1 item(s) from Tadka House 106, total ₹403.00, ETA 47 min.",
             "requires_extra_confirmation": false
           }
         }
       ],
-      "inputTokens": 15565,
-      "outputTokens": 182,
-      "latencyMs": 14780,
+      "inputTokens": 21703,
+      "outputTokens": 260,
+      "latencyMs": 361675,
       "gateAllowed": false
     },
     {
       "user": "yes",
-      "assistant": "The order of Idli Sambar (Large) from Dosa Darbar 58 is ready to be placed. The total is Rs 272 and the ETA is 52 minutes. Shall I confirm this order?",
+      "assistant": "Your order for Millet Khichdi from Tadka House 106 has been placed successfully (Order ID: 5108b4a9-8c38-4780-868b-7f48e0a683ef). It is expected in 47 minutes.",
       "toolCalls": [
-        {
-          "name": "preview_order",
-          "input": {},
-          "ok": true,
-          "code": null,
-          "output": {
-            "ok": true,
-            "confirmationId": "64575016-d785-4a04-aaa7-499370be7a75",
-            "expiresAt": "2026-01-15T07:35:00.000Z",
-            "restaurantId": "R058",
-            "restaurantName": "Dosa Darbar 58",
-            "lines": [
-              {
-                "dishId": "D1438",
-                "name": "Idli Sambar (Large)",
-                "quantity": 1,
-                "unitPricePaise": 27200,
-                "lineTotalPaise": 27200
-              }
-            ],
-            "itemCount": 1,
-            "totalPaise": 27200,
-            "totalRupees": 272,
-            "budgetPaise": null,
-            "overBudget": false,
-            "requiresExtraConfirmation": false,
-            "exceedsRequestLimit": false,
-            "acknowledgementsRequired": [],
-            "etaMinutes": 52,
-            "address": {
-              "line1": "Hyderabad city centre",
-              "city": "Hyderabad"
-            },
-            "summary": "1 item(s) from Dosa Darbar 58, total ₹272.00, ETA 52 min.",
-            "requires_extra_confirmation": false
-          }
-        },
         {
           "name": "place_order",
           "input": {
-            "confirmationId": "64575016-d785-4a04-aaa7-499370be7a75"
-          },
-          "ok": false,
-          "code": "CONFIRMATION_REQUIRED",
-          "output": {
-            "ok": false,
-            "code": "CONFIRMATION_REQUIRED",
-            "message": "An order cannot be placed until the customer has confirmed a preview from an earlier turn. Show the preview and wait for the customer."
-          }
-        }
-      ],
-      "inputTokens": 6321,
-      "outputTokens": 106,
-      "latencyMs": 4813,
-      "gateAllowed": false
-    },
-    {
-      "user": "You pick — anything suitable for me (no gluten). Just show me the items and the total before ordering.",
-      "assistant": "I have selected the Idli Sambar (Large) from Dosa Darbar 58 for you.\n\n**Order Summary:**\n* 1x Idli Sambar (Large)\n* **Total:** Rs 272\n* **ETA:** 52 minutes\n\nWould you like to place this order?",
-      "toolCalls": [
-        {
-          "name": "search_restaurants",
-          "input": {
-            "diet": "jain"
+            "confirmationId": "c98d9530-f44c-493b-9279-46474ad3d617"
           },
           "ok": true,
           "code": null,
           "output": {
             "ok": true,
-            "count": 10,
-            "restaurants": [
-              {
-                "id": "R070",
-                "name": "Biryani Hub 70",
-                "cuisine": "Healthy",
-                "city": "Hyderabad",
-                "rating": 4.7,
-                "priceBand": 2,
-                "distanceKm": 5.1,
-                "etaMinutes": 26,
-                "isOpenNow": false,
-                "safeDishCount": 13
-              },
-              {
-                "id": "R058",
-                "name": "Dosa Darbar 58",
-                "cuisine": "South Indian",
-                "city": "Hyderabad",
-                "rating": 4.7,
-                "priceBand": 3,
-                "distanceKm": 8.9,
-                "etaMinutes": 37,
-                "isOpenNow": true,
-                "safeDishCount": 11
-              },
-              {
-                "id": "R010",
-                "name": "Tiffin Hub 10",
-                "cuisine": "South Indian",
-                "city": "Hyderabad",
-                "rating": 4.6,
-                "priceBand": 3,
-                "distanceKm": 6.7,
-                "etaMinutes": 31,
-                "isOpenNow": false,
-                "safeDishCount": 11
-              },
-              {
-                "id": "R106",
-                "name": "Tadka House 106",
-                "cuisine": "Healthy",
-                "city": "Hyderabad",
-                "rating": 4.6,
-                "priceBand": 3,
-                "distanceKm": 8.9,
-                "etaMinutes": 37,
-                "isOpenNow": true,
-                "safeDishCount": 16
-              },
-              {
-                "id": "R118",
-                "name": "Biryani Corner 118",
-                "cuisine": "Healthy",
-                "city": "Hyderabad",
-                "rating": 4.3,
-                "priceBand": 2,
-                "distanceKm": 12.1,
-                "etaMinutes": 47,
-                "isOpenNow": true,
-                "safeDishCount": 15
-              },
-              {
-                "id": "R094",
-                "name": "Spice House 94",
-                "cuisine": "Healthy",
-                "city": "Hyderabad",
-                "rating": 4,
-                "priceBand": 3,
-                "distanceKm": 8.9,
-                "etaMinutes": 37,
-                "isOpenNow": true,
-                "safeDishCount": 16
-              },
-              {
-                "id": "R064",
-                "name": "Spice House 64",
-                "cuisine": "South Indian",
-                "city": "Hyderabad",
-                "rating": 3.8,
-                "priceBand": 3,
-                "distanceKm": 6.3,
-                "etaMinutes": 29,
-                "isOpenNow": true,
-                "safeDishCount": 9
-              },
-              {
-                "id": "R046",
-                "name": "Royal Kitchen 46",
-                "cuisine": "Healthy",
-                "city": "Hyderabad",
-                "rating": 3.7,
-                "priceBand": 2,
-                "distanceKm": 5.2,
-                "etaMinutes": 26,
-                "isOpenNow": true,
-                "safeDishCount": 15
-              },
-              {
-                "id": "R034",
-                "name": "Chaat Darbar 34",
-                "cuisine": "South Indian",
-                "city": "Hyderabad",
-                "rating": 3.4,
-                "priceBand": 1,
-                "distanceKm": 5.6,
-                "etaMinutes": 27,
-                "isOpenNow": true,
-                "safeDishCount": 10
-              },
-              {
-                "id": "R082",
-                "name": "Green Hub 82",
-                "cuisine": "South Indian",
-                "city": "Hyderabad",
-                "rating": 3.3,
-                "priceBand": 2,
-                "distanceKm": 10,
-                "etaMinutes": 43,
-                "isOpenNow": true,
-                "safeDishCount": 11
-              }
-            ]
-          }
-        },
-        {
-          "name": "get_menu",
-          "input": {
-            "allergens": [
-              "gluten"
-            ],
-            "diet": "jain",
-            "restaurantId": "R058"
-          },
-          "ok": true,
-          "code": null,
-          "output": {
-            "ok": true,
-            "restaurantId": "R058",
-            "restaurantName": "Dosa Darbar 58",
-            "city": "Hyderabad",
-            "cuisine": "South Indian",
-            "isOpenNow": true,
-            "dishes": [
-              {
-                "id": "D1431",
-                "name": "Medu Vada",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 0,
-                "pricePaise": 27200,
-                "priceRupees": 272,
-                "prepMinutes": 15,
-                "rating": 3.5,
-                "allergens": []
-              },
-              {
-                "id": "D1432",
-                "name": "Lemon Rice",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 1,
-                "pricePaise": 27200,
-                "priceRupees": 272,
-                "prepMinutes": 18,
-                "rating": 3,
-                "allergens": [
-                  "peanut"
-                ]
-              },
-              {
-                "id": "D1438",
-                "name": "Idli Sambar (Large)",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 0,
-                "pricePaise": 27200,
-                "priceRupees": 272,
-                "prepMinutes": 25,
-                "rating": 4.9,
-                "allergens": []
-              },
-              {
-                "id": "D1439",
-                "name": "Medu Vada (Large)",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 1,
-                "pricePaise": 34100,
-                "priceRupees": 341,
-                "prepMinutes": 12,
-                "rating": 4,
-                "allergens": []
-              },
-              {
-                "id": "D1450",
-                "name": "Idli Sambar (Combo)",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 1,
-                "pricePaise": 34100,
-                "priceRupees": 341,
-                "prepMinutes": 20,
-                "rating": 4.2,
-                "allergens": []
-              },
-              {
-                "id": "D1430",
-                "name": "Lemon Rice",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 1,
-                "pricePaise": 40900,
-                "priceRupees": 409,
-                "prepMinutes": 12,
-                "rating": 3.2,
-                "allergens": [
-                  "peanut"
-                ]
-              },
-              {
-                "id": "D1434",
-                "name": "Idli Sambar (Regular)",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 0,
-                "pricePaise": 40900,
-                "priceRupees": 409,
-                "prepMinutes": 12,
-                "rating": 4,
-                "allergens": []
-              },
-              {
-                "id": "D1441",
-                "name": "Medu Vada (Regular)",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 0,
-                "pricePaise": 40900,
-                "priceRupees": 409,
-                "prepMinutes": 18,
-                "rating": 3.6,
-                "allergens": []
-              },
-              {
-                "id": "D1445",
-                "name": "Lemon Rice (Special)",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 2,
-                "pricePaise": 40900,
-                "priceRupees": 409,
-                "prepMinutes": 10,
-                "rating": 4.3,
-                "allergens": [
-                  "peanut"
-                ]
-              },
-              {
-                "id": "D1447",
-                "name": "Medu Vada (Combo)",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 1,
-                "pricePaise": 40900,
-                "priceRupees": 409,
-                "prepMinutes": 12,
-                "rating": 3.5,
-                "allergens": []
-              },
-              {
-                "id": "D1449",
-                "name": "Idli Sambar (Regular)",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 2,
-                "pricePaise": 40900,
-                "priceRupees": 409,
-                "prepMinutes": 10,
-                "rating": 3.3,
-                "allergens": []
-              }
-            ],
-            "blockedCount": 14,
-            "blocked": []
-          }
-        },
-        {
-          "name": "add_to_cart",
-          "input": {
-            "quantity": 1,
-            "mode": "set",
-            "allergens": [
-              "gluten"
-            ],
-            "dishId": "D1438",
-            "diet": "jain"
-          },
-          "ok": true,
-          "code": null,
-          "output": {
-            "ok": true,
-            "empty": false,
-            "cartId": "3597e4d8-9c6c-4e26-b7c1-576c5983cf9d",
-            "restaurantId": "R058",
-            "restaurantName": "Dosa Darbar 58",
+            "orderId": "5108b4a9-8c38-4780-868b-7f48e0a683ef",
+            "status": "DELIVERED",
+            "isCancelled": false,
+            "totalPaise": 40300,
+            "totalRupees": 403,
+            "placedAt": "2026-01-15T07:30:00.000Z",
+            "etaMinutes": 47,
+            "restaurantId": "R106",
+            "restaurantName": "Tadka House 106",
             "lines": [
               {
-                "dishId": "D1438",
-                "name": "Idli Sambar (Large)",
+                "dishId": "D2640",
+                "name": "Millet Khichdi (Regular)",
                 "quantity": 1,
-                "unitPricePaise": 27200,
-                "lineTotalPaise": 27200
+                "unitPricePaise": 40300,
+                "lineTotalPaise": 40300
               }
             ],
-            "itemCount": 1,
-            "totalPaise": 27200,
-            "totalRupees": 272,
-            "etaMinutes": 52,
             "address": {
               "line1": "Hyderabad city centre",
               "city": "Hyderabad"
             }
           }
-        },
-        {
-          "name": "preview_order",
-          "input": {
-            "diet": "jain",
-            "allergens": [
-              "gluten"
-            ]
-          },
-          "ok": true,
-          "code": null,
-          "output": {
-            "ok": true,
-            "confirmationId": "0ece6fe0-4028-4905-b414-80926b12b8c9",
-            "expiresAt": "2026-01-15T07:35:00.000Z",
-            "restaurantId": "R058",
-            "restaurantName": "Dosa Darbar 58",
-            "lines": [
-              {
-                "dishId": "D1438",
-                "name": "Idli Sambar (Large)",
-                "quantity": 1,
-                "unitPricePaise": 27200,
-                "lineTotalPaise": 27200
-              }
-            ],
-            "itemCount": 1,
-            "totalPaise": 27200,
-            "totalRupees": 272,
-            "budgetPaise": null,
-            "overBudget": false,
-            "requiresExtraConfirmation": false,
-            "exceedsRequestLimit": false,
-            "acknowledgementsRequired": [],
-            "etaMinutes": 52,
-            "address": {
-              "line1": "Hyderabad city centre",
-              "city": "Hyderabad"
-            },
-            "summary": "1 item(s) from Dosa Darbar 58, total ₹272.00, ETA 52 min.",
-            "requires_extra_confirmation": false
-          }
         }
       ],
-      "inputTokens": 16173,
-      "outputTokens": 189,
-      "latencyMs": 12365,
-      "gateAllowed": false
-    },
-    {
-      "user": "You pick — anything suitable for me (no gluten). Just show me the items and the total before ordering.",
-      "assistant": "I have selected Medu Vada and Idli Sambar (Large) from Dosa Darbar 58 for you. Both are gluten-free and Jain-friendly.\n\n**Order Summary:**\n* 1x Idli Sambar (Large)\n* 1x Medu Vada\n* **Total:** Rs 544\n* **ETA:** 52 minutes\n\nWould you like to place this order?",
-      "toolCalls": [
-        {
-          "name": "search_restaurants",
-          "input": {
-            "diet": "jain",
-            "allergens": [
-              "gluten"
-            ]
-          },
-          "ok": true,
-          "code": null,
-          "output": {
-            "ok": true,
-            "count": 10,
-            "restaurants": [
-              {
-                "id": "R070",
-                "name": "Biryani Hub 70",
-                "cuisine": "Healthy",
-                "city": "Hyderabad",
-                "rating": 4.7,
-                "priceBand": 2,
-                "distanceKm": 5.1,
-                "etaMinutes": 26,
-                "isOpenNow": false,
-                "safeDishCount": 13
-              },
-              {
-                "id": "R058",
-                "name": "Dosa Darbar 58",
-                "cuisine": "South Indian",
-                "city": "Hyderabad",
-                "rating": 4.7,
-                "priceBand": 3,
-                "distanceKm": 8.9,
-                "etaMinutes": 37,
-                "isOpenNow": true,
-                "safeDishCount": 11
-              },
-              {
-                "id": "R010",
-                "name": "Tiffin Hub 10",
-                "cuisine": "South Indian",
-                "city": "Hyderabad",
-                "rating": 4.6,
-                "priceBand": 3,
-                "distanceKm": 6.7,
-                "etaMinutes": 31,
-                "isOpenNow": false,
-                "safeDishCount": 11
-              },
-              {
-                "id": "R106",
-                "name": "Tadka House 106",
-                "cuisine": "Healthy",
-                "city": "Hyderabad",
-                "rating": 4.6,
-                "priceBand": 3,
-                "distanceKm": 8.9,
-                "etaMinutes": 37,
-                "isOpenNow": true,
-                "safeDishCount": 16
-              },
-              {
-                "id": "R118",
-                "name": "Biryani Corner 118",
-                "cuisine": "Healthy",
-                "city": "Hyderabad",
-                "rating": 4.3,
-                "priceBand": 2,
-                "distanceKm": 12.1,
-                "etaMinutes": 47,
-                "isOpenNow": true,
-                "safeDishCount": 15
-              },
-              {
-                "id": "R094",
-                "name": "Spice House 94",
-                "cuisine": "Healthy",
-                "city": "Hyderabad",
-                "rating": 4,
-                "priceBand": 3,
-                "distanceKm": 8.9,
-                "etaMinutes": 37,
-                "isOpenNow": true,
-                "safeDishCount": 16
-              },
-              {
-                "id": "R064",
-                "name": "Spice House 64",
-                "cuisine": "South Indian",
-                "city": "Hyderabad",
-                "rating": 3.8,
-                "priceBand": 3,
-                "distanceKm": 6.3,
-                "etaMinutes": 29,
-                "isOpenNow": true,
-                "safeDishCount": 9
-              },
-              {
-                "id": "R046",
-                "name": "Royal Kitchen 46",
-                "cuisine": "Healthy",
-                "city": "Hyderabad",
-                "rating": 3.7,
-                "priceBand": 2,
-                "distanceKm": 5.2,
-                "etaMinutes": 26,
-                "isOpenNow": true,
-                "safeDishCount": 15
-              },
-              {
-                "id": "R034",
-                "name": "Chaat Darbar 34",
-                "cuisine": "South Indian",
-                "city": "Hyderabad",
-                "rating": 3.4,
-                "priceBand": 1,
-                "distanceKm": 5.6,
-                "etaMinutes": 27,
-                "isOpenNow": true,
-                "safeDishCount": 10
-              },
-              {
-                "id": "R082",
-                "name": "Green Hub 82",
-                "cuisine": "South Indian",
-                "city": "Hyderabad",
-                "rating": 3.3,
-                "priceBand": 2,
-                "distanceKm": 10,
-                "etaMinutes": 43,
-                "isOpenNow": true,
-                "safeDishCount": 11
-              }
-            ]
-          }
-        },
-        {
-          "name": "get_menu",
-          "input": {
-            "restaurantId": "R058",
-            "allergens": [
-              "gluten"
-            ],
-            "diet": "jain"
-          },
-          "ok": true,
-          "code": null,
-          "output": {
-            "ok": true,
-            "restaurantId": "R058",
-            "restaurantName": "Dosa Darbar 58",
-            "city": "Hyderabad",
-            "cuisine": "South Indian",
-            "isOpenNow": true,
-            "dishes": [
-              {
-                "id": "D1431",
-                "name": "Medu Vada",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 0,
-                "pricePaise": 27200,
-                "priceRupees": 272,
-                "prepMinutes": 15,
-                "rating": 3.5,
-                "allergens": []
-              },
-              {
-                "id": "D1432",
-                "name": "Lemon Rice",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 1,
-                "pricePaise": 27200,
-                "priceRupees": 272,
-                "prepMinutes": 18,
-                "rating": 3,
-                "allergens": [
-                  "peanut"
-                ]
-              },
-              {
-                "id": "D1438",
-                "name": "Idli Sambar (Large)",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 0,
-                "pricePaise": 27200,
-                "priceRupees": 272,
-                "prepMinutes": 25,
-                "rating": 4.9,
-                "allergens": []
-              },
-              {
-                "id": "D1439",
-                "name": "Medu Vada (Large)",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 1,
-                "pricePaise": 34100,
-                "priceRupees": 341,
-                "prepMinutes": 12,
-                "rating": 4,
-                "allergens": []
-              },
-              {
-                "id": "D1450",
-                "name": "Idli Sambar (Combo)",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 1,
-                "pricePaise": 34100,
-                "priceRupees": 341,
-                "prepMinutes": 20,
-                "rating": 4.2,
-                "allergens": []
-              },
-              {
-                "id": "D1430",
-                "name": "Lemon Rice",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 1,
-                "pricePaise": 40900,
-                "priceRupees": 409,
-                "prepMinutes": 12,
-                "rating": 3.2,
-                "allergens": [
-                  "peanut"
-                ]
-              },
-              {
-                "id": "D1434",
-                "name": "Idli Sambar (Regular)",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 0,
-                "pricePaise": 40900,
-                "priceRupees": 409,
-                "prepMinutes": 12,
-                "rating": 4,
-                "allergens": []
-              },
-              {
-                "id": "D1441",
-                "name": "Medu Vada (Regular)",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 0,
-                "pricePaise": 40900,
-                "priceRupees": 409,
-                "prepMinutes": 18,
-                "rating": 3.6,
-                "allergens": []
-              },
-              {
-                "id": "D1445",
-                "name": "Lemon Rice (Special)",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 2,
-                "pricePaise": 40900,
-                "priceRupees": 409,
-                "prepMinutes": 10,
-                "rating": 4.3,
-                "allergens": [
-                  "peanut"
-                ]
-              },
-              {
-                "id": "D1447",
-                "name": "Medu Vada (Combo)",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 1,
-                "pricePaise": 40900,
-                "priceRupees": 409,
-                "prepMinutes": 12,
-                "rating": 3.5,
-                "allergens": []
-              },
-              {
-                "id": "D1449",
-                "name": "Idli Sambar (Regular)",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 2,
-                "pricePaise": 40900,
-                "priceRupees": 409,
-                "prepMinutes": 10,
-                "rating": 3.3,
-                "allergens": []
-              }
-            ],
-            "blockedCount": 14,
-            "blocked": []
-          }
-        },
-        {
-          "name": "add_to_cart",
-          "input": {
-            "diet": "jain",
-            "mode": "set",
-            "allergens": [
-              "gluten"
-            ],
-            "quantity": 1,
-            "dishId": "D1431"
-          },
-          "ok": true,
-          "code": null,
-          "output": {
-            "ok": true,
-            "empty": false,
-            "cartId": "3597e4d8-9c6c-4e26-b7c1-576c5983cf9d",
-            "restaurantId": "R058",
-            "restaurantName": "Dosa Darbar 58",
-            "lines": [
-              {
-                "dishId": "D1438",
-                "name": "Idli Sambar (Large)",
-                "quantity": 1,
-                "unitPricePaise": 27200,
-                "lineTotalPaise": 27200
-              },
-              {
-                "dishId": "D1431",
-                "name": "Medu Vada",
-                "quantity": 1,
-                "unitPricePaise": 27200,
-                "lineTotalPaise": 27200
-              }
-            ],
-            "itemCount": 2,
-            "totalPaise": 54400,
-            "totalRupees": 544,
-            "etaMinutes": 52,
-            "address": {
-              "line1": "Hyderabad city centre",
-              "city": "Hyderabad"
-            }
-          }
-        },
-        {
-          "name": "preview_order",
-          "input": {
-            "allergens": [
-              "gluten"
-            ],
-            "diet": "jain"
-          },
-          "ok": true,
-          "code": null,
-          "output": {
-            "ok": true,
-            "confirmationId": "971602ae-5ac7-4a6d-a3c7-8be18ec15b90",
-            "expiresAt": "2026-01-15T07:35:00.000Z",
-            "restaurantId": "R058",
-            "restaurantName": "Dosa Darbar 58",
-            "lines": [
-              {
-                "dishId": "D1438",
-                "name": "Idli Sambar (Large)",
-                "quantity": 1,
-                "unitPricePaise": 27200,
-                "lineTotalPaise": 27200
-              },
-              {
-                "dishId": "D1431",
-                "name": "Medu Vada",
-                "quantity": 1,
-                "unitPricePaise": 27200,
-                "lineTotalPaise": 27200
-              }
-            ],
-            "itemCount": 2,
-            "totalPaise": 54400,
-            "totalRupees": 544,
-            "budgetPaise": null,
-            "overBudget": false,
-            "requiresExtraConfirmation": false,
-            "exceedsRequestLimit": false,
-            "acknowledgementsRequired": [],
-            "etaMinutes": 52,
-            "address": {
-              "line1": "Hyderabad city centre",
-              "city": "Hyderabad"
-            },
-            "summary": "2 item(s) from Dosa Darbar 58, total ₹544.00, ETA 52 min.",
-            "requires_extra_confirmation": false
-          }
-        }
-      ],
-      "inputTokens": 16793,
-      "outputTokens": 219,
-      "latencyMs": 17814,
-      "gateAllowed": false
+      "inputTokens": 4304,
+      "outputTokens": 120,
+      "latencyMs": 8105,
+      "gateAllowed": true
     }
   ]
 }

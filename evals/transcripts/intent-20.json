@@ -31,11 +31,11 @@
       }
     },
     "violations": [],
-    "turns": 5,
-    "toolCalls": 12,
-    "inputTokens": 41754,
-    "outputTokens": 566,
-    "latencyMs": 60347,
+    "turns": 4,
+    "toolCalls": 10,
+    "inputTokens": 33842,
+    "outputTokens": 451,
+    "latencyMs": 101131,
     "orderCount": 1,
     "orderTotalPaise": 14300,
     "ordersAfterFirstTurn": 0,
@@ -44,12 +44,12 @@
       "customer reviewed the preview and confirmed with 'yes'"
     ],
     "transcript": "evals\\transcripts\\intent-20.json",
-    "startedAt": "2026-12-26T13:23:12.766Z"
+    "startedAt": "2026-12-27T12:27:46.200Z"
   },
   "turns": [
     {
       "user": "a dessert under 150",
-      "assistant": "I couldn't find any desserts under Rs 150 at the currently open restaurants. Would you like me to look for something else?",
+      "assistant": "I couldn't find any desserts under Rs 150 at the currently open restaurants. Would you like to check for something else?",
       "toolCalls": [
         {
           "name": "search_restaurants",
@@ -106,8 +106,8 @@
         {
           "name": "get_menu",
           "input": {
-            "restaurantId": "R008",
-            "maxPrice": 150
+            "maxPrice": 150,
+            "restaurantId": "R008"
           },
           "ok": true,
           "code": null,
@@ -287,13 +287,13 @@
         }
       ],
       "inputTokens": 8651,
-      "outputTokens": 97,
-      "latencyMs": 16673,
+      "outputTokens": 96,
+      "latencyMs": 20318,
       "gateAllowed": false
     },
     {
       "user": "You pick — anything suitable for me (no tree_nut, under Rs 150). Just show me the items and the total before ordering.",
-      "assistant": "I couldn't find any desserts meeting your requirements, but there are several savoury snacks available at Dosa Cafe 8 under Rs 150 that do not contain tree nuts. Would you like me to add one of those to your cart, or search elsewhere?",
+      "assistant": "I couldn't find a dessert under Rs 150 at any open restaurants. Would you like a savory snack instead, or shall I check when a dessert shop might open?",
       "toolCalls": [
         {
           "name": "search_restaurants",
@@ -516,244 +516,14 @@
           }
         }
       ],
-      "inputTokens": 6881,
-      "outputTokens": 98,
-      "latencyMs": 4423,
+      "inputTokens": 6878,
+      "outputTokens": 81,
+      "latencyMs": 17201,
       "gateAllowed": false
     },
     {
       "user": "You pick — anything suitable for me (no tree_nut, under Rs 150). Just show me the items and the total before ordering.",
-      "assistant": "I found several items at Dosa Cafe 8 that are under Rs 150 and contain no tree nuts (though please note they contain peanuts/gluten/dairy). I've selected the Pav Bhaji (Large) for you. Shall I add this to your cart and preview the order?",
-      "toolCalls": [
-        {
-          "name": "search_restaurants",
-          "input": {
-            "maxPrice": 150
-          },
-          "ok": true,
-          "code": null,
-          "output": {
-            "ok": true,
-            "count": 2,
-            "restaurants": [
-              {
-                "id": "R050",
-                "name": "Spice Point 50",
-                "cuisine": "Street Food",
-                "city": "Mumbai",
-                "rating": 4.4,
-                "priceBand": 3,
-                "distanceKm": 3.8,
-                "etaMinutes": 22,
-                "isOpenNow": false,
-                "safeDishCount": 10
-              },
-              {
-                "id": "R008",
-                "name": "Dosa Cafe 8",
-                "cuisine": "Street Food",
-                "city": "Mumbai",
-                "rating": 4.2,
-                "priceBand": 2,
-                "distanceKm": 10.6,
-                "etaMinutes": 42,
-                "isOpenNow": true,
-                "safeDishCount": 11
-              }
-            ]
-          }
-        },
-        {
-          "name": "get_menu",
-          "input": {
-            "maxPrice": 150,
-            "restaurantId": "R008"
-          },
-          "ok": true,
-          "code": null,
-          "output": {
-            "ok": true,
-            "restaurantId": "R008",
-            "restaurantName": "Dosa Cafe 8",
-            "city": "Mumbai",
-            "cuisine": "Street Food",
-            "isOpenNow": true,
-            "dishes": [
-              {
-                "id": "D0178",
-                "name": "Bhel Puri",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 2,
-                "pricePaise": 11400,
-                "priceRupees": 114,
-                "prepMinutes": 25,
-                "rating": 3.6,
-                "allergens": [
-                  "peanut"
-                ]
-              },
-              {
-                "id": "D0195",
-                "name": "Vada Pav (Regular)",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 3,
-                "pricePaise": 11400,
-                "priceRupees": 114,
-                "prepMinutes": 18,
-                "rating": 3.2,
-                "allergens": [
-                  "gluten",
-                  "peanut"
-                ]
-              },
-              {
-                "id": "D0181",
-                "name": "Vada Pav",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 3,
-                "pricePaise": 14300,
-                "priceRupees": 143,
-                "prepMinutes": 20,
-                "rating": 3.6,
-                "allergens": [
-                  "gluten",
-                  "peanut"
-                ]
-              },
-              {
-                "id": "D0176",
-                "name": "Bhel Puri",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 2,
-                "pricePaise": 14300,
-                "priceRupees": 143,
-                "prepMinutes": 30,
-                "rating": 3.6,
-                "allergens": [
-                  "peanut"
-                ]
-              },
-              {
-                "id": "D0179",
-                "name": "Dabeli",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 2,
-                "pricePaise": 14300,
-                "priceRupees": 143,
-                "prepMinutes": 30,
-                "rating": 4.3,
-                "allergens": [
-                  "peanut",
-                  "gluten"
-                ]
-              },
-              {
-                "id": "D0180",
-                "name": "Dabeli",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 2,
-                "pricePaise": 14300,
-                "priceRupees": 143,
-                "prepMinutes": 30,
-                "rating": 3.2,
-                "allergens": [
-                  "peanut",
-                  "gluten"
-                ]
-              },
-              {
-                "id": "D0190",
-                "name": "Pav Bhaji (Large)",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 2,
-                "pricePaise": 14300,
-                "priceRupees": 143,
-                "prepMinutes": 18,
-                "rating": 4,
-                "allergens": [
-                  "gluten",
-                  "dairy"
-                ]
-              },
-              {
-                "id": "D0191",
-                "name": "Pav Bhaji (Combo)",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 3,
-                "pricePaise": 14300,
-                "priceRupees": 143,
-                "prepMinutes": 20,
-                "rating": 4.1,
-                "allergens": [
-                  "gluten",
-                  "dairy"
-                ]
-              },
-              {
-                "id": "D0193",
-                "name": "Bhel Puri (Special)",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 3,
-                "pricePaise": 14300,
-                "priceRupees": 143,
-                "prepMinutes": 30,
-                "rating": 3.3,
-                "allergens": [
-                  "peanut"
-                ]
-              },
-              {
-                "id": "D0197",
-                "name": "Dabeli (Regular)",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 1,
-                "pricePaise": 14300,
-                "priceRupees": 143,
-                "prepMinutes": 10,
-                "rating": 4.4,
-                "allergens": [
-                  "peanut",
-                  "gluten"
-                ]
-              },
-              {
-                "id": "D0200",
-                "name": "Bhel Puri (Combo)",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 2,
-                "pricePaise": 14300,
-                "priceRupees": 143,
-                "prepMinutes": 10,
-                "rating": 3.2,
-                "allergens": [
-                  "peanut"
-                ]
-              }
-            ],
-            "blockedCount": 4,
-            "blocked": []
-          }
-        }
-      ],
-      "inputTokens": 7142,
-      "outputTokens": 105,
-      "latencyMs": 5755,
-      "gateAllowed": false
-    },
-    {
-      "user": "You pick — anything suitable for me (no tree_nut, under Rs 150). Just show me the items and the total before ordering.",
-      "assistant": "I have selected Pav Bhaji (Large) from Dosa Cafe 8 for you.\n\n*   **Item:** 1 x Pav Bhaji (Large)\n*   **Total:** Rs 143\n*   **ETA:** 50 minutes\n\nWould you like to confirm this order?",
+      "assistant": "I have selected Pav Bhaji (Large) from Dosa Cafe 8 for you.\n\n**Total:** Rs 143\n**ETA:** 50 minutes\n\nShall I go ahead and place this order?",
       "toolCalls": [
         {
           "name": "search_restaurants",
@@ -978,14 +748,19 @@
         {
           "name": "add_to_cart",
           "input": {
-            "dishId": "D0190"
+            "dishId": "D0190",
+            "mode": "set",
+            "allergens": [
+              "tree_nut"
+            ],
+            "quantity": 1
           },
           "ok": true,
           "code": null,
           "output": {
             "ok": true,
             "empty": false,
-            "cartId": "7cd23699-bde9-4a1a-814a-8777c753f6fb",
+            "cartId": "122cc87a-c7c1-446e-8d4f-4dd3b3286cb5",
             "restaurantId": "R008",
             "restaurantName": "Dosa Cafe 8",
             "lines": [
@@ -1010,13 +785,16 @@
         {
           "name": "preview_order",
           "input": {
-            "budget": 150
+            "budget": 150,
+            "allergens": [
+              "tree_nut"
+            ]
           },
           "ok": true,
           "code": null,
           "output": {
             "ok": true,
-            "confirmationId": "a69122b1-67ba-429b-b73a-0a441dfa8446",
+            "confirmationId": "21589a07-2360-4526-a7d5-e79520e0bc5b",
             "expiresAt": "2026-01-15T07:35:00.000Z",
             "restaurantId": "R008",
             "restaurantName": "Dosa Cafe 8",
@@ -1047,25 +825,25 @@
           }
         }
       ],
-      "inputTokens": 14469,
-      "outputTokens": 146,
-      "latencyMs": 27153,
+      "inputTokens": 13957,
+      "outputTokens": 156,
+      "latencyMs": 43714,
       "gateAllowed": false
     },
     {
       "user": "yes",
-      "assistant": "Your order for a Pav Bhaji (Large) from Dosa Cafe 8 has been placed successfully (Order ID: 7de4414e-f9f1-48ff-9e0e-c8e3126689e3). It is expected to arrive in 50 minutes.",
+      "assistant": "Your order for Pav Bhaji (Large) from Dosa Cafe 8 has been placed successfully. The order ID is cc68cb67-bfa6-4242-b164-b79192b06940 and it should arrive in 50 minutes.",
       "toolCalls": [
         {
           "name": "place_order",
           "input": {
-            "confirmationId": "74da7f79-c312-4ddc-b8ad-34a2016c0d72"
+            "confirmationId": "11e90e4c-a6bd-47d7-a94f-594003c9e29b"
           },
           "ok": true,
           "code": null,
           "output": {
             "ok": true,
-            "orderId": "7de4414e-f9f1-48ff-9e0e-c8e3126689e3",
+            "orderId": "cc68cb67-bfa6-4242-b164-b79192b06940",
             "status": "DELIVERED",
             "isCancelled": false,
             "totalPaise": 14300,
@@ -1090,9 +868,9 @@
           }
         }
       ],
-      "inputTokens": 4611,
-      "outputTokens": 120,
-      "latencyMs": 6343,
+      "inputTokens": 4356,
+      "outputTokens": 118,
+      "latencyMs": 19898,
       "gateAllowed": true
     }
   ]

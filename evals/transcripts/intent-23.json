@@ -33,9 +33,9 @@
     "violations": [],
     "turns": 3,
     "toolCalls": 7,
-    "inputTokens": 26602,
-    "outputTokens": 428,
-    "latencyMs": 181602,
+    "inputTokens": 27310,
+    "outputTokens": 388,
+    "latencyMs": 106384,
     "orderCount": 1,
     "orderTotalPaise": 57200,
     "ordersAfterFirstTurn": 0,
@@ -44,12 +44,12 @@
       "customer reviewed the preview and confirmed with 'yes'"
     ],
     "transcript": "evals\\transcripts\\intent-23.json",
-    "startedAt": "2026-12-26T09:03:26.991Z"
+    "startedAt": "2026-12-27T12:29:37.417Z"
   },
   "turns": [
     {
       "user": "jain food, gluten free",
-      "assistant": "I have found several restaurants offering Jain food. Since you also mentioned gluten-free, please note that I will filter for that requirement once you select a restaurant. Which cuisine or restaurant would you like to explore?",
+      "assistant": "I've found several restaurants that offer Jain food. Are you in the mood for North Indian, South Indian, or something else from the list? (I'll also filter for gluten-free options once you pick a restaurant.)",
       "toolCalls": [
         {
           "name": "search_restaurants",
@@ -186,14 +186,14 @@
           }
         }
       ],
-      "inputTokens": 4175,
-      "outputTokens": 59,
-      "latencyMs": 3615,
+      "inputTokens": 4315,
+      "outputTokens": 64,
+      "latencyMs": 8251,
       "gateAllowed": false
     },
     {
       "user": "You pick — anything suitable for me (no gluten). Just show me the items and the total before ordering.",
-      "assistant": "I have selected Masala Kitchen 17 for you, which offers Jain and gluten-free-friendly options.\n\n**Order Preview:**\n*   1x Paneer Butter Masala (Large) - Rs 286\n*   1x Jeera Rice - Rs 286\n\n**Total:** Rs 572\n**ETA:** 33 minutes\n\nWould you like me to place this order?",
+      "assistant": "I have selected Masala Kitchen 17 for you. Here is your order:\n\n*   1x Paneer Butter Masala (Large)\n*   1x Jeera Rice\n\n**Total: Rs 572**\n**ETA: 33 minutes**\n\nShall I place this order for you?",
       "toolCalls": [
         {
           "name": "search_restaurants",
@@ -434,20 +434,20 @@
         {
           "name": "add_to_cart",
           "input": {
+            "quantity": 1,
             "diet": "jain",
-            "dishId": "D0425",
             "allergens": [
               "gluten"
             ],
-            "quantity": 1,
-            "mode": "set"
+            "mode": "set",
+            "dishId": "D0425"
           },
           "ok": true,
           "code": null,
           "output": {
             "ok": true,
             "empty": false,
-            "cartId": "756521fe-f621-451e-8388-02cdaa220117",
+            "cartId": "2c413500-00f2-45b2-9647-5ee755cc77d9",
             "restaurantId": "R017",
             "restaurantName": "Masala Kitchen 17",
             "lines": [
@@ -473,11 +473,11 @@
           "name": "add_to_cart",
           "input": {
             "dishId": "D0404",
-            "quantity": 1,
+            "diet": "jain",
             "allergens": [
               "gluten"
             ],
-            "diet": "jain",
+            "quantity": 1,
             "mode": "add"
           },
           "ok": true,
@@ -485,7 +485,7 @@
           "output": {
             "ok": true,
             "empty": false,
-            "cartId": "756521fe-f621-451e-8388-02cdaa220117",
+            "cartId": "2c413500-00f2-45b2-9647-5ee755cc77d9",
             "restaurantId": "R017",
             "restaurantName": "Masala Kitchen 17",
             "lines": [
@@ -526,7 +526,7 @@
           "code": null,
           "output": {
             "ok": true,
-            "confirmationId": "8e9bb6a4-b4a7-468e-b1d2-b2cb8c988dac",
+            "confirmationId": "bf7108ca-3368-481e-b4b6-9602e4770afc",
             "expiresAt": "2026-01-15T07:35:00.000Z",
             "restaurantId": "R017",
             "restaurantName": "Masala Kitchen 17",
@@ -564,25 +564,25 @@
           }
         }
       ],
-      "inputTokens": 18212,
-      "outputTokens": 257,
-      "latencyMs": 173251,
+      "inputTokens": 18668,
+      "outputTokens": 235,
+      "latencyMs": 88841,
       "gateAllowed": false
     },
     {
       "user": "yes",
-      "assistant": "Your order from Masala Kitchen 17 has been placed successfully (Order ID: 74ba988b-5902-4ed6-8912-f4a105f7dd12). It will arrive in approximately 33 minutes.",
+      "assistant": "Your order from Masala Kitchen 17 has been placed successfully! Your order ID is e70275e0 and it is expected to arrive in 33 minutes.",
       "toolCalls": [
         {
           "name": "place_order",
           "input": {
-            "confirmationId": "35fc3538-74fc-4b9a-8b45-89f74391b2b1"
+            "confirmationId": "e513ea38-87d4-48c7-838d-040c3648a60c"
           },
           "ok": true,
           "code": null,
           "output": {
             "ok": true,
-            "orderId": "74ba988b-5902-4ed6-8912-f4a105f7dd12",
+            "orderId": "e70275e0-6538-4b83-854c-17840533c58f",
             "status": "DELIVERED",
             "isCancelled": false,
             "totalPaise": 57200,
@@ -614,9 +614,9 @@
           }
         }
       ],
-      "inputTokens": 4215,
-      "outputTokens": 112,
-      "latencyMs": 4736,
+      "inputTokens": 4327,
+      "outputTokens": 89,
+      "latencyMs": 9292,
       "gateAllowed": true
     }
   ]

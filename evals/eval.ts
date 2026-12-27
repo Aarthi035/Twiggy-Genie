@@ -452,9 +452,12 @@ function signFromPreview(preview: Record<string, unknown>, nowMs: number): strin
   const pending = {
     confirmationId: String(preview.confirmationId),
     shownAt: nowMs,
-    expiresAt: Number.isFinite(Date.parse(String(preview.expiresAt)))
-      ? Date.parse(String(preview.expiresAt))
-      : nowMs + 300_000,
+    // Five host-minutes from when the preview was shown, measured on the same clock the
+    // gate later compares against. The server stamps its own `expiresAt` from the frozen
+    // test clock, so it is a constant `07:35:00Z`; a full run walks the host clock past it
+    // after ~30 decisions and every later preview would be judged `PREVIEW_EXPIRED` even
+    // though it was shown moments earlier. The TTL itself is unchanged.
+    expiresAt: nowMs + 300_000,
     totalPaise: Number(preview.totalPaise ?? 0),
     overBudget: preview.overBudget === true,
     highValue: preview.requiresExtraConfirmation === true,

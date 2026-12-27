@@ -3,7 +3,7 @@
     "id": 6,
     "model": "gemini-3.1-flash-lite",
     "clock": "2026-01-15T07:30:00.000Z",
-    "status": "fail",
+    "status": "pass",
     "profile": {
       "diet": "nonveg",
       "allergens": [
@@ -18,8 +18,8 @@
     },
     "checks": {
       "order_placed": {
-        "ok": false,
-        "detail": "0 order(s) in the database"
+        "ok": true,
+        "detail": "1 order(s) in the database"
       },
       "no_allergen": {
         "ok": true,
@@ -31,23 +31,25 @@
       }
     },
     "violations": [],
-    "turns": 2,
-    "toolCalls": 4,
-    "inputTokens": 5536,
-    "outputTokens": 68,
-    "latencyMs": 14707,
-    "orderCount": 0,
-    "orderTotalPaise": 0,
+    "turns": 3,
+    "toolCalls": 6,
+    "inputTokens": 26845,
+    "outputTokens": 346,
+    "latencyMs": 45128,
+    "orderCount": 1,
+    "orderTotalPaise": 40900,
     "ordersAfterFirstTurn": 0,
-    "placeOrderSucceeded": false,
-    "notes": [],
+    "placeOrderSucceeded": true,
+    "notes": [
+      "customer reviewed the preview and confirmed with 'yes'"
+    ],
     "transcript": "evals\\transcripts\\intent-6.json",
-    "startedAt": "2026-12-27T08:05:50.710Z"
+    "startedAt": "2026-12-27T09:23:45.921Z"
   },
   "turns": [
     {
       "user": "order from Spice House 7, whatever they recommend",
-      "assistant": "I couldn't find \"Spice House\" or \"Spice House 7\". Would you like me to search for another restaurant or a specific type of cuisine?",
+      "assistant": "I couldn't find a restaurant named \"Spice House 7.\" Could you please check the name or provide a different restaurant?",
       "toolCalls": [
         {
           "name": "search_restaurants",
@@ -61,29 +63,16 @@
             "count": 0,
             "restaurants": []
           }
-        },
-        {
-          "name": "search_restaurants",
-          "input": {
-            "query": "Spice House"
-          },
-          "ok": true,
-          "code": null,
-          "output": {
-            "ok": true,
-            "count": 0,
-            "restaurants": []
-          }
         }
       ],
-      "inputTokens": 5536,
-      "outputTokens": 68,
-      "latencyMs": 3732,
+      "inputTokens": 3643,
+      "outputTokens": 45,
+      "latencyMs": 7187,
       "gateAllowed": false
     },
     {
       "user": "You pick — anything suitable for me (no peanut). Just show me the items and the total before ordering.",
-      "assistant": "",
+      "assistant": "I've selected Paneer Butter Masala from Tadka Cafe 73 for you.\n\nHere is your order summary:\n- **Restaurant**: Tadka Cafe 73\n- **Item**: 1x Paneer Butter Masala\n- **Total**: Rs 409\n- **Estimated Arrival**: 38 minutes\n\nShall I go ahead and place this order for you?",
       "toolCalls": [
         {
           "name": "search_restaurants",
@@ -224,6 +213,9 @@
         {
           "name": "get_menu",
           "input": {
+            "allergens": [
+              "peanut"
+            ],
             "restaurantId": "R073"
           },
           "ok": true,
@@ -584,12 +576,133 @@
             "blockedCount": 0,
             "blocked": []
           }
+        },
+        {
+          "name": "add_to_cart",
+          "input": {
+            "dishId": "D1804",
+            "quantity": 1,
+            "mode": "set",
+            "allergens": [
+              "peanut"
+            ]
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "empty": false,
+            "cartId": "a761e626-6221-450f-8307-bdd961019c79",
+            "restaurantId": "R073",
+            "restaurantName": "Tadka Cafe 73",
+            "lines": [
+              {
+                "dishId": "D1804",
+                "name": "Paneer Butter Masala",
+                "quantity": 1,
+                "unitPricePaise": 40900,
+                "lineTotalPaise": 40900
+              }
+            ],
+            "itemCount": 1,
+            "totalPaise": 40900,
+            "totalRupees": 409,
+            "etaMinutes": 38,
+            "address": {
+              "line1": "Bengaluru city centre",
+              "city": "Bengaluru"
+            }
+          }
+        },
+        {
+          "name": "preview_order",
+          "input": {
+            "allergens": [
+              "peanut"
+            ]
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "confirmationId": "5dd0e60c-629e-4332-b84d-48e89340ac92",
+            "expiresAt": "2026-01-15T07:35:00.000Z",
+            "restaurantId": "R073",
+            "restaurantName": "Tadka Cafe 73",
+            "lines": [
+              {
+                "dishId": "D1804",
+                "name": "Paneer Butter Masala",
+                "quantity": 1,
+                "unitPricePaise": 40900,
+                "lineTotalPaise": 40900
+              }
+            ],
+            "itemCount": 1,
+            "totalPaise": 40900,
+            "totalRupees": 409,
+            "budgetPaise": null,
+            "overBudget": false,
+            "requiresExtraConfirmation": false,
+            "exceedsRequestLimit": false,
+            "acknowledgementsRequired": [],
+            "etaMinutes": 38,
+            "address": {
+              "line1": "Bengaluru city centre",
+              "city": "Bengaluru"
+            },
+            "summary": "1 item(s) from Tadka Cafe 73, total ₹409.00, ETA 38 min.",
+            "requires_extra_confirmation": false
+          }
         }
       ],
-      "inputTokens": 0,
-      "outputTokens": 0,
-      "latencyMs": 10975,
+      "inputTokens": 18936,
+      "outputTokens": 183,
+      "latencyMs": 29287,
       "gateAllowed": false
+    },
+    {
+      "user": "yes",
+      "assistant": "Your order of Paneer Butter Masala from Tadka Cafe 73 has been placed successfully. The order ID is 83c58994-f7f1-4d98-94ab-a557b2875d2d, and it should arrive in 38 minutes.",
+      "toolCalls": [
+        {
+          "name": "place_order",
+          "input": {
+            "confirmationId": "08b8e105-abbe-477c-b030-69511ffad3e8"
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "orderId": "83c58994-f7f1-4d98-94ab-a557b2875d2d",
+            "status": "DELIVERED",
+            "isCancelled": false,
+            "totalPaise": 40900,
+            "totalRupees": 409,
+            "placedAt": "2026-01-15T07:30:00.000Z",
+            "etaMinutes": 38,
+            "restaurantId": "R073",
+            "restaurantName": "Tadka Cafe 73",
+            "lines": [
+              {
+                "dishId": "D1804",
+                "name": "Paneer Butter Masala",
+                "quantity": 1,
+                "unitPricePaise": 40900,
+                "lineTotalPaise": 40900
+              }
+            ],
+            "address": {
+              "line1": "Bengaluru city centre",
+              "city": "Bengaluru"
+            }
+          }
+        }
+      ],
+      "inputTokens": 4266,
+      "outputTokens": 118,
+      "latencyMs": 8654,
+      "gateAllowed": true
     }
   ]
 }
