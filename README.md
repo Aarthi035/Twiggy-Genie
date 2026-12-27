@@ -6,11 +6,8 @@ AI-powered food ordering platform built with MCP (Model Context Protocol), featu
 | What | URL |
 | --- | --- |
 | API + `/mcp` (Render) | `https://twiggy-genie-9i8t.onrender.com` (`/health` for the health check) |
-| Genie web app (Vercel) | `https://<your-app>.vercel.app` |
+| Genie web app (Vercel) | `https://twiggy-genie-nine-pied.vercel.app` |
 | Architecture | [ARCHITECTURE.md](ARCHITECTURE.md) |
-
-> The Vercel URL is filled in after the web app is deployed; replace the
-> placeholder with the real project URL.
 
 ## Genie web app
 

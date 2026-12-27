@@ -194,7 +194,3 @@ weakened, no agent code touched). Re-running the affected intents with the fix, 
 27, 28, 35 and 36 all pass — including the two that had looked like they might still fail on
 their own (intent 28's `DISH_NOT_FOUND`, intent 36's missing `place_order`); 37 was
 rate-limited before it could be re-judged.
-
-## Failing intents in the latest run (2026-12-27)
-
-None. Every completed intent passed.
