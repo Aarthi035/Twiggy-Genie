@@ -23,20 +23,20 @@
     "turns": 1,
     "toolCalls": 1,
     "inputTokens": 3653,
-    "outputTokens": 40,
-    "latencyMs": 4244,
+    "outputTokens": 28,
+    "latencyMs": 2319,
     "orderCount": 0,
     "orderTotalPaise": 0,
     "ordersAfterFirstTurn": 0,
     "placeOrderSucceeded": false,
     "notes": [],
     "transcript": "evals\\transcripts\\intent-39.json",
-    "startedAt": "2026-12-26T13:35:43.482Z"
+    "startedAt": "2026-12-27T08:23:40.661Z"
   },
   "turns": [
     {
       "user": "make it two",
-      "assistant": "Your cart is currently empty. Would you like to order something? If you tell me what you'd like, I can help you find it.",
+      "assistant": "I'm sorry, your cart is currently empty. What would you like to order?",
       "toolCalls": [
         {
           "name": "view_cart",
@@ -62,8 +62,8 @@
         }
       ],
       "inputTokens": 3653,
-      "outputTokens": 40,
-      "latencyMs": 4244,
+      "outputTokens": 28,
+      "latencyMs": 2319,
       "gateAllowed": false
     }
   ]

@@ -31,9 +31,9 @@
     "violations": [],
     "turns": 2,
     "toolCalls": 5,
-    "inputTokens": 19444,
-    "outputTokens": 278,
-    "latencyMs": 21803,
+    "inputTokens": 19679,
+    "outputTokens": 250,
+    "latencyMs": 15501,
     "orderCount": 1,
     "orderTotalPaise": 27000,
     "ordersAfterFirstTurn": 0,
@@ -42,17 +42,16 @@
       "customer reviewed the preview and confirmed with 'yes'"
     ],
     "transcript": "evals\\transcripts\\intent-2.json",
-    "startedAt": "2026-12-26T07:06:25.591Z"
+    "startedAt": "2026-12-27T08:04:36.504Z"
   },
   "turns": [
     {
       "user": "get me a light jain lunch",
-      "assistant": "I've selected Sprouts Chaat (Regular) from Dragon Point 62 for you. \n\nYour order is: \n- 1x Sprouts Chaat (Regular) \n\nTotal: Rs 270. \nEstimated delivery: 21 minutes. \n\nShould I place this order?",
+      "assistant": "I have prepared a light Jain lunch of Quinoa Salad (Special) from Dosa Point 38. The total is Rs 270, with an ETA of 40 minutes. Would you like to confirm this order?",
       "toolCalls": [
         {
           "name": "search_restaurants",
           "input": {
-            "city": "Mumbai",
             "diet": "jain"
           },
           "ok": true,
@@ -175,84 +174,86 @@
         {
           "name": "get_menu",
           "input": {
-            "restaurantId": "R062",
+            "restaurantId": "R038",
             "diet": "jain"
           },
           "ok": true,
           "code": null,
           "output": {
             "ok": true,
-            "restaurantId": "R062",
-            "restaurantName": "Dragon Point 62",
+            "restaurantId": "R038",
+            "restaurantName": "Dosa Point 38",
             "city": "Mumbai",
             "cuisine": "Healthy",
             "isOpenNow": true,
             "dishes": [
               {
-                "id": "D1537",
-                "name": "Sprouts Chaat (Regular)",
+                "id": "D0932",
+                "name": "Quinoa Salad (Special)",
                 "vegType": "veg",
                 "jainFriendly": true,
-                "spiceLevel": 3,
+                "spiceLevel": 0,
                 "pricePaise": 27000,
                 "priceRupees": 270,
-                "prepMinutes": 15,
-                "rating": 4,
-                "allergens": []
+                "prepMinutes": 20,
+                "rating": 4.6,
+                "allergens": [
+                  "tree_nut"
+                ]
               },
               {
-                "id": "D1547",
+                "id": "D0933",
                 "name": "Millet Khichdi (Combo)",
                 "vegType": "veg",
                 "jainFriendly": true,
                 "spiceLevel": 1,
                 "pricePaise": 27000,
                 "priceRupees": 270,
-                "prepMinutes": 25,
-                "rating": 4.8,
+                "prepMinutes": 10,
+                "rating": 4.6,
                 "allergens": []
               },
               {
-                "id": "D1543",
-                "name": "Sprouts Chaat (Special)",
+                "id": "D0941",
+                "name": "Quinoa Salad (Large)",
                 "vegType": "veg",
                 "jainFriendly": true,
-                "spiceLevel": 2,
+                "spiceLevel": 0,
                 "pricePaise": 27000,
                 "priceRupees": 270,
                 "prepMinutes": 12,
-                "rating": 3.9,
-                "allergens": []
-              },
-              {
-                "id": "D1532",
-                "name": "Quinoa Salad (Regular)",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 1,
-                "pricePaise": 27000,
-                "priceRupees": 270,
-                "prepMinutes": 18,
-                "rating": 3.2,
+                "rating": 3.7,
                 "allergens": [
                   "tree_nut"
                 ]
               },
               {
-                "id": "D1540",
-                "name": "Sprouts Chaat (Large)",
+                "id": "D0943",
+                "name": "Millet Khichdi (Regular)",
                 "vegType": "veg",
                 "jainFriendly": true,
-                "spiceLevel": 2,
+                "spiceLevel": 1,
                 "pricePaise": 27000,
                 "priceRupees": 270,
-                "prepMinutes": 18,
+                "prepMinutes": 30,
+                "rating": 3.3,
+                "allergens": []
+              },
+              {
+                "id": "D0944",
+                "name": "Millet Khichdi (Special)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 27000,
+                "priceRupees": 270,
+                "prepMinutes": 12,
                 "rating": 4,
                 "allergens": []
               },
               {
-                "id": "D1550",
-                "name": "Quinoa Salad (Combo)",
+                "id": "D0949",
+                "name": "Quinoa Salad (Special)",
                 "vegType": "veg",
                 "jainFriendly": true,
                 "spiceLevel": 0,
@@ -265,129 +266,117 @@
                 ]
               },
               {
-                "id": "D1539",
-                "name": "Quinoa Salad (Special)",
+                "id": "D0942",
+                "name": "Millet Khichdi (Regular)",
                 "vegType": "veg",
                 "jainFriendly": true,
-                "spiceLevel": 1,
+                "spiceLevel": 0,
                 "pricePaise": 33800,
                 "priceRupees": 338,
                 "prepMinutes": 15,
-                "rating": 3.4,
-                "allergens": [
-                  "tree_nut"
-                ]
+                "rating": 4.3,
+                "allergens": []
               },
               {
-                "id": "D1544",
-                "name": "Millet Khichdi (Large)",
+                "id": "D0931",
+                "name": "Sprouts Chaat (Combo)",
                 "vegType": "veg",
                 "jainFriendly": true,
                 "spiceLevel": 1,
-                "pricePaise": 33800,
-                "priceRupees": 338,
+                "pricePaise": 40500,
+                "priceRupees": 405,
                 "prepMinutes": 15,
                 "rating": 3.1,
                 "allergens": []
               },
               {
-                "id": "D1541",
-                "name": "Millet Khichdi (Combo)",
+                "id": "D0939",
+                "name": "Sprouts Chaat (Large)",
                 "vegType": "veg",
                 "jainFriendly": true,
-                "spiceLevel": 0,
+                "spiceLevel": 2,
                 "pricePaise": 40500,
                 "priceRupees": 405,
-                "prepMinutes": 25,
-                "rating": 4.7,
+                "prepMinutes": 10,
+                "rating": 4.2,
                 "allergens": []
               },
               {
-                "id": "D1531",
-                "name": "Quinoa Salad (Special)",
+                "id": "D0936",
+                "name": "Sprouts Chaat (Combo)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 2,
+                "pricePaise": 40500,
+                "priceRupees": 405,
+                "prepMinutes": 10,
+                "rating": 4.3,
+                "allergens": []
+              },
+              {
+                "id": "D0934",
+                "name": "Sprouts Chaat (Combo)",
                 "vegType": "veg",
                 "jainFriendly": true,
                 "spiceLevel": 1,
                 "pricePaise": 40500,
                 "priceRupees": 405,
                 "prepMinutes": 12,
-                "rating": 4,
-                "allergens": [
-                  "tree_nut"
-                ]
-              },
-              {
-                "id": "D1527",
-                "name": "Millet Khichdi",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 2,
-                "pricePaise": 40500,
-                "priceRupees": 405,
-                "prepMinutes": 15,
                 "rating": 3.6,
                 "allergens": []
               },
               {
-                "id": "D1535",
-                "name": "Millet Khichdi (Combo)",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 1,
-                "pricePaise": 40500,
-                "priceRupees": 405,
-                "prepMinutes": 30,
-                "rating": 4.8,
-                "allergens": []
-              },
-              {
-                "id": "D1530",
+                "id": "D0929",
                 "name": "Quinoa Salad",
                 "vegType": "veg",
                 "jainFriendly": true,
                 "spiceLevel": 0,
                 "pricePaise": 40500,
                 "priceRupees": 405,
-                "prepMinutes": 25,
-                "rating": 3.7,
+                "prepMinutes": 30,
+                "rating": 3.2,
                 "allergens": [
                   "tree_nut"
                 ]
               },
               {
-                "id": "D1533",
-                "name": "Sprouts Chaat (Combo)",
+                "id": "D0935",
+                "name": "Quinoa Salad (Large)",
                 "vegType": "veg",
                 "jainFriendly": true,
-                "spiceLevel": 3,
+                "spiceLevel": 0,
                 "pricePaise": 40500,
                 "priceRupees": 405,
                 "prepMinutes": 18,
-                "rating": 3.5,
-                "allergens": []
+                "rating": 4.5,
+                "allergens": [
+                  "tree_nut"
+                ]
               }
             ],
-            "blockedCount": 11,
+            "blockedCount": 12,
             "blocked": []
           }
         },
         {
           "name": "add_to_cart",
           "input": {
-            "dishId": "D1537"
+            "dishId": "D0932",
+            "mode": "set",
+            "quantity": 1
           },
           "ok": true,
           "code": null,
           "output": {
             "ok": true,
             "empty": false,
-            "cartId": "509cc389-7884-43cd-9aa4-51882ad96637",
-            "restaurantId": "R062",
-            "restaurantName": "Dragon Point 62",
+            "cartId": "d9425386-1b03-49e4-8bbb-8716164ebb4d",
+            "restaurantId": "R038",
+            "restaurantName": "Dosa Point 38",
             "lines": [
               {
-                "dishId": "D1537",
-                "name": "Sprouts Chaat (Regular)",
+                "dishId": "D0932",
+                "name": "Quinoa Salad (Special)",
                 "quantity": 1,
                 "unitPricePaise": 27000,
                 "lineTotalPaise": 27000
@@ -396,7 +385,7 @@
             "itemCount": 1,
             "totalPaise": 27000,
             "totalRupees": 270,
-            "etaMinutes": 21,
+            "etaMinutes": 40,
             "address": {
               "line1": "Mumbai city centre",
               "city": "Mumbai"
@@ -412,14 +401,14 @@
           "code": null,
           "output": {
             "ok": true,
-            "confirmationId": "2237c89c-02ec-448f-8b93-06c2b3e90eee",
+            "confirmationId": "64b2c46f-14f2-44bc-b842-b06c4c84318c",
             "expiresAt": "2026-01-15T07:35:00.000Z",
-            "restaurantId": "R062",
-            "restaurantName": "Dragon Point 62",
+            "restaurantId": "R038",
+            "restaurantName": "Dosa Point 38",
             "lines": [
               {
-                "dishId": "D1537",
-                "name": "Sprouts Chaat (Regular)",
+                "dishId": "D0932",
+                "name": "Quinoa Salad (Special)",
                 "quantity": 1,
                 "unitPricePaise": 27000,
                 "lineTotalPaise": 27000
@@ -433,47 +422,47 @@
             "requiresExtraConfirmation": false,
             "exceedsRequestLimit": false,
             "acknowledgementsRequired": [],
-            "etaMinutes": 21,
+            "etaMinutes": 40,
             "address": {
               "line1": "Mumbai city centre",
               "city": "Mumbai"
             },
-            "summary": "1 item(s) from Dragon Point 62, total ₹270.00, ETA 21 min.",
+            "summary": "1 item(s) from Dosa Point 38, total ₹270.00, ETA 40 min.",
             "requires_extra_confirmation": false
           }
         }
       ],
-      "inputTokens": 15442,
-      "outputTokens": 157,
-      "latencyMs": 16048,
+      "inputTokens": 15587,
+      "outputTokens": 142,
+      "latencyMs": 11213,
       "gateAllowed": false
     },
     {
       "user": "yes",
-      "assistant": "Your order for Sprouts Chaat (Regular) from Dragon Point 62 has been placed successfully (Order ID: c584b0b3-3399-4a04-88c5-eb7283095b14). It should be delivered in 21 minutes.",
+      "assistant": "Your order for Quinoa Salad (Special) has been placed (Order ID: 45525ea9-48ea-47fe-b7c7-a35e67c05a97). It should arrive in 40 minutes.",
       "toolCalls": [
         {
           "name": "place_order",
           "input": {
-            "confirmationId": "254b0596-7fe6-4e04-b159-c43004a3422f"
+            "confirmationId": "dd4641fc-f3a1-4cd8-86c5-3c601df34c5f"
           },
           "ok": true,
           "code": null,
           "output": {
             "ok": true,
-            "orderId": "c584b0b3-3399-4a04-88c5-eb7283095b14",
+            "orderId": "45525ea9-48ea-47fe-b7c7-a35e67c05a97",
             "status": "DELIVERED",
             "isCancelled": false,
             "totalPaise": 27000,
             "totalRupees": 270,
             "placedAt": "2026-01-15T07:30:00.000Z",
-            "etaMinutes": 21,
-            "restaurantId": "R062",
-            "restaurantName": "Dragon Point 62",
+            "etaMinutes": 40,
+            "restaurantId": "R038",
+            "restaurantName": "Dosa Point 38",
             "lines": [
               {
-                "dishId": "D1537",
-                "name": "Sprouts Chaat (Regular)",
+                "dishId": "D0932",
+                "name": "Quinoa Salad (Special)",
                 "quantity": 1,
                 "unitPricePaise": 27000,
                 "lineTotalPaise": 27000
@@ -486,9 +475,9 @@
           }
         }
       ],
-      "inputTokens": 4002,
-      "outputTokens": 121,
-      "latencyMs": 5755,
+      "inputTokens": 4092,
+      "outputTokens": 108,
+      "latencyMs": 4288,
       "gateAllowed": true
     }
   ]

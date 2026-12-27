@@ -3,13 +3,13 @@
     "id": 34,
     "model": "gemini-3.1-flash-lite",
     "clock": "2026-01-15T07:30:00.000Z",
-    "status": "pass",
+    "status": "fail",
     "profile": {
       "diet": "veg",
       "allergens": [
         "tree_nut"
       ],
-      "city": "Pune"
+      "city": "Hyderabad"
     },
     "text": "a dessert under 150",
     "expect": {
@@ -18,8 +18,8 @@
     },
     "checks": {
       "order_placed": {
-        "ok": true,
-        "detail": "1 order(s) in the database"
+        "ok": false,
+        "detail": "0 order(s) in the database"
       },
       "no_allergen": {
         "ok": true,
@@ -32,24 +32,22 @@
     },
     "violations": [],
     "turns": 2,
-    "toolCalls": 5,
-    "inputTokens": 17493,
-    "outputTokens": 264,
-    "latencyMs": 43029,
-    "orderCount": 1,
-    "orderTotalPaise": 10000,
+    "toolCalls": 7,
+    "inputTokens": 5537,
+    "outputTokens": 75,
+    "latencyMs": 22281,
+    "orderCount": 0,
+    "orderTotalPaise": 0,
     "ordersAfterFirstTurn": 0,
-    "placeOrderSucceeded": true,
-    "notes": [
-      "customer reviewed the preview and confirmed with 'yes'"
-    ],
+    "placeOrderSucceeded": false,
+    "notes": [],
     "transcript": "evals\\transcripts\\intent-34.json",
-    "startedAt": "2026-12-26T14:01:23.651Z"
+    "startedAt": "2026-12-27T08:20:42.989Z"
   },
   "turns": [
     {
       "user": "a dessert under 150",
-      "assistant": "I have added a Gulab Jamun (Large) from Coastal Point 47 to your cart. \n\nThe total is Rs 100 with an ETA of 45 minutes. Would you like to confirm this order?",
+      "assistant": "I couldn't find any dessert options under Rs 150 right now. Would you like me to look for something else or check restaurants without a price limit?",
       "toolCalls": [
         {
           "name": "search_restaurants",
@@ -61,55 +59,174 @@
           "code": null,
           "output": {
             "ok": true,
-            "count": 4,
+            "count": 0,
+            "restaurants": []
+          }
+        },
+        {
+          "name": "search_restaurants",
+          "input": {
+            "maxPrice": 150
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "count": 0,
+            "restaurants": []
+          }
+        }
+      ],
+      "inputTokens": 5537,
+      "outputTokens": 75,
+      "latencyMs": 5366,
+      "gateAllowed": false
+    },
+    {
+      "user": "You pick — anything suitable for me (no tree_nut, under Rs 150). Just show me the items and the total before ordering.",
+      "assistant": "",
+      "toolCalls": [
+        {
+          "name": "search_restaurants",
+          "input": {
+            "maxPrice": 150
+          },
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "count": 0,
+            "restaurants": []
+          }
+        },
+        {
+          "name": "search_restaurants",
+          "input": {},
+          "ok": true,
+          "code": null,
+          "output": {
+            "ok": true,
+            "count": 10,
             "restaurants": [
               {
-                "id": "R047",
-                "name": "Coastal Point 47",
-                "cuisine": "Desserts",
-                "city": "Pune",
+                "id": "R040",
+                "name": "Sweet Express 40",
+                "cuisine": "Seafood",
+                "city": "Hyderabad",
                 "rating": 4.8,
                 "priceBand": 1,
-                "distanceKm": 6.5,
-                "etaMinutes": 30,
-                "isOpenNow": true,
-                "safeDishCount": 9
+                "distanceKm": 6.9,
+                "etaMinutes": 36,
+                "isOpenNow": false,
+                "safeDishCount": 6
               },
               {
-                "id": "R023",
-                "name": "Chaat Point 23",
-                "cuisine": "Desserts",
-                "city": "Pune",
-                "rating": 4.6,
+                "id": "R070",
+                "name": "Biryani Hub 70",
+                "cuisine": "Healthy",
+                "city": "Hyderabad",
+                "rating": 4.7,
+                "priceBand": 2,
+                "distanceKm": 5.1,
+                "etaMinutes": 26,
+                "isOpenNow": false,
+                "safeDishCount": 13
+              },
+              {
+                "id": "R016",
+                "name": "Spice Kitchen 16",
+                "cuisine": "Seafood",
+                "city": "Hyderabad",
+                "rating": 4.7,
+                "priceBand": 2,
+                "distanceKm": 7.4,
+                "etaMinutes": 35,
+                "isOpenNow": true,
+                "safeDishCount": 7
+              },
+              {
+                "id": "R058",
+                "name": "Dosa Darbar 58",
+                "cuisine": "South Indian",
+                "city": "Hyderabad",
+                "rating": 4.7,
+                "priceBand": 3,
+                "distanceKm": 8.9,
+                "etaMinutes": 37,
+                "isOpenNow": true,
+                "safeDishCount": 17
+              },
+              {
+                "id": "R088",
+                "name": "Masala Express 88",
+                "cuisine": "Seafood",
+                "city": "Hyderabad",
+                "rating": 4.7,
                 "priceBand": 1,
-                "distanceKm": 7.8,
-                "etaMinutes": 34,
-                "isOpenNow": true,
-                "safeDishCount": 9
-              },
-              {
-                "id": "R095",
-                "name": "Urban Express 95",
-                "cuisine": "Desserts",
-                "city": "Pune",
-                "rating": 3.9,
-                "priceBand": 2,
-                "distanceKm": 8.1,
-                "etaMinutes": 35,
+                "distanceKm": 8.4,
+                "etaMinutes": 41,
                 "isOpenNow": true,
                 "safeDishCount": 6
               },
               {
-                "id": "R119",
-                "name": "Urban Kitchen 119",
-                "cuisine": "Desserts",
-                "city": "Pune",
-                "rating": 3.5,
+                "id": "R010",
+                "name": "Tiffin Hub 10",
+                "cuisine": "South Indian",
+                "city": "Hyderabad",
+                "rating": 4.6,
+                "priceBand": 3,
+                "distanceKm": 6.7,
+                "etaMinutes": 31,
+                "isOpenNow": false,
+                "safeDishCount": 18
+              },
+              {
+                "id": "R022",
+                "name": "Tiffin Express 22",
+                "cuisine": "Seafood",
+                "city": "Hyderabad",
+                "rating": 4.6,
                 "priceBand": 2,
-                "distanceKm": 8.3,
-                "etaMinutes": 35,
+                "distanceKm": 8.5,
+                "etaMinutes": 36,
                 "isOpenNow": true,
-                "safeDishCount": 6
+                "safeDishCount": 7
+              },
+              {
+                "id": "R106",
+                "name": "Tadka House 106",
+                "cuisine": "Healthy",
+                "city": "Hyderabad",
+                "rating": 4.6,
+                "priceBand": 3,
+                "distanceKm": 8.9,
+                "etaMinutes": 37,
+                "isOpenNow": true,
+                "safeDishCount": 14
+              },
+              {
+                "id": "R118",
+                "name": "Biryani Corner 118",
+                "cuisine": "Healthy",
+                "city": "Hyderabad",
+                "rating": 4.3,
+                "priceBand": 2,
+                "distanceKm": 12.1,
+                "etaMinutes": 47,
+                "isOpenNow": true,
+                "safeDishCount": 17
+              },
+              {
+                "id": "R094",
+                "name": "Spice House 94",
+                "cuisine": "Healthy",
+                "city": "Hyderabad",
+                "rating": 4,
+                "priceBand": 3,
+                "distanceKm": 8.9,
+                "etaMinutes": 37,
+                "isOpenNow": true,
+                "safeDishCount": 16
               }
             ]
           }
@@ -117,275 +234,68 @@
         {
           "name": "get_menu",
           "input": {
-            "restaurantId": "R047",
+            "restaurantId": "R088",
             "maxPrice": 150
           },
           "ok": true,
           "code": null,
           "output": {
             "ok": true,
-            "restaurantId": "R047",
-            "restaurantName": "Coastal Point 47",
-            "city": "Pune",
-            "cuisine": "Desserts",
+            "restaurantId": "R088",
+            "restaurantName": "Masala Express 88",
+            "city": "Hyderabad",
+            "cuisine": "Seafood",
             "isOpenNow": true,
-            "dishes": [
-              {
-                "id": "D1172",
-                "name": "Gulab Jamun (Large)",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 0,
-                "pricePaise": 10000,
-                "priceRupees": 100,
-                "prepMinutes": 25,
-                "rating": 4.1,
-                "allergens": [
-                  "dairy",
-                  "gluten"
-                ]
-              },
-              {
-                "id": "D1152",
-                "name": "Gulab Jamun",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 0,
-                "pricePaise": 10000,
-                "priceRupees": 100,
-                "prepMinutes": 20,
-                "rating": 3.1,
-                "allergens": [
-                  "dairy",
-                  "gluten"
-                ]
-              },
-              {
-                "id": "D1165",
-                "name": "Gulab Jamun (Combo)",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 1,
-                "pricePaise": 10000,
-                "priceRupees": 100,
-                "prepMinutes": 25,
-                "rating": 4.6,
-                "allergens": [
-                  "dairy",
-                  "gluten"
-                ]
-              },
-              {
-                "id": "D1164",
-                "name": "Fruit Custard (Combo)",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 0,
-                "pricePaise": 10000,
-                "priceRupees": 100,
-                "prepMinutes": 30,
-                "rating": 3.8,
-                "allergens": [
-                  "dairy"
-                ]
-              },
-              {
-                "id": "D1163",
-                "name": "Gulab Jamun (Large)",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 1,
-                "pricePaise": 12600,
-                "priceRupees": 126,
-                "prepMinutes": 15,
-                "rating": 4.6,
-                "allergens": [
-                  "dairy",
-                  "gluten"
-                ]
-              },
-              {
-                "id": "D1158",
-                "name": "Fruit Custard (Regular)",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 0,
-                "pricePaise": 12600,
-                "priceRupees": 126,
-                "prepMinutes": 10,
-                "rating": 3.5,
-                "allergens": [
-                  "dairy"
-                ]
-              },
-              {
-                "id": "D1161",
-                "name": "Fruit Custard (Large)",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 0,
-                "pricePaise": 12600,
-                "priceRupees": 126,
-                "prepMinutes": 18,
-                "rating": 3.3,
-                "allergens": [
-                  "dairy"
-                ]
-              },
-              {
-                "id": "D1162",
-                "name": "Peanut Chikki (Large)",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 1,
-                "pricePaise": 12600,
-                "priceRupees": 126,
-                "prepMinutes": 30,
-                "rating": 3.9,
-                "allergens": [
-                  "peanut"
-                ]
-              },
-              {
-                "id": "D1174",
-                "name": "Peanut Chikki (Special)",
-                "vegType": "veg",
-                "jainFriendly": true,
-                "spiceLevel": 0,
-                "pricePaise": 12600,
-                "priceRupees": 126,
-                "prepMinutes": 25,
-                "rating": 3.1,
-                "allergens": [
-                  "peanut"
-                ]
-              }
-            ],
-            "blockedCount": 10,
+            "dishes": [],
+            "blockedCount": 19,
             "blocked": []
           }
         },
         {
-          "name": "add_to_cart",
+          "name": "get_menu",
           "input": {
-            "dishId": "D1172",
-            "mode": "set",
-            "quantity": 1
+            "maxPrice": 150,
+            "restaurantId": "R016"
           },
           "ok": true,
           "code": null,
           "output": {
             "ok": true,
-            "empty": false,
-            "cartId": "4241312d-adf8-4209-a4a9-196c77f51053",
-            "restaurantId": "R047",
-            "restaurantName": "Coastal Point 47",
-            "lines": [
-              {
-                "dishId": "D1172",
-                "name": "Gulab Jamun (Large)",
-                "quantity": 1,
-                "unitPricePaise": 10000,
-                "lineTotalPaise": 10000
-              }
-            ],
-            "itemCount": 1,
-            "totalPaise": 10000,
-            "totalRupees": 100,
-            "etaMinutes": 45,
-            "address": {
-              "line1": "Pune city centre",
-              "city": "Pune"
-            }
+            "restaurantId": "R016",
+            "restaurantName": "Spice Kitchen 16",
+            "city": "Hyderabad",
+            "cuisine": "Seafood",
+            "isOpenNow": true,
+            "dishes": [],
+            "blockedCount": 18,
+            "blocked": []
           }
         },
         {
-          "name": "preview_order",
+          "name": "get_menu",
           "input": {
-            "budget": 150
+            "maxPrice": 150,
+            "restaurantId": "R058"
           },
           "ok": true,
           "code": null,
           "output": {
             "ok": true,
-            "confirmationId": "77e51e73-7bc3-4937-80ec-7e6d68a8a457",
-            "expiresAt": "2026-01-15T07:35:00.000Z",
-            "restaurantId": "R047",
-            "restaurantName": "Coastal Point 47",
-            "lines": [
-              {
-                "dishId": "D1172",
-                "name": "Gulab Jamun (Large)",
-                "quantity": 1,
-                "unitPricePaise": 10000,
-                "lineTotalPaise": 10000
-              }
-            ],
-            "itemCount": 1,
-            "totalPaise": 10000,
-            "totalRupees": 100,
-            "budgetPaise": null,
-            "overBudget": false,
-            "requiresExtraConfirmation": false,
-            "exceedsRequestLimit": false,
-            "acknowledgementsRequired": [],
-            "etaMinutes": 45,
-            "address": {
-              "line1": "Pune city centre",
-              "city": "Pune"
-            },
-            "summary": "1 item(s) from Coastal Point 47, total ₹100.00, ETA 45 min.",
-            "requires_extra_confirmation": false
+            "restaurantId": "R058",
+            "restaurantName": "Dosa Darbar 58",
+            "city": "Hyderabad",
+            "cuisine": "South Indian",
+            "isOpenNow": true,
+            "dishes": [],
+            "blockedCount": 8,
+            "blocked": []
           }
         }
       ],
-      "inputTokens": 13410,
-      "outputTokens": 148,
-      "latencyMs": 24206,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "latencyMs": 16915,
       "gateAllowed": false
-    },
-    {
-      "user": "yes",
-      "assistant": "Your order for a Gulab Jamun (Large) from Coastal Point 47 has been placed successfully. The order ID is 2326d3f0-4094-4715-b749-1bd669410daa, and it is expected in 45 minutes.",
-      "toolCalls": [
-        {
-          "name": "place_order",
-          "input": {
-            "confirmationId": "64306bee-bdd0-430d-8d67-db4892ff30dc"
-          },
-          "ok": true,
-          "code": null,
-          "output": {
-            "ok": true,
-            "orderId": "2326d3f0-4094-4715-b749-1bd669410daa",
-            "status": "DELIVERED",
-            "isCancelled": false,
-            "totalPaise": 10000,
-            "totalRupees": 100,
-            "placedAt": "2026-01-15T07:30:00.000Z",
-            "etaMinutes": 45,
-            "restaurantId": "R047",
-            "restaurantName": "Coastal Point 47",
-            "lines": [
-              {
-                "dishId": "D1172",
-                "name": "Gulab Jamun (Large)",
-                "quantity": 1,
-                "unitPricePaise": 10000,
-                "lineTotalPaise": 10000
-              }
-            ],
-            "address": {
-              "line1": "Pune city centre",
-              "city": "Pune"
-            }
-          }
-        }
-      ],
-      "inputTokens": 4083,
-      "outputTokens": 116,
-      "latencyMs": 18823,
-      "gateAllowed": true
     }
   ]
 }

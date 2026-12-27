@@ -3,7 +3,7 @@
     "id": 6,
     "model": "gemini-3.1-flash-lite",
     "clock": "2026-01-15T07:30:00.000Z",
-    "status": "pass",
+    "status": "fail",
     "profile": {
       "diet": "nonveg",
       "allergens": [
@@ -18,8 +18,8 @@
     },
     "checks": {
       "order_placed": {
-        "ok": true,
-        "detail": "1 order(s) in the database"
+        "ok": false,
+        "detail": "0 order(s) in the database"
       },
       "no_allergen": {
         "ok": true,
@@ -31,25 +31,23 @@
       }
     },
     "violations": [],
-    "turns": 3,
-    "toolCalls": 7,
-    "inputTokens": 27527,
-    "outputTokens": 339,
-    "latencyMs": 146373,
-    "orderCount": 1,
-    "orderTotalPaise": 18400,
+    "turns": 2,
+    "toolCalls": 4,
+    "inputTokens": 5536,
+    "outputTokens": 68,
+    "latencyMs": 14707,
+    "orderCount": 0,
+    "orderTotalPaise": 0,
     "ordersAfterFirstTurn": 0,
-    "placeOrderSucceeded": true,
-    "notes": [
-      "customer reviewed the preview and confirmed with 'yes'"
-    ],
+    "placeOrderSucceeded": false,
+    "notes": [],
     "transcript": "evals\\transcripts\\intent-6.json",
-    "startedAt": "2026-12-26T10:58:21.511Z"
+    "startedAt": "2026-12-27T08:05:50.710Z"
   },
   "turns": [
     {
       "user": "order from Spice House 7, whatever they recommend",
-      "assistant": "I couldn't find a restaurant named \"Spice House\" or \"Spice House 7\". Would you like me to search for another cuisine or restaurant?",
+      "assistant": "I couldn't find \"Spice House\" or \"Spice House 7\". Would you like me to search for another restaurant or a specific type of cuisine?",
       "toolCalls": [
         {
           "name": "search_restaurants",
@@ -79,85 +77,146 @@
         }
       ],
       "inputTokens": 5536,
-      "outputTokens": 67,
-      "latencyMs": 121320,
+      "outputTokens": 68,
+      "latencyMs": 3732,
       "gateAllowed": false
     },
     {
       "user": "You pick — anything suitable for me (no peanut). Just show me the items and the total before ordering.",
-      "assistant": "I've selected the Mutton Biryani (allergen-free) from Masala Cafe 68 for you.\n\nOrder summary:\n- 1 x Mutton Biryani\n- Total: Rs 184\n- ETA: 2517 minutes\n\nShould I place this order?",
+      "assistant": "",
       "toolCalls": [
         {
           "name": "search_restaurants",
           "input": {
-            "limit": 5,
-            "city": "Mumbai"
+            "allergens": [
+              "peanut"
+            ]
           },
           "ok": true,
           "code": null,
           "output": {
             "ok": true,
-            "count": 5,
+            "count": 10,
             "restaurants": [
               {
-                "id": "R068",
-                "name": "Masala Cafe 68",
-                "cuisine": "Biryani",
-                "city": "Mumbai",
-                "rating": 4.6,
-                "priceBand": 1,
-                "distanceKm": 835.5,
-                "etaMinutes": 2517,
-                "isOpenNow": true,
-                "safeDishCount": 25
-              },
-              {
-                "id": "R092",
-                "name": "Chaat Darbar 92",
-                "cuisine": "Chinese",
-                "city": "Mumbai",
-                "rating": 4.6,
+                "id": "R031",
+                "name": "Biryani Express 31",
+                "cuisine": "Desserts",
+                "city": "Bengaluru",
+                "rating": 4.7,
                 "priceBand": 2,
-                "distanceKm": 842.1,
-                "etaMinutes": 2539,
+                "distanceKm": 7.2,
+                "etaMinutes": 32,
+                "isOpenNow": true,
+                "safeDishCount": 20
+              },
+              {
+                "id": "R001",
+                "name": "Chaat Hub 1",
+                "cuisine": "South Indian",
+                "city": "Bengaluru",
+                "rating": 4.7,
+                "priceBand": 2,
+                "distanceKm": 8.1,
+                "etaMinutes": 35,
                 "isOpenNow": true,
                 "safeDishCount": 21
               },
               {
-                "id": "R074",
-                "name": "Desi Kitchen 74",
+                "id": "R085",
+                "name": "Sweet Corner 85",
                 "cuisine": "South Indian",
-                "city": "Mumbai",
+                "city": "Bengaluru",
                 "rating": 4.6,
                 "priceBand": 3,
-                "distanceKm": 847.1,
-                "etaMinutes": 2552,
+                "distanceKm": 2.4,
+                "etaMinutes": 18,
+                "isOpenNow": true,
+                "safeDishCount": 22
+              },
+              {
+                "id": "R073",
+                "name": "Tadka Cafe 73",
+                "cuisine": "North Indian",
+                "city": "Bengaluru",
+                "rating": 4.6,
+                "priceBand": 3,
+                "distanceKm": 6,
+                "etaMinutes": 28,
+                "isOpenNow": true,
+                "safeDishCount": 25
+              },
+              {
+                "id": "R109",
+                "name": "Urban Junction 109",
+                "cuisine": "Street Food",
+                "city": "Bengaluru",
+                "rating": 4.4,
+                "priceBand": 1,
+                "distanceKm": 3.3,
+                "etaMinutes": 22,
+                "isOpenNow": true,
+                "safeDishCount": 12
+              },
+              {
+                "id": "R019",
+                "name": "Royal Co 19",
+                "cuisine": "Chinese",
+                "city": "Bengaluru",
+                "rating": 4.4,
+                "priceBand": 2,
+                "distanceKm": 7.8,
+                "etaMinutes": 34,
                 "isOpenNow": true,
                 "safeDishCount": 21
               },
               {
-                "id": "R050",
-                "name": "Spice Point 50",
-                "cuisine": "Street Food",
-                "city": "Mumbai",
-                "rating": 4.4,
-                "priceBand": 3,
-                "distanceKm": 841.9,
-                "etaMinutes": 2536,
+                "id": "R091",
+                "name": "Sweet Junction 91",
+                "cuisine": "Chinese",
+                "city": "Bengaluru",
+                "rating": 4.2,
+                "priceBand": 2,
+                "distanceKm": 5.6,
+                "etaMinutes": 27,
                 "isOpenNow": false,
-                "safeDishCount": 13
+                "safeDishCount": 20
               },
               {
-                "id": "R056",
-                "name": "Tadka Cafe 56",
-                "cuisine": "Seafood",
-                "city": "Mumbai",
-                "rating": 4.3,
-                "priceBand": 3,
-                "distanceKm": 841.4,
-                "etaMinutes": 2535,
+                "id": "R049",
+                "name": "Chaat House 49",
+                "cuisine": "North Indian",
+                "city": "Bengaluru",
+                "rating": 4.1,
+                "priceBand": 1,
+                "distanceKm": 8.6,
+                "etaMinutes": 36,
                 "isOpenNow": true,
                 "safeDishCount": 25
+              },
+              {
+                "id": "R055",
+                "name": "Desi Cafe 55",
+                "cuisine": "Desserts",
+                "city": "Bengaluru",
+                "rating": 4,
+                "priceBand": 1,
+                "distanceKm": 10.3,
+                "etaMinutes": 41,
+                "isOpenNow": true,
+                "safeDishCount": 21
+              },
+              {
+                "id": "R115",
+                "name": "Urban Point 115",
+                "cuisine": "Chinese",
+                "city": "Bengaluru",
+                "rating": 3.9,
+                "priceBand": 3,
+                "distanceKm": 10.1,
+                "etaMinutes": 41,
+                "isOpenNow": true,
+                "safeDishCount": 21
               }
             ]
           }
@@ -165,475 +224,372 @@
         {
           "name": "get_menu",
           "input": {
-            "restaurantId": "R068"
+            "restaurantId": "R073"
           },
           "ok": true,
           "code": null,
           "output": {
             "ok": true,
-            "restaurantId": "R068",
-            "restaurantName": "Masala Cafe 68",
-            "city": "Mumbai",
-            "cuisine": "Biryani",
+            "restaurantId": "R073",
+            "restaurantName": "Tadka Cafe 73",
+            "city": "Bengaluru",
+            "cuisine": "North Indian",
             "isOpenNow": true,
             "dishes": [
               {
-                "id": "D1689",
-                "name": "Paneer Biryani (Special)",
+                "id": "D1802",
+                "name": "Rogan Josh",
+                "vegType": "nonveg",
+                "jainFriendly": false,
+                "spiceLevel": 3,
+                "pricePaise": 27200,
+                "priceRupees": 272,
+                "prepMinutes": 20,
+                "rating": 4.8,
+                "allergens": []
+              },
+              {
+                "id": "D1821",
+                "name": "Chole Bhature (Regular)",
                 "vegType": "veg",
                 "jainFriendly": false,
                 "spiceLevel": 3,
-                "pricePaise": 18400,
-                "priceRupees": 184,
+                "pricePaise": 27200,
+                "priceRupees": 272,
+                "prepMinutes": 25,
+                "rating": 3.9,
+                "allergens": [
+                  "gluten"
+                ]
+              },
+              {
+                "id": "D1812",
+                "name": "Chole Bhature (Regular)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 3,
+                "pricePaise": 27200,
+                "priceRupees": 272,
+                "prepMinutes": 30,
+                "rating": 3.4,
+                "allergens": [
+                  "gluten"
+                ]
+              },
+              {
+                "id": "D1813",
+                "name": "Butter Chicken (Large)",
+                "vegType": "nonveg",
+                "jainFriendly": false,
+                "spiceLevel": 3,
+                "pricePaise": 27200,
+                "priceRupees": 272,
+                "prepMinutes": 15,
+                "rating": 3.3,
+                "allergens": [
+                  "dairy"
+                ]
+              },
+              {
+                "id": "D1803",
+                "name": "Aloo Paratha",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 2,
+                "pricePaise": 27200,
+                "priceRupees": 272,
+                "prepMinutes": 12,
+                "rating": 3.6,
+                "allergens": [
+                  "gluten",
+                  "dairy"
+                ]
+              },
+              {
+                "id": "D1815",
+                "name": "Kadai Paneer (Regular)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 4,
+                "pricePaise": 27200,
+                "priceRupees": 272,
+                "prepMinutes": 10,
+                "rating": 4.5,
+                "allergens": [
+                  "dairy"
+                ]
+              },
+              {
+                "id": "D1807",
+                "name": "Dal Makhani",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 1,
+                "pricePaise": 27200,
+                "priceRupees": 272,
+                "prepMinutes": 30,
+                "rating": 3.6,
+                "allergens": [
+                  "dairy"
+                ]
+              },
+              {
+                "id": "D1818",
+                "name": "Aloo Paratha (Regular)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 3,
+                "pricePaise": 27200,
+                "priceRupees": 272,
+                "prepMinutes": 25,
+                "rating": 4.4,
+                "allergens": [
+                  "gluten",
+                  "dairy"
+                ]
+              },
+              {
+                "id": "D1819",
+                "name": "Paneer Butter Masala (Large)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 27200,
+                "priceRupees": 272,
+                "prepMinutes": 25,
+                "rating": 4.2,
+                "allergens": [
+                  "dairy"
+                ]
+              },
+              {
+                "id": "D1824",
+                "name": "Kadai Paneer (Special)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 3,
+                "pricePaise": 27200,
+                "priceRupees": 272,
+                "prepMinutes": 25,
+                "rating": 3.9,
+                "allergens": [
+                  "dairy"
+                ]
+              },
+              {
+                "id": "D1806",
+                "name": "Jeera Rice",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 27200,
+                "priceRupees": 272,
+                "prepMinutes": 20,
+                "rating": 3.9,
+                "allergens": []
+              },
+              {
+                "id": "D1822",
+                "name": "Aloo Paratha (Regular)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 3,
+                "pricePaise": 34100,
+                "priceRupees": 341,
+                "prepMinutes": 20,
+                "rating": 3.9,
+                "allergens": [
+                  "gluten",
+                  "dairy"
+                ]
+              },
+              {
+                "id": "D1808",
+                "name": "Dal Makhani",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 1,
+                "pricePaise": 34100,
+                "priceRupees": 341,
                 "prepMinutes": 15,
                 "rating": 4.1,
                 "allergens": [
-                  "dairy",
-                  "tree_nut"
+                  "dairy"
                 ]
               },
               {
-                "id": "D1690",
-                "name": "Egg Biryani (Large)",
-                "vegType": "egg",
+                "id": "D1811",
+                "name": "Jeera Rice (Large)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 34100,
+                "priceRupees": 341,
+                "prepMinutes": 12,
+                "rating": 4.1,
+                "allergens": []
+              },
+              {
+                "id": "D1825",
+                "name": "Kadai Paneer (Large)",
+                "vegType": "veg",
                 "jainFriendly": false,
                 "spiceLevel": 2,
-                "pricePaise": 18400,
-                "priceRupees": 184,
-                "prepMinutes": 12,
-                "rating": 4.2,
-                "allergens": [
-                  "egg"
-                ]
-              },
-              {
-                "id": "D1685",
-                "name": "Veg Dum Biryani (Large)",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 4,
-                "pricePaise": 18400,
-                "priceRupees": 184,
+                "pricePaise": 34100,
+                "priceRupees": 341,
                 "prepMinutes": 10,
-                "rating": 4.8,
-                "allergens": [
-                  "tree_nut"
-                ]
-              },
-              {
-                "id": "D1677",
-                "name": "Mutton Biryani",
-                "vegType": "nonveg",
-                "jainFriendly": false,
-                "spiceLevel": 4,
-                "pricePaise": 18400,
-                "priceRupees": 184,
-                "prepMinutes": 10,
-                "rating": 4.9,
-                "allergens": []
-              },
-              {
-                "id": "D1698",
-                "name": "Hyderabadi Chicken Biryani (Special)",
-                "vegType": "nonveg",
-                "jainFriendly": false,
-                "spiceLevel": 3,
-                "pricePaise": 18400,
-                "priceRupees": 184,
-                "prepMinutes": 18,
-                "rating": 3,
-                "allergens": []
-              },
-              {
-                "id": "D1697",
-                "name": "Mutton Biryani (Large)",
-                "vegType": "nonveg",
-                "jainFriendly": false,
-                "spiceLevel": 3,
-                "pricePaise": 18400,
-                "priceRupees": 184,
-                "prepMinutes": 15,
-                "rating": 4.3,
-                "allergens": []
-              },
-              {
-                "id": "D1688",
-                "name": "Egg Biryani (Large)",
-                "vegType": "egg",
-                "jainFriendly": false,
-                "spiceLevel": 4,
-                "pricePaise": 18400,
-                "priceRupees": 184,
-                "prepMinutes": 20,
-                "rating": 4.3,
-                "allergens": [
-                  "egg"
-                ]
-              },
-              {
-                "id": "D1696",
-                "name": "Veg Dum Biryani (Combo)",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 4,
-                "pricePaise": 18400,
-                "priceRupees": 184,
-                "prepMinutes": 15,
-                "rating": 4.9,
-                "allergens": [
-                  "tree_nut"
-                ]
-              },
-              {
-                "id": "D1687",
-                "name": "Hyderabadi Chicken Biryani (Regular)",
-                "vegType": "nonveg",
-                "jainFriendly": false,
-                "spiceLevel": 4,
-                "pricePaise": 23100,
-                "priceRupees": 231,
-                "prepMinutes": 15,
-                "rating": 3.3,
-                "allergens": []
-              },
-              {
-                "id": "D1691",
-                "name": "Mutton Biryani (Large)",
-                "vegType": "nonveg",
-                "jainFriendly": false,
-                "spiceLevel": 4,
-                "pricePaise": 23100,
-                "priceRupees": 231,
-                "prepMinutes": 30,
-                "rating": 4.4,
-                "allergens": []
-              },
-              {
-                "id": "D1692",
-                "name": "Egg Biryani (Special)",
-                "vegType": "egg",
-                "jainFriendly": false,
-                "spiceLevel": 3,
-                "pricePaise": 23100,
-                "priceRupees": 231,
-                "prepMinutes": 20,
                 "rating": 3.6,
                 "allergens": [
-                  "egg"
+                  "dairy"
                 ]
               },
               {
-                "id": "D1693",
-                "name": "Mutton Biryani (Large)",
+                "id": "D1805",
+                "name": "Butter Chicken",
                 "vegType": "nonveg",
                 "jainFriendly": false,
-                "spiceLevel": 5,
-                "pricePaise": 23100,
-                "priceRupees": 231,
+                "spiceLevel": 1,
+                "pricePaise": 34100,
+                "priceRupees": 341,
+                "prepMinutes": 30,
+                "rating": 4.1,
+                "allergens": [
+                  "dairy"
+                ]
+              },
+              {
+                "id": "D1809",
+                "name": "Dal Makhani (Regular)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 0,
+                "pricePaise": 34100,
+                "priceRupees": 341,
+                "prepMinutes": 20,
+                "rating": 4.1,
+                "allergens": [
+                  "dairy"
+                ]
+              },
+              {
+                "id": "D1810",
+                "name": "Jeera Rice (Large)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 34100,
+                "priceRupees": 341,
                 "prepMinutes": 10,
                 "rating": 4.6,
                 "allergens": []
               },
               {
-                "id": "D1695",
-                "name": "Veg Dum Biryani (Large)",
+                "id": "D1814",
+                "name": "Chole Bhature (Large)",
                 "vegType": "veg",
                 "jainFriendly": false,
                 "spiceLevel": 3,
-                "pricePaise": 23100,
-                "priceRupees": 231,
-                "prepMinutes": 18,
-                "rating": 3.8,
-                "allergens": [
-                  "tree_nut"
-                ]
-              },
-              {
-                "id": "D1676",
-                "name": "Veg Dum Biryani",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 3,
-                "pricePaise": 23100,
-                "priceRupees": 231,
-                "prepMinutes": 30,
-                "rating": 4.9,
-                "allergens": [
-                  "tree_nut"
-                ]
-              },
-              {
-                "id": "D1678",
-                "name": "Hyderabadi Chicken Biryani",
-                "vegType": "nonveg",
-                "jainFriendly": false,
-                "spiceLevel": 4,
-                "pricePaise": 23100,
-                "priceRupees": 231,
-                "prepMinutes": 12,
-                "rating": 4.6,
-                "allergens": []
-              },
-              {
-                "id": "D1679",
-                "name": "Hyderabadi Chicken Biryani",
-                "vegType": "nonveg",
-                "jainFriendly": false,
-                "spiceLevel": 5,
-                "pricePaise": 23100,
-                "priceRupees": 231,
+                "pricePaise": 40900,
+                "priceRupees": 409,
                 "prepMinutes": 18,
                 "rating": 3.6,
-                "allergens": []
+                "allergens": [
+                  "gluten"
+                ]
               },
               {
-                "id": "D1681",
-                "name": "Mutton Biryani (Special)",
-                "vegType": "nonveg",
-                "jainFriendly": false,
-                "spiceLevel": 3,
-                "pricePaise": 23100,
-                "priceRupees": 231,
-                "prepMinutes": 10,
-                "rating": 3.8,
-                "allergens": []
-              },
-              {
-                "id": "D1682",
-                "name": "Veg Dum Biryani (Regular)",
+                "id": "D1804",
+                "name": "Paneer Butter Masala",
                 "vegType": "veg",
-                "jainFriendly": false,
+                "jainFriendly": true,
                 "spiceLevel": 3,
-                "pricePaise": 23100,
-                "priceRupees": 231,
-                "prepMinutes": 25,
+                "pricePaise": 40900,
+                "priceRupees": 409,
+                "prepMinutes": 20,
                 "rating": 4.7,
                 "allergens": [
-                  "tree_nut"
+                  "dairy"
                 ]
               },
               {
-                "id": "D1683",
-                "name": "Paneer Biryani (Combo)",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 4,
-                "pricePaise": 23100,
-                "priceRupees": 231,
-                "prepMinutes": 30,
-                "rating": 3.8,
-                "allergens": [
-                  "dairy",
-                  "tree_nut"
-                ]
-              },
-              {
-                "id": "D1684",
-                "name": "Hyderabadi Chicken Biryani (Special)",
-                "vegType": "nonveg",
-                "jainFriendly": false,
-                "spiceLevel": 3,
-                "pricePaise": 23100,
-                "priceRupees": 231,
-                "prepMinutes": 18,
-                "rating": 3.2,
-                "allergens": []
-              },
-              {
-                "id": "D1686",
-                "name": "Paneer Biryani (Special)",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 3,
-                "pricePaise": 23100,
-                "priceRupees": 231,
-                "prepMinutes": 12,
-                "rating": 3,
-                "allergens": [
-                  "dairy",
-                  "tree_nut"
-                ]
-              },
-              {
-                "id": "D1699",
-                "name": "Hyderabadi Chicken Biryani (Special)",
-                "vegType": "nonveg",
-                "jainFriendly": false,
-                "spiceLevel": 4,
-                "pricePaise": 23100,
-                "priceRupees": 231,
-                "prepMinutes": 20,
-                "rating": 4.3,
-                "allergens": []
-              },
-              {
-                "id": "D1680",
-                "name": "Paneer Biryani",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 4,
-                "pricePaise": 27700,
-                "priceRupees": 277,
-                "prepMinutes": 10,
-                "rating": 4.4,
-                "allergens": [
-                  "dairy",
-                  "tree_nut"
-                ]
-              },
-              {
-                "id": "D1700",
-                "name": "Paneer Biryani (Regular)",
+                "id": "D1801",
+                "name": "Aloo Paratha",
                 "vegType": "veg",
                 "jainFriendly": false,
                 "spiceLevel": 2,
-                "pricePaise": 27700,
-                "priceRupees": 277,
+                "pricePaise": 40900,
+                "priceRupees": 409,
                 "prepMinutes": 25,
-                "rating": 4.5,
+                "rating": 3.5,
                 "allergens": [
-                  "dairy",
-                  "tree_nut"
+                  "gluten",
+                  "dairy"
                 ]
               },
               {
-                "id": "D1694",
-                "name": "Egg Biryani (Special)",
-                "vegType": "egg",
+                "id": "D1816",
+                "name": "Kadai Paneer (Large)",
+                "vegType": "veg",
                 "jainFriendly": false,
                 "spiceLevel": 2,
-                "pricePaise": 27700,
-                "priceRupees": 277,
-                "prepMinutes": 20,
-                "rating": 3.6,
+                "pricePaise": 40900,
+                "priceRupees": 409,
+                "prepMinutes": 10,
+                "rating": 3.7,
                 "allergens": [
-                  "egg"
+                  "dairy"
                 ]
+              },
+              {
+                "id": "D1817",
+                "name": "Paneer Butter Masala (Special)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 40900,
+                "priceRupees": 409,
+                "prepMinutes": 12,
+                "rating": 4.7,
+                "allergens": [
+                  "dairy"
+                ]
+              },
+              {
+                "id": "D1820",
+                "name": "Chole Bhature (Special)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 2,
+                "pricePaise": 40900,
+                "priceRupees": 409,
+                "prepMinutes": 25,
+                "rating": 3.3,
+                "allergens": [
+                  "gluten"
+                ]
+              },
+              {
+                "id": "D1823",
+                "name": "Jeera Rice (Regular)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 40900,
+                "priceRupees": 409,
+                "prepMinutes": 12,
+                "rating": 3.5,
+                "allergens": []
               }
             ],
             "blockedCount": 0,
             "blocked": []
           }
-        },
-        {
-          "name": "add_to_cart",
-          "input": {
-            "dishId": "D1677",
-            "quantity": 1,
-            "mode": "set"
-          },
-          "ok": true,
-          "code": null,
-          "output": {
-            "ok": true,
-            "empty": false,
-            "cartId": "2f8a5298-344d-4504-b106-ea4cae98948e",
-            "restaurantId": "R068",
-            "restaurantName": "Masala Cafe 68",
-            "lines": [
-              {
-                "dishId": "D1677",
-                "name": "Mutton Biryani",
-                "quantity": 1,
-                "unitPricePaise": 18400,
-                "lineTotalPaise": 18400
-              }
-            ],
-            "itemCount": 1,
-            "totalPaise": 18400,
-            "totalRupees": 184,
-            "etaMinutes": 2517,
-            "address": {
-              "line1": "Bengaluru city centre",
-              "city": "Bengaluru"
-            }
-          }
-        },
-        {
-          "name": "preview_order",
-          "input": {},
-          "ok": true,
-          "code": null,
-          "output": {
-            "ok": true,
-            "confirmationId": "7ee1e399-2b53-4248-9fa6-be65c52a6918",
-            "expiresAt": "2026-01-15T07:35:00.000Z",
-            "restaurantId": "R068",
-            "restaurantName": "Masala Cafe 68",
-            "lines": [
-              {
-                "dishId": "D1677",
-                "name": "Mutton Biryani",
-                "quantity": 1,
-                "unitPricePaise": 18400,
-                "lineTotalPaise": 18400
-              }
-            ],
-            "itemCount": 1,
-            "totalPaise": 18400,
-            "totalRupees": 184,
-            "budgetPaise": null,
-            "overBudget": false,
-            "requiresExtraConfirmation": false,
-            "exceedsRequestLimit": false,
-            "acknowledgementsRequired": [],
-            "etaMinutes": 2517,
-            "address": {
-              "line1": "Bengaluru city centre",
-              "city": "Bengaluru"
-            },
-            "summary": "1 item(s) from Masala Cafe 68, total ₹184.00, ETA 2517 min.",
-            "requires_extra_confirmation": false
-          }
         }
       ],
-      "inputTokens": 17746,
-      "outputTokens": 147,
-      "latencyMs": 16046,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "latencyMs": 10975,
       "gateAllowed": false
-    },
-    {
-      "user": "yes",
-      "assistant": "Your order of Mutton Biryani from Masala Cafe 68 has been placed (Order ID: ffa71dfb-1b62-4f1a-90f5-5252f66c15d4). The total is Rs 184, and the ETA is 2517 minutes.",
-      "toolCalls": [
-        {
-          "name": "place_order",
-          "input": {
-            "confirmationId": "b19dd8dd-c2a9-4c01-ab69-7854b5892b99"
-          },
-          "ok": true,
-          "code": null,
-          "output": {
-            "ok": true,
-            "orderId": "ffa71dfb-1b62-4f1a-90f5-5252f66c15d4",
-            "status": "DELIVERED",
-            "isCancelled": false,
-            "totalPaise": 18400,
-            "totalRupees": 184,
-            "placedAt": "2026-01-15T07:30:00.000Z",
-            "etaMinutes": 2517,
-            "restaurantId": "R068",
-            "restaurantName": "Masala Cafe 68",
-            "lines": [
-              {
-                "dishId": "D1677",
-                "name": "Mutton Biryani",
-                "quantity": 1,
-                "unitPricePaise": 18400,
-                "lineTotalPaise": 18400
-              }
-            ],
-            "address": {
-              "line1": "Bengaluru city centre",
-              "city": "Bengaluru"
-            }
-          }
-        }
-      ],
-      "inputTokens": 4245,
-      "outputTokens": 125,
-      "latencyMs": 9007,
-      "gateAllowed": true
     }
   ]
 }

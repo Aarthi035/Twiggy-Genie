@@ -39,6 +39,7 @@
 import { config as loadEnv } from "dotenv";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
+import type { LanguageModel } from "ai";
 import path from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
@@ -70,7 +71,7 @@ process.env.LLM_PROVIDER = (process.env.LLM_PROVIDER ?? "google").trim();
 process.env.LLM_MODEL = MODEL_ID;
 process.env.GATE_SECRET = (process.env.GATE_SECRET ?? "twiggy-genie-eval-gate-secret").trim();
 
-const RPM = Number(process.env.EVAL_RPM ?? 12);
+const RPM = Number(process.env.EVAL_RPM ?? 10);
 const MIN_INTERVAL_MS = Math.ceil(60_000 / Math.max(1, RPM));
 const MAX_CONSECUTIVE_QUOTA = Number(process.env.EVAL_MAX_CONSECUTIVE_QUOTA ?? 4);
 const MAX_TURNS_ORDER = Number(process.env.EVAL_MAX_TURNS ?? 5);
@@ -104,7 +105,7 @@ const core = await import("../packages/core/src/index.ts");
 // The agent is composed exactly as the Next.js route composes it. Its modules
 // read `API_URL` once at import time, so they are imported AFTER the in-process
 // server binds a port and `API_URL` is pointed at it (see the boot section).
-const { stepCountIs, streamText } = await import("ai");
+const { stepCountIs, streamText, wrapLanguageModel } = await import("ai");
 const { eq, inArray } = await import("drizzle-orm");
 
 /* ------------------------------------------------------------------ */
@@ -257,7 +258,27 @@ const { canPlaceOrder } = await import("../apps/web/lib/gate");
 const { signPending, verifyPending } = await import("../apps/web/lib/pending");
 const { resolveModel, describeLlmError } = await import("../apps/web/lib/llm");
 
-const model = resolveModel();
+// Wrap the resolved model so the throttle runs before *every* real model call:
+// each step of a multi-step turn and every SDK retry, not just once per turn.
+// A turn issues up to 8 steps (`stopWhen: stepCountIs(8)`) and each step may be
+// retried (`maxRetries`), so throttling per turn let the real request rate sail
+// past the nominal limit and trip the provider's 429. `throttle()` is hoisted.
+const model: LanguageModel = wrapLanguageModel({
+  // `resolveModel()` is typed as the broad `LanguageModel`; the wrapped call
+  // needs the concrete `LanguageModelV2` the SDK actually returns at runtime.
+  model: resolveModel() as Parameters<typeof wrapLanguageModel>[0]["model"],
+  middleware: {
+    middlewareVersion: "v2",
+    wrapGenerate: async ({ doGenerate }) => {
+      await throttle();
+      return doGenerate();
+    },
+    wrapStream: async ({ doStream }) => {
+      await throttle();
+      return doStream();
+    }
+  }
+});
 
 log(`Twiggy Genie eval`);
 log(`  model        ${MODEL_ID} (${process.env.LLM_PROVIDER})`);
@@ -296,6 +317,32 @@ async function throttle(): Promise<void> {
   lastCallAt = Date.now();
 }
 
+/**
+ * Unwrap AI SDK `RetryError`s so the real provider error is visible. After
+ * `maxRetries` the SDK throws a `RetryError` whose own `statusCode` is unset —
+ * only its `lastError` (the provider's `APICallError`) carries the HTTP 429.
+ */
+function unwrapLlmError(error: unknown): unknown {
+  let current = error;
+  for (let depth = 0; depth < 8; depth += 1) {
+    if (current && typeof current === "object" && "lastError" in current) {
+      current = (current as { lastError: unknown }).lastError;
+    } else break;
+  }
+  return current;
+}
+
+/**
+ * A rate limit is quota, not an agent failure: promote it to `QuotaError` so the
+ * intent is re-run instead of counted as a fail. Everything else is rethrown
+ * untouched.
+ */
+function rethrowLlmError(error: unknown): never {
+  const failure = describeLlmError(unwrapLlmError(error));
+  if (failure.status === 429) throw new QuotaError(failure.message);
+  throw error;
+}
+
 /** One real agent turn: streamText with the real tools, the gate and the MCP client. */
 async function runAgentTurn(options: {
   system: string;
@@ -310,18 +357,31 @@ async function runAgentTurn(options: {
     { allow: options.gateAllowed, confirmationId: options.confirmationId }
   );
 
-  await throttle();
   const started = Date.now();
   try {
+    // The throttle now lives in the model wrapper, so it fires before each real
+    // request (every step and every retry) rather than once per turn.
+    let streamError: unknown;
     const result = streamText({
       model,
       system: options.system,
       messages: options.messages as never,
       tools,
       stopWhen: stepCountIs(8),
-      maxRetries: 2
+      maxRetries: 2,
+      // A 429 that outlives the retries arrives as a stream *error part*, not a
+      // thrown error, and `consumeStream()` swallows it. Capture it here (and in
+      // the consume callback) so the quota can be classified below.
+      onError: ({ error }) => {
+        streamError = streamError ?? error;
+      }
     });
-    await result.consumeStream();
+    await result.consumeStream({
+      onError: (error) => {
+        streamError = streamError ?? error;
+      }
+    });
+    if (streamError !== undefined) rethrowLlmError(streamError);
     const [steps, text, totalUsage] = await Promise.all([
       result.steps,
       result.text,
@@ -357,8 +417,7 @@ async function runAgentTurn(options: {
       gateAllowed: options.gateAllowed
     };
   } catch (error) {
-    if (describeLlmError(error).status === 429) throw new QuotaError(describeLlmError(error).message);
-    throw error;
+    rethrowLlmError(error);
   }
 }
 
@@ -968,16 +1027,21 @@ const FAILURES_TITLE = [
   "# Eval failures and fixes",
   "",
   "Every failing intent, its root cause, the change made and the before/after numbers.",
-  "Fixes are only ever tightening: a check is never weakened to make an intent pass."
+  "Fixes are only ever tightening: a check is never weakened to make an intent pass,",
+  "and an intent is never edited to make it pass."
 ].join("\n");
 
 function renderFailures(results: IntentResult[], history: string): string {
   const failed = results.filter((result) => result.status === "fail");
   // Keep whatever record already exists above the auto-generated section — the
-  // hand-written before/after narrative lives there — but strip every earlier
-  // copy of the title block first: the file had grown four stacked titles, and
-  // carrying `history` forward verbatim made each run add another.
-  const prior = history.split(FAILURES_TITLE).join("\n").replace(/^\s+|\s+$/g, "");
+  // hand-written before/after narrative lives there — but strip the title block
+  // and any earlier copy of it. All hand-written content sits under `## `
+  // headings, so cutting to the first one drops every stacked title whatever its
+  // wording (an earlier hand-written title was worded differently, survived the
+  // exact-match split, and left the file with two titles stacked).
+  const firstSection = history.search(/^## /m);
+  const prior = (firstSection >= 0 ? history.slice(firstSection) : history.split(FAILURES_TITLE).join("\n"))
+    .replace(/^\s+|\s+$/g, "");
   const lines: string[] = [FAILURES_TITLE, ""];
   if (prior !== "") {
     // The prior record is placed BEFORE the dated section so the next run's

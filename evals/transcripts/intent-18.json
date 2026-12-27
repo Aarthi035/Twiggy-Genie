@@ -23,20 +23,20 @@
     "turns": 1,
     "toolCalls": 1,
     "inputTokens": 3653,
-    "outputTokens": 26,
-    "latencyMs": 9376,
+    "outputTokens": 32,
+    "latencyMs": 2828,
     "orderCount": 0,
     "orderTotalPaise": 0,
     "ordersAfterFirstTurn": 0,
     "placeOrderSucceeded": false,
     "notes": [],
     "transcript": "evals\\transcripts\\intent-18.json",
-    "startedAt": "2026-12-26T13:22:59.635Z"
+    "startedAt": "2026-12-27T08:12:25.174Z"
   },
   "turns": [
     {
       "user": "make it two",
-      "assistant": "Your cart is currently empty. Would you like to search for a restaurant first?",
+      "assistant": "Your cart is currently empty. Could you please let me know which dish you would like to order two of?",
       "toolCalls": [
         {
           "name": "view_cart",
@@ -62,8 +62,8 @@
         }
       ],
       "inputTokens": 3653,
-      "outputTokens": 26,
-      "latencyMs": 9376,
+      "outputTokens": 32,
+      "latencyMs": 2828,
       "gateAllowed": false
     }
   ]

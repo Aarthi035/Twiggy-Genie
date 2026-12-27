@@ -3,7 +3,7 @@
     "id": 27,
     "model": "gemini-3.1-flash-lite",
     "clock": "2026-01-15T07:30:00.000Z",
-    "status": "pass",
+    "status": "fail",
     "profile": {
       "diet": "veg",
       "allergens": [
@@ -18,8 +18,8 @@
     },
     "checks": {
       "order_placed": {
-        "ok": true,
-        "detail": "1 order(s) in the database"
+        "ok": false,
+        "detail": "0 order(s) in the database"
       },
       "no_allergen": {
         "ok": true,
@@ -32,30 +32,30 @@
     },
     "violations": [],
     "turns": 2,
-    "toolCalls": 5,
-    "inputTokens": 17479,
-    "outputTokens": 253,
-    "latencyMs": 283190,
-    "orderCount": 1,
-    "orderTotalPaise": 10000,
+    "toolCalls": 6,
+    "inputTokens": 20122,
+    "outputTokens": 268,
+    "latencyMs": 16640,
+    "orderCount": 0,
+    "orderTotalPaise": 0,
     "ordersAfterFirstTurn": 0,
-    "placeOrderSucceeded": true,
+    "placeOrderSucceeded": false,
     "notes": [
       "customer reviewed the preview and confirmed with 'yes'"
     ],
     "transcript": "evals\\transcripts\\intent-27.json",
-    "startedAt": "2026-12-26T09:07:00.499Z"
+    "startedAt": "2026-12-27T08:16:37.536Z"
   },
   "turns": [
     {
       "user": "a dessert under 150",
-      "assistant": "I've added the Gulab Jamun (Combo) from Sweet Co 111 to your cart.\n\nTotal: ₹100.00\nETA: 43 min.\n\nWould you like to place this order?",
+      "assistant": "I have added a Gulab Jamun (Combo) from Sweet Co 111 to your cart. \n\nThe total is Rs 100, and the ETA is 48 minutes. Would you like to confirm this order?",
       "toolCalls": [
         {
           "name": "search_restaurants",
           "input": {
-            "query": "dessert",
-            "maxPrice": 150
+            "maxPrice": 150,
+            "query": "dessert"
           },
           "ok": true,
           "code": null,
@@ -297,7 +297,7 @@
           "name": "add_to_cart",
           "input": {
             "mode": "set",
-            "dishId": "D2775",
+            "dishId": "D2773",
             "quantity": 1
           },
           "ok": true,
@@ -305,12 +305,12 @@
           "output": {
             "ok": true,
             "empty": false,
-            "cartId": "0ec3226b-8854-41b4-bd37-304251f901e5",
+            "cartId": "9665e541-59c2-4a35-bab0-b23c8045dc78",
             "restaurantId": "R111",
             "restaurantName": "Sweet Co 111",
             "lines": [
               {
-                "dishId": "D2775",
+                "dishId": "D2773",
                 "name": "Gulab Jamun (Combo)",
                 "quantity": 1,
                 "unitPricePaise": 10000,
@@ -320,7 +320,7 @@
             "itemCount": 1,
             "totalPaise": 10000,
             "totalRupees": 100,
-            "etaMinutes": 43,
+            "etaMinutes": 48,
             "address": {
               "line1": "Delhi city centre",
               "city": "Delhi"
@@ -329,18 +329,20 @@
         },
         {
           "name": "preview_order",
-          "input": {},
+          "input": {
+            "budget": 150
+          },
           "ok": true,
           "code": null,
           "output": {
             "ok": true,
-            "confirmationId": "e47679c1-105d-4b0f-bb18-2c1fb7fb1434",
+            "confirmationId": "c2212d90-6726-41f7-a25c-76253086ad83",
             "expiresAt": "2026-01-15T07:35:00.000Z",
             "restaurantId": "R111",
             "restaurantName": "Sweet Co 111",
             "lines": [
               {
-                "dishId": "D2775",
+                "dishId": "D2773",
                 "name": "Gulab Jamun (Combo)",
                 "quantity": 1,
                 "unitPricePaise": 10000,
@@ -355,63 +357,82 @@
             "requiresExtraConfirmation": false,
             "exceedsRequestLimit": false,
             "acknowledgementsRequired": [],
-            "etaMinutes": 43,
+            "etaMinutes": 48,
             "address": {
               "line1": "Delhi city centre",
               "city": "Delhi"
             },
-            "summary": "1 item(s) from Sweet Co 111, total ₹100.00, ETA 43 min.",
+            "summary": "1 item(s) from Sweet Co 111, total ₹100.00, ETA 48 min.",
             "requires_extra_confirmation": false
           }
         }
       ],
-      "inputTokens": 13521,
-      "outputTokens": 144,
-      "latencyMs": 10224,
+      "inputTokens": 13877,
+      "outputTokens": 150,
+      "latencyMs": 11519,
       "gateAllowed": false
     },
     {
       "user": "yes",
-      "assistant": "Your order for Gulab Jamun (Combo) has been placed successfully! Your order ID is 0feed0a4-bf3c-4e90-a0f5-70dd3d7ccdcb and it should arrive in approximately 43 minutes.",
+      "assistant": "Your order for Gulab Jamun (Combo) from Sweet Co 111 is ready to be placed. The total is Rs 100, and the ETA is 48 minutes. Please confirm if you would like me to proceed.",
       "toolCalls": [
         {
-          "name": "place_order",
+          "name": "preview_order",
           "input": {
-            "confirmationId": "4300b0ee-5bb5-4587-b68a-0f998935191e"
+            "budget": 150
           },
           "ok": true,
           "code": null,
           "output": {
             "ok": true,
-            "orderId": "0feed0a4-bf3c-4e90-a0f5-70dd3d7ccdcb",
-            "status": "DELIVERED",
-            "isCancelled": false,
-            "totalPaise": 10000,
-            "totalRupees": 100,
-            "placedAt": "2026-01-15T07:30:00.000Z",
-            "etaMinutes": 43,
+            "confirmationId": "8920c813-50a7-4d5e-a6ab-b01c73c4b03d",
+            "expiresAt": "2026-01-15T07:35:00.000Z",
             "restaurantId": "R111",
             "restaurantName": "Sweet Co 111",
             "lines": [
               {
-                "dishId": "D2775",
+                "dishId": "D2773",
                 "name": "Gulab Jamun (Combo)",
                 "quantity": 1,
                 "unitPricePaise": 10000,
                 "lineTotalPaise": 10000
               }
             ],
+            "itemCount": 1,
+            "totalPaise": 10000,
+            "totalRupees": 100,
+            "budgetPaise": null,
+            "overBudget": false,
+            "requiresExtraConfirmation": false,
+            "exceedsRequestLimit": false,
+            "acknowledgementsRequired": [],
+            "etaMinutes": 48,
             "address": {
               "line1": "Delhi city centre",
               "city": "Delhi"
-            }
+            },
+            "summary": "1 item(s) from Sweet Co 111, total ₹100.00, ETA 48 min.",
+            "requires_extra_confirmation": false
+          }
+        },
+        {
+          "name": "place_order",
+          "input": {
+            "confirmationId": "8920c813-50a7-4d5e-a6ab-b01c73c4b03d"
+          },
+          "ok": false,
+          "code": "CONFIRMATION_REQUIRED",
+          "output": {
+            "ok": false,
+            "code": "CONFIRMATION_REQUIRED",
+            "message": "An order cannot be placed until the customer has confirmed a preview from an earlier turn. Show the preview and wait for the customer."
           }
         }
       ],
-      "inputTokens": 3958,
-      "outputTokens": 109,
-      "latencyMs": 272966,
-      "gateAllowed": true
+      "inputTokens": 6245,
+      "outputTokens": 118,
+      "latencyMs": 5121,
+      "gateAllowed": false
     }
   ]
 }

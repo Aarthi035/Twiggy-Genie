@@ -22,21 +22,21 @@
     "violations": [],
     "turns": 1,
     "toolCalls": 1,
-    "inputTokens": 3822,
-    "outputTokens": 58,
-    "latencyMs": 4206,
+    "inputTokens": 3962,
+    "outputTokens": 39,
+    "latencyMs": 3389,
     "orderCount": 0,
     "orderTotalPaise": 0,
     "ordersAfterFirstTurn": 0,
     "placeOrderSucceeded": false,
     "notes": [],
     "transcript": "evals\\transcripts\\intent-4.json",
-    "startedAt": "2026-12-26T07:05:21.884Z"
+    "startedAt": "2026-12-27T08:05:07.669Z"
   },
   "turns": [
     {
       "user": "something nice",
-      "assistant": "I found some great options, such as Dosa Cafe 21 (Street Food) or Tadka Express 33 (North Indian). Do you have a preference, or would you like to see a menu?",
+      "assistant": "How about some North Indian from Tadka Express 33, or maybe Street Food from Dosa Cafe 21?",
       "toolCalls": [
         {
           "name": "search_restaurants",
@@ -113,9 +113,9 @@
           }
         }
       ],
-      "inputTokens": 3822,
-      "outputTokens": 58,
-      "latencyMs": 4206,
+      "inputTokens": 3962,
+      "outputTokens": 39,
+      "latencyMs": 3389,
       "gateAllowed": false
     }
   ]

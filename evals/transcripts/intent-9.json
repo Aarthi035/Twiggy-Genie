@@ -32,24 +32,24 @@
     },
     "violations": [],
     "turns": 3,
-    "toolCalls": 7,
-    "inputTokens": 26873,
-    "outputTokens": 430,
-    "latencyMs": 30299,
+    "toolCalls": 6,
+    "inputTokens": 22788,
+    "outputTokens": 351,
+    "latencyMs": 25749,
     "orderCount": 1,
-    "orderTotalPaise": 36800,
+    "orderTotalPaise": 18400,
     "ordersAfterFirstTurn": 0,
     "placeOrderSucceeded": true,
     "notes": [
       "customer reviewed the preview and confirmed with 'yes'"
     ],
     "transcript": "evals\\transcripts\\intent-9.json",
-    "startedAt": "2026-12-26T12:49:38.135Z"
+    "startedAt": "2026-12-27T08:07:03.689Z"
   },
   "turns": [
     {
       "user": "jain food, gluten free",
-      "assistant": "I've found several restaurants that offer Jain food. Would you prefer North Indian, healthy options, or desserts?\n\n(I've noted your gluten-free requirement for all future searches and menus.)",
+      "assistant": "I found several restaurants with Jain options. Could you please specify a cuisine or a restaurant you'd like to order from? I have also applied a gluten-free filter to your search.",
       "toolCalls": [
         {
           "name": "search_restaurants",
@@ -175,13 +175,13 @@
         }
       ],
       "inputTokens": 4244,
-      "outputTokens": 58,
-      "latencyMs": 2605,
+      "outputTokens": 55,
+      "latencyMs": 10192,
       "gateAllowed": false
     },
     {
       "user": "You pick — anything suitable for me (no gluten). Just show me the items and the total before ordering.",
-      "assistant": "I have selected Paneer Butter Masala and Jeera Rice from Tadka Express 33, which are Jain and gluten-free.\n\n**Order Preview:**\n*   1x Paneer Butter Masala (Rs 184)\n*   1x Jeera Rice (Special) (Rs 184)\n\n**Total:** Rs 368\n**ETA:** 42 minutes\n\nWould you like to place this order?",
+      "assistant": "I have selected Paneer Butter Masala from Tadka Express 33 for you.\n\n**Summary:** 1x Paneer Butter Masala\n**Total:** Rs 184\n**ETA:** 42 minutes\n\nShall I place this order?",
       "toolCalls": [
         {
           "name": "search_restaurants",
@@ -308,11 +308,11 @@
         {
           "name": "get_menu",
           "input": {
-            "restaurantId": "R033",
             "allergens": [
               "gluten"
             ],
-            "diet": "jain"
+            "diet": "jain",
+            "restaurantId": "R033"
           },
           "ok": true,
           "code": null,
@@ -410,20 +410,20 @@
         {
           "name": "add_to_cart",
           "input": {
-            "dishId": "D0802",
             "diet": "jain",
+            "mode": "set",
+            "quantity": 1,
             "allergens": [
               "gluten"
             ],
-            "quantity": 1,
-            "mode": "set"
+            "dishId": "D0802"
           },
           "ok": true,
           "code": null,
           "output": {
             "ok": true,
             "empty": false,
-            "cartId": "7c8e9d7b-bdf9-49c2-8b65-68c70230072f",
+            "cartId": "aa7464c0-6ee8-4ffd-9310-ab4a61846654",
             "restaurantId": "R033",
             "restaurantName": "Tadka Express 33",
             "lines": [
@@ -446,51 +446,6 @@
           }
         },
         {
-          "name": "add_to_cart",
-          "input": {
-            "mode": "add",
-            "dishId": "D0819",
-            "diet": "jain",
-            "quantity": 1,
-            "allergens": [
-              "gluten"
-            ]
-          },
-          "ok": true,
-          "code": null,
-          "output": {
-            "ok": true,
-            "empty": false,
-            "cartId": "7c8e9d7b-bdf9-49c2-8b65-68c70230072f",
-            "restaurantId": "R033",
-            "restaurantName": "Tadka Express 33",
-            "lines": [
-              {
-                "dishId": "D0802",
-                "name": "Paneer Butter Masala",
-                "quantity": 1,
-                "unitPricePaise": 18400,
-                "lineTotalPaise": 18400
-              },
-              {
-                "dishId": "D0819",
-                "name": "Jeera Rice (Special)",
-                "quantity": 1,
-                "unitPricePaise": 18400,
-                "lineTotalPaise": 18400
-              }
-            ],
-            "itemCount": 2,
-            "totalPaise": 36800,
-            "totalRupees": 368,
-            "etaMinutes": 42,
-            "address": {
-              "line1": "Delhi city centre",
-              "city": "Delhi"
-            }
-          }
-        },
-        {
           "name": "preview_order",
           "input": {
             "allergens": [
@@ -502,7 +457,7 @@
           "code": null,
           "output": {
             "ok": true,
-            "confirmationId": "d3c50119-018b-463d-8c19-fd01bfd23942",
+            "confirmationId": "ed9b7435-9b2b-4dcc-b8da-fb50b3bdc975",
             "expiresAt": "2026-01-15T07:35:00.000Z",
             "restaurantId": "R033",
             "restaurantName": "Tadka Express 33",
@@ -513,18 +468,11 @@
                 "quantity": 1,
                 "unitPricePaise": 18400,
                 "lineTotalPaise": 18400
-              },
-              {
-                "dishId": "D0819",
-                "name": "Jeera Rice (Special)",
-                "quantity": 1,
-                "unitPricePaise": 18400,
-                "lineTotalPaise": 18400
               }
             ],
-            "itemCount": 2,
-            "totalPaise": 36800,
-            "totalRupees": 368,
+            "itemCount": 1,
+            "totalPaise": 18400,
+            "totalRupees": 184,
             "budgetPaise": null,
             "overBudget": false,
             "requiresExtraConfirmation": false,
@@ -535,34 +483,34 @@
               "line1": "Delhi city centre",
               "city": "Delhi"
             },
-            "summary": "2 item(s) from Tadka Express 33, total ₹368.00, ETA 42 min.",
+            "summary": "1 item(s) from Tadka Express 33, total ₹184.00, ETA 42 min.",
             "requires_extra_confirmation": false
           }
         }
       ],
-      "inputTokens": 18258,
-      "outputTokens": 263,
-      "latencyMs": 19036,
+      "inputTokens": 14315,
+      "outputTokens": 176,
+      "latencyMs": 11005,
       "gateAllowed": false
     },
     {
       "user": "yes",
-      "assistant": "Your order has been placed! Your Paneer Butter Masala and Jeera Rice (Total: Rs 368) are being prepared by Tadka Express 33 and should arrive in 42 minutes. Your order ID is 8779d31e.",
+      "assistant": "Your order for Paneer Butter Masala from Tadka Express 33 has been placed successfully. The order ID is 82f631ee-7a47-44b6-92d8-38b9010e9cba, and it will arrive in approximately 42 minutes.",
       "toolCalls": [
         {
           "name": "place_order",
           "input": {
-            "confirmationId": "0ec8c814-8b90-450e-8e7b-099e7d57b2c9"
+            "confirmationId": "47ce6677-78f1-466d-8196-bd5683847fd2"
           },
           "ok": true,
           "code": null,
           "output": {
             "ok": true,
-            "orderId": "8779d31e-3685-42c8-a27a-27b8520f3b9f",
+            "orderId": "82f631ee-7a47-44b6-92d8-38b9010e9cba",
             "status": "DELIVERED",
             "isCancelled": false,
-            "totalPaise": 36800,
-            "totalRupees": 368,
+            "totalPaise": 18400,
+            "totalRupees": 184,
             "placedAt": "2026-01-15T07:30:00.000Z",
             "etaMinutes": 42,
             "restaurantId": "R033",
@@ -571,13 +519,6 @@
               {
                 "dishId": "D0802",
                 "name": "Paneer Butter Masala",
-                "quantity": 1,
-                "unitPricePaise": 18400,
-                "lineTotalPaise": 18400
-              },
-              {
-                "dishId": "D0819",
-                "name": "Jeera Rice (Special)",
                 "quantity": 1,
                 "unitPricePaise": 18400,
                 "lineTotalPaise": 18400
@@ -590,9 +531,9 @@
           }
         }
       ],
-      "inputTokens": 4371,
-      "outputTokens": 109,
-      "latencyMs": 8658,
+      "inputTokens": 4229,
+      "outputTokens": 120,
+      "latencyMs": 4552,
       "gateAllowed": true
     }
   ]

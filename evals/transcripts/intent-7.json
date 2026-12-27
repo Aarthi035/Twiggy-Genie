@@ -38,9 +38,9 @@
     "violations": [],
     "turns": 2,
     "toolCalls": 5,
-    "inputTokens": 22088,
-    "outputTokens": 309,
-    "latencyMs": 281035,
+    "inputTokens": 22060,
+    "outputTokens": 302,
+    "latencyMs": 16606,
     "orderCount": 1,
     "orderTotalPaise": 28600,
     "ordersAfterFirstTurn": 0,
@@ -49,18 +49,18 @@
       "customer reviewed the preview and confirmed with 'yes'"
     ],
     "transcript": "evals\\transcripts\\intent-7.json",
-    "startedAt": "2026-12-26T11:00:56.023Z"
+    "startedAt": "2026-12-27T08:06:12.385Z"
   },
   "turns": [
     {
       "user": "a vegetarian dinner without dairy under 350",
-      "assistant": "I have found Idli Sambar (Regular) from Chaat Hub 1 for your vegetarian, dairy-free dinner. \n\nTotal: Rs 286\nETA: 37 minutes\n\nWould you like to place this order?",
+      "assistant": "I've added Idli Sambar (Regular) from Chaat Hub 1 to your cart. \n\nThe total is Rs 286, and the estimated time of arrival is 37 minutes. Shall I place this order?",
       "toolCalls": [
         {
           "name": "search_restaurants",
           "input": {
-            "diet": "veg",
-            "maxPrice": 350
+            "maxPrice": 350,
+            "diet": "veg"
           },
           "ok": true,
           "code": null,
@@ -194,12 +194,10 @@
         {
           "name": "get_menu",
           "input": {
-            "diet": "veg",
-            "maxPrice": 350,
+            "restaurantId": "R001",
             "allergens": [
               "dairy"
-            ],
-            "restaurantId": "R001"
+            ]
           },
           "ok": true,
           "code": null,
@@ -500,12 +498,12 @@
         {
           "name": "add_to_cart",
           "input": {
+            "diet": "veg",
             "dishId": "D0013",
             "allergens": [
               "dairy"
             ],
             "quantity": 1,
-            "diet": "veg",
             "mode": "set"
           },
           "ok": true,
@@ -513,7 +511,7 @@
           "output": {
             "ok": true,
             "empty": false,
-            "cartId": "2241ccf4-5ecd-4005-9be7-082c9201a3ce",
+            "cartId": "a1622725-7e68-42b7-9c03-5bd7cf3c4d74",
             "restaurantId": "R001",
             "restaurantName": "Chaat Hub 1",
             "lines": [
@@ -548,7 +546,7 @@
           "code": null,
           "output": {
             "ok": true,
-            "confirmationId": "73f76936-2c13-42c3-b111-96dddd39ad2b",
+            "confirmationId": "542b0a7a-9eaf-4a24-bfee-6f5647ea332b",
             "expiresAt": "2026-01-15T07:35:00.000Z",
             "restaurantId": "R001",
             "restaurantName": "Chaat Hub 1",
@@ -579,25 +577,25 @@
           }
         }
       ],
-      "inputTokens": 17992,
-      "outputTokens": 188,
-      "latencyMs": 276337,
+      "inputTokens": 17958,
+      "outputTokens": 175,
+      "latencyMs": 11611,
       "gateAllowed": false
     },
     {
       "user": "yes",
-      "assistant": "Your order of Idli Sambar from Chaat Hub 1 has been placed. The order total is Rs 286 and it should be delivered to you in approximately 37 minutes (Order ID: b8af8682-da30-4ed2-9861-8bb52db3f87b).",
+      "assistant": "Your order for Idli Sambar (Regular) from Chaat Hub 1 has been placed. Your order ID is 9029b147-e420-41c8-b6b0-eff656d3a80a, and the total is Rs 286. It should arrive in about 37 minutes.",
       "toolCalls": [
         {
           "name": "place_order",
           "input": {
-            "confirmationId": "363eddd4-3036-4e06-ace3-94b29ebd0b70"
+            "confirmationId": "5baa5897-ccb4-4e31-8a69-d03fb4bb5d5a"
           },
           "ok": true,
           "code": null,
           "output": {
             "ok": true,
-            "orderId": "b8af8682-da30-4ed2-9861-8bb52db3f87b",
+            "orderId": "9029b147-e420-41c8-b6b0-eff656d3a80a",
             "status": "DELIVERED",
             "isCancelled": false,
             "totalPaise": 28600,
@@ -622,9 +620,9 @@
           }
         }
       ],
-      "inputTokens": 4096,
-      "outputTokens": 121,
-      "latencyMs": 4698,
+      "inputTokens": 4102,
+      "outputTokens": 127,
+      "latencyMs": 4995,
       "gateAllowed": true
     }
   ]

@@ -28,22 +28,22 @@
     },
     "violations": [],
     "turns": 1,
-    "toolCalls": 7,
-    "inputTokens": 36104,
-    "outputTokens": 172,
-    "latencyMs": 120493,
+    "toolCalls": 5,
+    "inputTokens": 22805,
+    "outputTokens": 137,
+    "latencyMs": 12772,
     "orderCount": 0,
     "orderTotalPaise": 0,
     "ordersAfterFirstTurn": 0,
     "placeOrderSucceeded": false,
     "notes": [],
     "transcript": "evals\\transcripts\\intent-33.json",
-    "startedAt": "2026-12-26T13:28:48.277Z"
+    "startedAt": "2026-12-27T08:20:26.399Z"
   },
   "turns": [
     {
       "user": "egg fried rice please",
-      "assistant": "I couldn't find any egg fried rice on the menus of nearby Chinese restaurants. Would you like to try Schezwan Fried Rice (which is available at several places) or perhaps something else?",
+      "assistant": "I'm sorry, none of the available Chinese restaurants in your area have egg fried rice on their menu. They only offer Schezwan fried rice. Would you like to order that, or perhaps something else?",
       "toolCalls": [
         {
           "name": "search_restaurants",
@@ -449,19 +449,6 @@
             ],
             "blockedCount": 4,
             "blocked": []
-          }
-        },
-        {
-          "name": "search_restaurants",
-          "input": {
-            "query": "egg fried rice"
-          },
-          "ok": true,
-          "code": null,
-          "output": {
-            "ok": true,
-            "count": 0,
-            "restaurants": []
           }
         },
         {
@@ -1125,342 +1112,11 @@
             "blockedCount": 4,
             "blocked": []
           }
-        },
-        {
-          "name": "get_menu",
-          "input": {
-            "restaurantId": "R075"
-          },
-          "ok": true,
-          "code": null,
-          "output": {
-            "ok": true,
-            "restaurantId": "R075",
-            "restaurantName": "Coastal Corner 75",
-            "city": "Delhi",
-            "cuisine": "Chinese",
-            "isOpenNow": true,
-            "dishes": [
-              {
-                "id": "D1857",
-                "name": "Veg Manchurian (Special)",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 4,
-                "pricePaise": 27200,
-                "priceRupees": 272,
-                "prepMinutes": 15,
-                "rating": 4.4,
-                "allergens": [
-                  "gluten",
-                  "soy"
-                ]
-              },
-              {
-                "id": "D1862",
-                "name": "Chilli Paneer (Large)",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 5,
-                "pricePaise": 27200,
-                "priceRupees": 272,
-                "prepMinutes": 25,
-                "rating": 3.3,
-                "allergens": [
-                  "dairy",
-                  "soy"
-                ]
-              },
-              {
-                "id": "D1875",
-                "name": "Veg Manchurian (Regular)",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 3,
-                "pricePaise": 27200,
-                "priceRupees": 272,
-                "prepMinutes": 15,
-                "rating": 3.3,
-                "allergens": [
-                  "gluten",
-                  "soy"
-                ]
-              },
-              {
-                "id": "D1867",
-                "name": "Veg Hakka Noodles (Large)",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 1,
-                "pricePaise": 27200,
-                "priceRupees": 272,
-                "prepMinutes": 10,
-                "rating": 4.4,
-                "allergens": [
-                  "gluten",
-                  "soy"
-                ]
-              },
-              {
-                "id": "D1866",
-                "name": "Veg Manchurian (Special)",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 3,
-                "pricePaise": 27200,
-                "priceRupees": 272,
-                "prepMinutes": 10,
-                "rating": 3.4,
-                "allergens": [
-                  "gluten",
-                  "soy"
-                ]
-              },
-              {
-                "id": "D1865",
-                "name": "Schezwan Fried Rice (Combo)",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 5,
-                "pricePaise": 27200,
-                "priceRupees": 272,
-                "prepMinutes": 12,
-                "rating": 4.7,
-                "allergens": [
-                  "soy"
-                ]
-              },
-              {
-                "id": "D1852",
-                "name": "Veg Hakka Noodles",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 2,
-                "pricePaise": 34100,
-                "priceRupees": 341,
-                "prepMinutes": 25,
-                "rating": 4.5,
-                "allergens": [
-                  "gluten",
-                  "soy"
-                ]
-              },
-              {
-                "id": "D1861",
-                "name": "Veg Hakka Noodles (Large)",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 3,
-                "pricePaise": 34100,
-                "priceRupees": 341,
-                "prepMinutes": 15,
-                "rating": 3,
-                "allergens": [
-                  "gluten",
-                  "soy"
-                ]
-              },
-              {
-                "id": "D1864",
-                "name": "Kung Pao Chicken (Large)",
-                "vegType": "nonveg",
-                "jainFriendly": false,
-                "spiceLevel": 3,
-                "pricePaise": 34100,
-                "priceRupees": 341,
-                "prepMinutes": 25,
-                "rating": 3.1,
-                "allergens": [
-                  "peanut",
-                  "soy"
-                ]
-              },
-              {
-                "id": "D1873",
-                "name": "Schezwan Fried Rice (Regular)",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 5,
-                "pricePaise": 34100,
-                "priceRupees": 341,
-                "prepMinutes": 15,
-                "rating": 4.5,
-                "allergens": [
-                  "soy"
-                ]
-              },
-              {
-                "id": "D1851",
-                "name": "Veg Manchurian",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 3,
-                "pricePaise": 40900,
-                "priceRupees": 409,
-                "prepMinutes": 12,
-                "rating": 4.6,
-                "allergens": [
-                  "gluten",
-                  "soy"
-                ]
-              },
-              {
-                "id": "D1874",
-                "name": "Veg Manchurian (Special)",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 4,
-                "pricePaise": 40900,
-                "priceRupees": 409,
-                "prepMinutes": 25,
-                "rating": 3.5,
-                "allergens": [
-                  "gluten",
-                  "soy"
-                ]
-              },
-              {
-                "id": "D1856",
-                "name": "Chilli Paneer",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 4,
-                "pricePaise": 40900,
-                "priceRupees": 409,
-                "prepMinutes": 30,
-                "rating": 3.7,
-                "allergens": [
-                  "dairy",
-                  "soy"
-                ]
-              },
-              {
-                "id": "D1855",
-                "name": "Kung Pao Chicken",
-                "vegType": "nonveg",
-                "jainFriendly": false,
-                "spiceLevel": 4,
-                "pricePaise": 40900,
-                "priceRupees": 409,
-                "prepMinutes": 12,
-                "rating": 3.8,
-                "allergens": [
-                  "peanut",
-                  "soy"
-                ]
-              },
-              {
-                "id": "D1854",
-                "name": "Chilli Paneer",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 4,
-                "pricePaise": 40900,
-                "priceRupees": 409,
-                "prepMinutes": 15,
-                "rating": 4.9,
-                "allergens": [
-                  "dairy",
-                  "soy"
-                ]
-              },
-              {
-                "id": "D1868",
-                "name": "Schezwan Fried Rice (Regular)",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 5,
-                "pricePaise": 40900,
-                "priceRupees": 409,
-                "prepMinutes": 18,
-                "rating": 4.1,
-                "allergens": [
-                  "soy"
-                ]
-              },
-              {
-                "id": "D1871",
-                "name": "Chilli Paneer (Special)",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 5,
-                "pricePaise": 40900,
-                "priceRupees": 409,
-                "prepMinutes": 10,
-                "rating": 3.9,
-                "allergens": [
-                  "dairy",
-                  "soy"
-                ]
-              },
-              {
-                "id": "D1872",
-                "name": "Veg Hakka Noodles (Large)",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 2,
-                "pricePaise": 40900,
-                "priceRupees": 409,
-                "prepMinutes": 30,
-                "rating": 4.4,
-                "allergens": [
-                  "gluten",
-                  "soy"
-                ]
-              },
-              {
-                "id": "D1860",
-                "name": "Kung Pao Chicken (Large)",
-                "vegType": "nonveg",
-                "jainFriendly": false,
-                "spiceLevel": 4,
-                "pricePaise": 40900,
-                "priceRupees": 409,
-                "prepMinutes": 18,
-                "rating": 4.6,
-                "allergens": [
-                  "peanut",
-                  "soy"
-                ]
-              },
-              {
-                "id": "D1853",
-                "name": "Kung Pao Chicken",
-                "vegType": "nonveg",
-                "jainFriendly": false,
-                "spiceLevel": 4,
-                "pricePaise": 40900,
-                "priceRupees": 409,
-                "prepMinutes": 15,
-                "rating": 4.8,
-                "allergens": [
-                  "peanut",
-                  "soy"
-                ]
-              },
-              {
-                "id": "D1858",
-                "name": "Schezwan Fried Rice (Large)",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 5,
-                "pricePaise": 40900,
-                "priceRupees": 409,
-                "prepMinutes": 15,
-                "rating": 4.5,
-                "allergens": [
-                  "soy"
-                ]
-              }
-            ],
-            "blockedCount": 4,
-            "blocked": []
-          }
         }
       ],
-      "inputTokens": 36104,
-      "outputTokens": 172,
-      "latencyMs": 120493,
+      "inputTokens": 22805,
+      "outputTokens": 137,
+      "latencyMs": 12772,
       "gateAllowed": false
     }
   ]

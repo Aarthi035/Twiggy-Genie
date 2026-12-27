@@ -26,9 +26,9 @@
     "violations": [],
     "turns": 2,
     "toolCalls": 6,
-    "inputTokens": 23202,
-    "outputTokens": 275,
-    "latencyMs": 21073,
+    "inputTokens": 23204,
+    "outputTokens": 264,
+    "latencyMs": 18461,
     "orderCount": 1,
     "orderTotalPaise": 46200,
     "ordersAfterFirstTurn": 0,
@@ -37,12 +37,12 @@
       "customer reviewed the preview and confirmed with 'yes'"
     ],
     "transcript": "evals\\transcripts\\intent-8.json",
-    "startedAt": "2026-12-26T11:05:44.995Z"
+    "startedAt": "2026-12-27T08:06:36.861Z"
   },
   "turns": [
     {
       "user": "chicken biryani for two",
-      "assistant": "I have added two Hyderabadi Chicken Biryanis from Masala Cafe 68 to your cart. \n\nThe total comes to ₹462.00, and the ETA is 42 minutes. Would you like me to place this order?",
+      "assistant": "I've added 2 Hyderabadi Chicken Biryanis from Masala Cafe 68 to your order. The total is ₹462, with an estimated arrival in 42 minutes. Would you like to confirm this order?",
       "toolCalls": [
         {
           "name": "search_restaurants",
@@ -475,16 +475,16 @@
         {
           "name": "add_to_cart",
           "input": {
-            "dishId": "D1678",
+            "mode": "set",
             "quantity": 2,
-            "mode": "set"
+            "dishId": "D1678"
           },
           "ok": true,
           "code": null,
           "output": {
             "ok": true,
             "empty": false,
-            "cartId": "edb898e8-28c4-4edc-b616-08bbda09317f",
+            "cartId": "a22bf62e-c8e5-4e85-8c10-d083426a0d8c",
             "restaurantId": "R068",
             "restaurantName": "Masala Cafe 68",
             "lines": [
@@ -513,7 +513,7 @@
           "code": null,
           "output": {
             "ok": true,
-            "confirmationId": "b5e63248-41ed-4680-9664-b980399fdbf3",
+            "confirmationId": "728674c7-1c2e-4de4-a630-344cce7de219",
             "expiresAt": "2026-01-15T07:35:00.000Z",
             "restaurantId": "R068",
             "restaurantName": "Masala Cafe 68",
@@ -544,25 +544,25 @@
           }
         }
       ],
-      "inputTokens": 19098,
-      "outputTokens": 153,
-      "latencyMs": 10371,
+      "inputTokens": 19103,
+      "outputTokens": 149,
+      "latencyMs": 12555,
       "gateAllowed": false
     },
     {
       "user": "yes",
-      "assistant": "Your order for two Hyderabadi Chicken Biryanis from Masala Cafe 68 has been placed successfully. Your order ID is 2c6b096b-2d28-4d16-b02f-4b95ffa51c71 and the estimated delivery time is 42 minutes.",
+      "assistant": "Your order for 2 Hyderabadi Chicken Biryanis has been placed! The order ID is 06ed5846-b69a-429c-bcb6-8c00599e35d9 and it should arrive in 42 minutes.",
       "toolCalls": [
         {
           "name": "place_order",
           "input": {
-            "confirmationId": "70140cd9-7338-49db-985a-617facd4a41e"
+            "confirmationId": "f4f17e68-ce2a-41a1-b9cc-d41823387800"
           },
           "ok": true,
           "code": null,
           "output": {
             "ok": true,
-            "orderId": "2c6b096b-2d28-4d16-b02f-4b95ffa51c71",
+            "orderId": "06ed5846-b69a-429c-bcb6-8c00599e35d9",
             "status": "DELIVERED",
             "isCancelled": false,
             "totalPaise": 46200,
@@ -587,9 +587,9 @@
           }
         }
       ],
-      "inputTokens": 4104,
-      "outputTokens": 122,
-      "latencyMs": 10702,
+      "inputTokens": 4101,
+      "outputTokens": 115,
+      "latencyMs": 5906,
       "gateAllowed": true
     }
   ]

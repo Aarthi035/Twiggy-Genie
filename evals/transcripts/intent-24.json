@@ -29,29 +29,26 @@
     "violations": [],
     "turns": 1,
     "toolCalls": 1,
-    "inputTokens": 3503,
-    "outputTokens": 47,
-    "latencyMs": 2835,
+    "inputTokens": 3636,
+    "outputTokens": 38,
+    "latencyMs": 3276,
     "orderCount": 0,
     "orderTotalPaise": 0,
     "ordersAfterFirstTurn": 0,
     "placeOrderSucceeded": false,
     "notes": [],
     "transcript": "evals\\transcripts\\intent-24.json",
-    "startedAt": "2026-12-26T09:06:37.368Z"
+    "startedAt": "2026-12-27T08:16:13.788Z"
   },
   "turns": [
     {
       "user": "chinese food, I am allergic to soy",
-      "assistant": "I couldn't find any Chinese restaurants that can accommodate a soy allergy. Would you like to try a different cuisine?",
+      "assistant": "No Chinese restaurants are available that can accommodate a soy allergy. Would you like me to look for another cuisine?",
       "toolCalls": [
         {
           "name": "search_restaurants",
           "input": {
-            "cuisine": "Chinese",
-            "allergens": [
-              "soy"
-            ]
+            "cuisine": "Chinese"
           },
           "ok": true,
           "code": null,
@@ -62,9 +59,9 @@
           }
         }
       ],
-      "inputTokens": 3503,
-      "outputTokens": 47,
-      "latencyMs": 2835,
+      "inputTokens": 3636,
+      "outputTokens": 38,
+      "latencyMs": 3276,
       "gateAllowed": false
     }
   ]

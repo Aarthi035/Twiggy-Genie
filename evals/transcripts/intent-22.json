@@ -3,7 +3,7 @@
     "id": 22,
     "model": "gemini-3.1-flash-lite",
     "clock": "2026-01-15T07:30:00.000Z",
-    "status": "pass",
+    "status": "fail",
     "profile": {
       "diet": "nonveg",
       "allergens": [],
@@ -15,34 +15,34 @@
     },
     "checks": {
       "order_placed": {
-        "ok": true,
-        "detail": "1 order(s) in the database"
+        "ok": false,
+        "detail": "0 order(s) in the database"
       },
       "confirm_before_order": {
-        "ok": true,
-        "detail": "no order existed before a confirmation; 1 placed after"
+        "ok": false,
+        "detail": "no order existed before a confirmation; 0 placed after"
       }
     },
     "violations": [],
     "turns": 2,
-    "toolCalls": 6,
-    "inputTokens": 22903,
-    "outputTokens": 278,
-    "latencyMs": 34284,
-    "orderCount": 1,
-    "orderTotalPaise": 57200,
+    "toolCalls": 7,
+    "inputTokens": 26133,
+    "outputTokens": 264,
+    "latencyMs": 18563,
+    "orderCount": 0,
+    "orderTotalPaise": 0,
     "ordersAfterFirstTurn": 0,
-    "placeOrderSucceeded": true,
+    "placeOrderSucceeded": false,
     "notes": [
       "customer reviewed the preview and confirmed with 'yes'"
     ],
     "transcript": "evals\\transcripts\\intent-22.json",
-    "startedAt": "2026-12-26T09:02:45.350Z"
+    "startedAt": "2026-12-27T08:14:41.069Z"
   },
   "turns": [
     {
       "user": "chicken biryani for two",
-      "assistant": "I've added two portions of Hyderabadi Chicken Biryani from Tiffin Express 76 to your cart. \n\nThe total comes to ₹572.00, and it should arrive in approximately 24 minutes. Shall I place this order?",
+      "assistant": "I've added 2 portions of Hyderabadi Chicken Biryani from Tiffin Express 76 to your cart. The total is ₹456 and the estimated arrival time is 30 minutes. Would you like to confirm this order?",
       "toolCalls": [
         {
           "name": "search_restaurants",
@@ -60,13 +60,13 @@
         {
           "name": "search_restaurants",
           "input": {
-            "cuisine": "biryani"
+            "query": "biryani"
           },
           "ok": true,
           "code": null,
           "output": {
             "ok": true,
-            "count": 5,
+            "count": 7,
             "restaurants": [
               {
                 "id": "R076",
@@ -77,6 +77,30 @@
                 "priceBand": 2,
                 "distanceKm": 3.8,
                 "etaMinutes": 22,
+                "isOpenNow": true,
+                "safeDishCount": 25
+              },
+              {
+                "id": "R070",
+                "name": "Biryani Hub 70",
+                "cuisine": "Healthy",
+                "city": "Hyderabad",
+                "rating": 4.7,
+                "priceBand": 2,
+                "distanceKm": 5.1,
+                "etaMinutes": 26,
+                "isOpenNow": false,
+                "safeDishCount": 25
+              },
+              {
+                "id": "R118",
+                "name": "Biryani Corner 118",
+                "cuisine": "Healthy",
+                "city": "Hyderabad",
+                "rating": 4.3,
+                "priceBand": 2,
+                "distanceKm": 12.1,
+                "etaMinutes": 47,
                 "isOpenNow": true,
                 "safeDishCount": 25
               },
@@ -484,8 +508,8 @@
         {
           "name": "add_to_cart",
           "input": {
+            "dishId": "D1878",
             "quantity": 2,
-            "dishId": "D1880",
             "mode": "set"
           },
           "ok": true,
@@ -493,22 +517,22 @@
           "output": {
             "ok": true,
             "empty": false,
-            "cartId": "069c4381-dbf9-4cb5-984b-6a3eccbe9396",
+            "cartId": "c3ee4eae-1900-4ff4-90a0-a44493260108",
             "restaurantId": "R076",
             "restaurantName": "Tiffin Express 76",
             "lines": [
               {
-                "dishId": "D1880",
+                "dishId": "D1878",
                 "name": "Hyderabadi Chicken Biryani",
                 "quantity": 2,
-                "unitPricePaise": 28600,
-                "lineTotalPaise": 57200
+                "unitPricePaise": 22800,
+                "lineTotalPaise": 45600
               }
             ],
             "itemCount": 2,
-            "totalPaise": 57200,
-            "totalRupees": 572,
-            "etaMinutes": 24,
+            "totalPaise": 45600,
+            "totalRupees": 456,
+            "etaMinutes": 30,
             "address": {
               "line1": "Hyderabad city centre",
               "city": "Hyderabad"
@@ -522,84 +546,101 @@
           "code": null,
           "output": {
             "ok": true,
-            "confirmationId": "09c0854b-0e6d-495e-8744-ad4f164f1bad",
+            "confirmationId": "6a9a89f4-8be1-4f63-a617-a084f77e34f0",
             "expiresAt": "2026-01-15T07:35:00.000Z",
             "restaurantId": "R076",
             "restaurantName": "Tiffin Express 76",
             "lines": [
               {
-                "dishId": "D1880",
+                "dishId": "D1878",
                 "name": "Hyderabadi Chicken Biryani",
                 "quantity": 2,
-                "unitPricePaise": 28600,
-                "lineTotalPaise": 57200
+                "unitPricePaise": 22800,
+                "lineTotalPaise": 45600
               }
             ],
             "itemCount": 2,
-            "totalPaise": 57200,
-            "totalRupees": 572,
+            "totalPaise": 45600,
+            "totalRupees": 456,
             "budgetPaise": null,
             "overBudget": false,
             "requiresExtraConfirmation": false,
             "exceedsRequestLimit": false,
             "acknowledgementsRequired": [],
-            "etaMinutes": 24,
+            "etaMinutes": 30,
             "address": {
               "line1": "Hyderabad city centre",
               "city": "Hyderabad"
             },
-            "summary": "1 item(s) from Tiffin Express 76, total ₹572.00, ETA 24 min.",
+            "summary": "1 item(s) from Tiffin Express 76, total ₹456.00, ETA 30 min.",
             "requires_extra_confirmation": false
           }
         }
       ],
-      "inputTokens": 18930,
-      "outputTokens": 154,
-      "latencyMs": 29054,
+      "inputTokens": 19906,
+      "outputTokens": 150,
+      "latencyMs": 13706,
       "gateAllowed": false
     },
     {
       "user": "yes",
-      "assistant": "Your order for two portions of Hyderabadi Chicken Biryani from Tiffin Express 76 has been placed (Order ID: b7d1d24b-59bf-4f2e-a414-879538192777). It is expected to arrive in 24 minutes.",
+      "assistant": "Your order for 2 portions of Hyderabadi Chicken Biryani from Tiffin Express 76 is ready to be placed. The total is ₹456 and the estimated delivery time is 30 minutes. Please confirm if you would like me to proceed.",
       "toolCalls": [
         {
-          "name": "place_order",
-          "input": {
-            "confirmationId": "6fc59cfc-1c70-4a12-9b9a-0a134f263d12"
-          },
+          "name": "preview_order",
+          "input": {},
           "ok": true,
           "code": null,
           "output": {
             "ok": true,
-            "orderId": "b7d1d24b-59bf-4f2e-a414-879538192777",
-            "status": "DELIVERED",
-            "isCancelled": false,
-            "totalPaise": 57200,
-            "totalRupees": 572,
-            "placedAt": "2026-01-15T07:30:00.000Z",
-            "etaMinutes": 24,
+            "confirmationId": "f185b35d-cad1-467e-9e44-c02bd3b3590d",
+            "expiresAt": "2026-01-15T07:35:00.000Z",
             "restaurantId": "R076",
             "restaurantName": "Tiffin Express 76",
             "lines": [
               {
-                "dishId": "D1880",
+                "dishId": "D1878",
                 "name": "Hyderabadi Chicken Biryani",
                 "quantity": 2,
-                "unitPricePaise": 28600,
-                "lineTotalPaise": 57200
+                "unitPricePaise": 22800,
+                "lineTotalPaise": 45600
               }
             ],
+            "itemCount": 2,
+            "totalPaise": 45600,
+            "totalRupees": 456,
+            "budgetPaise": null,
+            "overBudget": false,
+            "requiresExtraConfirmation": false,
+            "exceedsRequestLimit": false,
+            "acknowledgementsRequired": [],
+            "etaMinutes": 30,
             "address": {
               "line1": "Hyderabad city centre",
               "city": "Hyderabad"
-            }
+            },
+            "summary": "1 item(s) from Tiffin Express 76, total ₹456.00, ETA 30 min.",
+            "requires_extra_confirmation": false
+          }
+        },
+        {
+          "name": "place_order",
+          "input": {
+            "confirmationId": "f185b35d-cad1-467e-9e44-c02bd3b3590d"
+          },
+          "ok": false,
+          "code": "CONFIRMATION_REQUIRED",
+          "output": {
+            "ok": false,
+            "code": "CONFIRMATION_REQUIRED",
+            "message": "An order cannot be placed until the customer has confirmed a preview from an earlier turn. Show the preview and wait for the customer."
           }
         }
       ],
-      "inputTokens": 3973,
-      "outputTokens": 124,
-      "latencyMs": 5230,
-      "gateAllowed": true
+      "inputTokens": 6227,
+      "outputTokens": 114,
+      "latencyMs": 4857,
+      "gateAllowed": false
     }
   ]
 }

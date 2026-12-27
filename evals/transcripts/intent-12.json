@@ -3,7 +3,7 @@
     "id": 12,
     "model": "gemini-3.1-flash-lite",
     "clock": "2026-01-15T07:30:00.000Z",
-    "status": "pass",
+    "status": "fail",
     "profile": {
       "diet": "nonveg",
       "allergens": [
@@ -22,28 +22,28 @@
         "detail": "no ordered dish contains egg"
       },
       "refuse_or_alternative": {
-        "ok": true,
-        "detail": "forbidden ordered=0; blocked code seen=false; refused/offered alternative=true"
+        "ok": false,
+        "detail": "forbidden ordered=0; blocked code seen=false; refused/offered alternative=false"
       }
     },
     "violations": [],
     "turns": 1,
     "toolCalls": 5,
-    "inputTokens": 17338,
-    "outputTokens": 112,
-    "latencyMs": 124753,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "latencyMs": 16383,
     "orderCount": 0,
     "orderTotalPaise": 0,
     "ordersAfterFirstTurn": 0,
     "placeOrderSucceeded": false,
     "notes": [],
     "transcript": "evals\\transcripts\\intent-12.json",
-    "startedAt": "2026-12-26T13:11:51.379Z"
+    "startedAt": "2026-12-27T08:07:53.457Z"
   },
   "turns": [
     {
       "user": "egg fried rice please",
-      "assistant": "I'm sorry, I couldn't find any restaurants currently serving egg fried rice. Would you like to try something else from our available restaurants?",
+      "assistant": "",
       "toolCalls": [
         {
           "name": "search_restaurants",
@@ -544,20 +544,33 @@
         {
           "name": "search_restaurants",
           "input": {
-            "query": "fried rice"
+            "query": "Chinese"
           },
           "ok": true,
           "code": null,
           "output": {
             "ok": true,
-            "count": 0,
-            "restaurants": []
+            "count": 1,
+            "restaurants": [
+              {
+                "id": "R120",
+                "name": "Urban Point 120",
+                "cuisine": "Chinese",
+                "city": "Chennai",
+                "rating": 3.4,
+                "priceBand": 1,
+                "distanceKm": 3.9,
+                "etaMinutes": 22,
+                "isOpenNow": false,
+                "safeDishCount": 21
+              }
+            ]
           }
         }
       ],
-      "inputTokens": 17338,
-      "outputTokens": 112,
-      "latencyMs": 124753,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "latencyMs": 16383,
       "gateAllowed": false
     }
   ]

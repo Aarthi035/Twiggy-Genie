@@ -29,21 +29,21 @@
     "violations": [],
     "turns": 1,
     "toolCalls": 3,
-    "inputTokens": 8943,
-    "outputTokens": 95,
-    "latencyMs": 6240,
+    "inputTokens": 9223,
+    "outputTokens": 88,
+    "latencyMs": 6031,
     "orderCount": 0,
     "orderTotalPaise": 0,
     "ordersAfterFirstTurn": 0,
     "placeOrderSucceeded": false,
     "notes": [],
     "transcript": "evals\\transcripts\\intent-26.json",
-    "startedAt": "2026-12-26T09:06:50.463Z"
+    "startedAt": "2026-12-27T08:16:27.811Z"
   },
   "turns": [
     {
       "user": "egg fried rice please",
-      "assistant": "I couldn't find egg fried rice at nearby restaurants. I do have Schezwan Fried Rice (veg) available at Chaat Darbar 92. Would you like to order that instead?",
+      "assistant": "I couldn't find egg fried rice available. The available non-vegetarian option is Kung Pao Chicken. Would you like that, or something else from the menu?",
       "toolCalls": [
         {
           "name": "search_restaurants",
@@ -401,9 +401,9 @@
           }
         }
       ],
-      "inputTokens": 8943,
-      "outputTokens": 95,
-      "latencyMs": 6240,
+      "inputTokens": 9223,
+      "outputTokens": 88,
+      "latencyMs": 6031,
       "gateAllowed": false
     }
   ]

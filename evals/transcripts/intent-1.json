@@ -43,31 +43,30 @@
     "violations": [],
     "turns": 2,
     "toolCalls": 5,
-    "inputTokens": 18106,
-    "outputTokens": 313,
-    "latencyMs": 13086,
+    "inputTokens": 21674,
+    "outputTokens": 266,
+    "latencyMs": 16997,
     "orderCount": 1,
-    "orderTotalPaise": 13800,
+    "orderTotalPaise": 27200,
     "ordersAfterFirstTurn": 0,
     "placeOrderSucceeded": true,
     "notes": [
       "customer reviewed the preview and confirmed with 'yes'"
     ],
     "transcript": "evals\\transcripts\\intent-1.json",
-    "startedAt": "2026-12-26T07:06:06.626Z"
+    "startedAt": "2026-12-27T08:04:10.700Z"
   },
   "turns": [
     {
       "user": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
-      "assistant": "I have found Pav Bhaji (Special) at Urban Junction 109. The total is Rs 138, and the ETA is 35 minutes. Would you like to proceed with this order?",
+      "assistant": "I have added Kadai Paneer (Regular) from Tadka Cafe 73 to your cart. \n\nThe total is Rs 272 and the ETA is 28 minutes. Would you like to place this order?",
       "toolCalls": [
         {
           "name": "search_restaurants",
           "input": {
-            "maxSpiceLevel": 5,
             "maxPrice": 300,
-            "diet": "veg",
-            "maxEtaMinutes": 30
+            "maxEtaMinutes": 30,
+            "veg": true
           },
           "ok": true,
           "code": null,
@@ -177,33 +176,154 @@
         {
           "name": "get_menu",
           "input": {
-            "maxPrice": 300,
-            "diet": "veg",
-            "allergens": [
-              "peanuts"
-            ],
-            "maxSpiceLevel": 5,
-            "restaurantId": "R109"
+            "restaurantId": "R073",
+            "diet": "veg"
           },
           "ok": true,
           "code": null,
           "output": {
             "ok": true,
-            "restaurantId": "R109",
-            "restaurantName": "Urban Junction 109",
+            "restaurantId": "R073",
+            "restaurantName": "Tadka Cafe 73",
             "city": "Bengaluru",
-            "cuisine": "Street Food",
+            "cuisine": "North Indian",
             "isOpenNow": true,
             "dishes": [
               {
-                "id": "D2714",
-                "name": "Pav Bhaji (Large)",
+                "id": "D1821",
+                "name": "Chole Bhature (Regular)",
                 "vegType": "veg",
                 "jainFriendly": false,
                 "spiceLevel": 3,
-                "pricePaise": 9200,
-                "priceRupees": 92,
+                "pricePaise": 27200,
+                "priceRupees": 272,
                 "prepMinutes": 25,
+                "rating": 3.9,
+                "allergens": [
+                  "gluten"
+                ]
+              },
+              {
+                "id": "D1812",
+                "name": "Chole Bhature (Regular)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 3,
+                "pricePaise": 27200,
+                "priceRupees": 272,
+                "prepMinutes": 30,
+                "rating": 3.4,
+                "allergens": [
+                  "gluten"
+                ]
+              },
+              {
+                "id": "D1803",
+                "name": "Aloo Paratha",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 2,
+                "pricePaise": 27200,
+                "priceRupees": 272,
+                "prepMinutes": 12,
+                "rating": 3.6,
+                "allergens": [
+                  "gluten",
+                  "dairy"
+                ]
+              },
+              {
+                "id": "D1815",
+                "name": "Kadai Paneer (Regular)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 4,
+                "pricePaise": 27200,
+                "priceRupees": 272,
+                "prepMinutes": 10,
+                "rating": 4.5,
+                "allergens": [
+                  "dairy"
+                ]
+              },
+              {
+                "id": "D1807",
+                "name": "Dal Makhani",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 1,
+                "pricePaise": 27200,
+                "priceRupees": 272,
+                "prepMinutes": 30,
+                "rating": 3.6,
+                "allergens": [
+                  "dairy"
+                ]
+              },
+              {
+                "id": "D1818",
+                "name": "Aloo Paratha (Regular)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 3,
+                "pricePaise": 27200,
+                "priceRupees": 272,
+                "prepMinutes": 25,
+                "rating": 4.4,
+                "allergens": [
+                  "gluten",
+                  "dairy"
+                ]
+              },
+              {
+                "id": "D1819",
+                "name": "Paneer Butter Masala (Large)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 27200,
+                "priceRupees": 272,
+                "prepMinutes": 25,
+                "rating": 4.2,
+                "allergens": [
+                  "dairy"
+                ]
+              },
+              {
+                "id": "D1824",
+                "name": "Kadai Paneer (Special)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 3,
+                "pricePaise": 27200,
+                "priceRupees": 272,
+                "prepMinutes": 25,
+                "rating": 3.9,
+                "allergens": [
+                  "dairy"
+                ]
+              },
+              {
+                "id": "D1806",
+                "name": "Jeera Rice",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 27200,
+                "priceRupees": 272,
+                "prepMinutes": 20,
+                "rating": 3.9,
+                "allergens": []
+              },
+              {
+                "id": "D1822",
+                "name": "Aloo Paratha (Regular)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 3,
+                "pricePaise": 34100,
+                "priceRupees": 341,
+                "prepMinutes": 20,
                 "rating": 3.9,
                 "allergens": [
                   "gluten",
@@ -211,143 +331,201 @@
                 ]
               },
               {
-                "id": "D2720",
-                "name": "Pani Puri (Large)",
+                "id": "D1808",
+                "name": "Dal Makhani",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 1,
+                "pricePaise": 34100,
+                "priceRupees": 341,
+                "prepMinutes": 15,
+                "rating": 4.1,
+                "allergens": [
+                  "dairy"
+                ]
+              },
+              {
+                "id": "D1811",
+                "name": "Jeera Rice (Large)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 34100,
+                "priceRupees": 341,
+                "prepMinutes": 12,
+                "rating": 4.1,
+                "allergens": []
+              },
+              {
+                "id": "D1825",
+                "name": "Kadai Paneer (Large)",
                 "vegType": "veg",
                 "jainFriendly": false,
                 "spiceLevel": 2,
-                "pricePaise": 9200,
-                "priceRupees": 92,
+                "pricePaise": 34100,
+                "priceRupees": 341,
+                "prepMinutes": 10,
+                "rating": 3.6,
+                "allergens": [
+                  "dairy"
+                ]
+              },
+              {
+                "id": "D1809",
+                "name": "Dal Makhani (Regular)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 0,
+                "pricePaise": 34100,
+                "priceRupees": 341,
                 "prepMinutes": 20,
                 "rating": 4.1,
                 "allergens": [
+                  "dairy"
+                ]
+              },
+              {
+                "id": "D1810",
+                "name": "Jeera Rice (Large)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 0,
+                "pricePaise": 34100,
+                "priceRupees": 341,
+                "prepMinutes": 10,
+                "rating": 4.6,
+                "allergens": []
+              },
+              {
+                "id": "D1814",
+                "name": "Chole Bhature (Large)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 3,
+                "pricePaise": 40900,
+                "priceRupees": 409,
+                "prepMinutes": 18,
+                "rating": 3.6,
+                "allergens": [
                   "gluten"
                 ]
               },
               {
-                "id": "D2721",
-                "name": "Pani Puri (Special)",
+                "id": "D1804",
+                "name": "Paneer Butter Masala",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 3,
+                "pricePaise": 40900,
+                "priceRupees": 409,
+                "prepMinutes": 20,
+                "rating": 4.7,
+                "allergens": [
+                  "dairy"
+                ]
+              },
+              {
+                "id": "D1801",
+                "name": "Aloo Paratha",
                 "vegType": "veg",
                 "jainFriendly": false,
                 "spiceLevel": 2,
-                "pricePaise": 9200,
-                "priceRupees": 92,
-                "prepMinutes": 15,
+                "pricePaise": 40900,
+                "priceRupees": 409,
+                "prepMinutes": 25,
+                "rating": 3.5,
+                "allergens": [
+                  "gluten",
+                  "dairy"
+                ]
+              },
+              {
+                "id": "D1816",
+                "name": "Kadai Paneer (Large)",
+                "vegType": "veg",
+                "jainFriendly": false,
+                "spiceLevel": 2,
+                "pricePaise": 40900,
+                "priceRupees": 409,
+                "prepMinutes": 10,
+                "rating": 3.7,
+                "allergens": [
+                  "dairy"
+                ]
+              },
+              {
+                "id": "D1817",
+                "name": "Paneer Butter Masala (Special)",
+                "vegType": "veg",
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 40900,
+                "priceRupees": 409,
+                "prepMinutes": 12,
                 "rating": 4.7,
                 "allergens": [
-                  "gluten"
-                ]
-              },
-              {
-                "id": "D2724",
-                "name": "Pav Bhaji (Regular)",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 3,
-                "pricePaise": 9200,
-                "priceRupees": 92,
-                "prepMinutes": 18,
-                "rating": 4,
-                "allergens": [
-                  "gluten",
                   "dairy"
                 ]
               },
               {
-                "id": "D2707",
-                "name": "Pani Puri (Regular)",
+                "id": "D1820",
+                "name": "Chole Bhature (Special)",
                 "vegType": "veg",
                 "jainFriendly": false,
-                "spiceLevel": 3,
-                "pricePaise": 9200,
-                "priceRupees": 92,
-                "prepMinutes": 12,
-                "rating": 4,
-                "allergens": [
-                  "gluten"
-                ]
-              },
-              {
-                "id": "D2716",
-                "name": "Pav Bhaji (Special)",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 3,
-                "pricePaise": 13800,
-                "priceRupees": 138,
+                "spiceLevel": 2,
+                "pricePaise": 40900,
+                "priceRupees": 409,
                 "prepMinutes": 25,
-                "rating": 4.8,
-                "allergens": [
-                  "gluten",
-                  "dairy"
-                ]
-              },
-              {
-                "id": "D2719",
-                "name": "Pani Puri (Combo)",
-                "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 3,
-                "pricePaise": 13800,
-                "priceRupees": 138,
-                "prepMinutes": 30,
-                "rating": 3.5,
+                "rating": 3.3,
                 "allergens": [
                   "gluten"
                 ]
               },
               {
-                "id": "D2710",
-                "name": "Pav Bhaji (Special)",
+                "id": "D1823",
+                "name": "Jeera Rice (Regular)",
                 "vegType": "veg",
-                "jainFriendly": false,
-                "spiceLevel": 3,
-                "pricePaise": 13800,
-                "priceRupees": 138,
-                "prepMinutes": 18,
+                "jainFriendly": true,
+                "spiceLevel": 1,
+                "pricePaise": 40900,
+                "priceRupees": 409,
+                "prepMinutes": 12,
                 "rating": 3.5,
-                "allergens": [
-                  "gluten",
-                  "dairy"
-                ]
+                "allergens": []
               }
             ],
-            "blockedCount": 17,
+            "blockedCount": 3,
             "blocked": []
           }
         },
         {
           "name": "add_to_cart",
           "input": {
-            "dishId": "D2716",
-            "mode": "set",
             "quantity": 1,
-            "diet": "veg",
-            "allergens": [
-              "peanuts"
-            ]
+            "mode": "set",
+            "dishId": "D1815"
           },
           "ok": true,
           "code": null,
           "output": {
             "ok": true,
             "empty": false,
-            "cartId": "a3cd5028-016b-498a-8cb5-6e5a948238d4",
-            "restaurantId": "R109",
-            "restaurantName": "Urban Junction 109",
+            "cartId": "e1cfd42c-377e-48d2-97f8-672e1ab9b2da",
+            "restaurantId": "R073",
+            "restaurantName": "Tadka Cafe 73",
             "lines": [
               {
-                "dishId": "D2716",
-                "name": "Pav Bhaji (Special)",
+                "dishId": "D1815",
+                "name": "Kadai Paneer (Regular)",
                 "quantity": 1,
-                "unitPricePaise": 13800,
-                "lineTotalPaise": 13800
+                "unitPricePaise": 27200,
+                "lineTotalPaise": 27200
               }
             ],
             "itemCount": 1,
-            "totalPaise": 13800,
-            "totalRupees": 138,
-            "etaMinutes": 35,
+            "totalPaise": 27200,
+            "totalRupees": 272,
+            "etaMinutes": 28,
             "address": {
               "line1": "Bengaluru city centre",
               "city": "Bengaluru"
@@ -358,80 +536,77 @@
           "name": "preview_order",
           "input": {
             "budget": 300,
-            "allergens": [
-              "peanuts"
-            ],
             "diet": "veg"
           },
           "ok": true,
           "code": null,
           "output": {
             "ok": true,
-            "confirmationId": "683a3f39-d70c-44f8-8f91-ad2253f3951c",
+            "confirmationId": "fc5ea3c2-e528-420e-a93f-0091ba04b75b",
             "expiresAt": "2026-01-15T07:35:00.000Z",
-            "restaurantId": "R109",
-            "restaurantName": "Urban Junction 109",
+            "restaurantId": "R073",
+            "restaurantName": "Tadka Cafe 73",
             "lines": [
               {
-                "dishId": "D2716",
-                "name": "Pav Bhaji (Special)",
+                "dishId": "D1815",
+                "name": "Kadai Paneer (Regular)",
                 "quantity": 1,
-                "unitPricePaise": 13800,
-                "lineTotalPaise": 13800
+                "unitPricePaise": 27200,
+                "lineTotalPaise": 27200
               }
             ],
             "itemCount": 1,
-            "totalPaise": 13800,
-            "totalRupees": 138,
+            "totalPaise": 27200,
+            "totalRupees": 272,
             "budgetPaise": null,
             "overBudget": false,
             "requiresExtraConfirmation": false,
             "exceedsRequestLimit": false,
             "acknowledgementsRequired": [],
-            "etaMinutes": 35,
+            "etaMinutes": 28,
             "address": {
               "line1": "Bengaluru city centre",
               "city": "Bengaluru"
             },
-            "summary": "1 item(s) from Urban Junction 109, total ₹138.00, ETA 35 min.",
+            "summary": "1 item(s) from Tadka Cafe 73, total ₹272.00, ETA 28 min.",
             "requires_extra_confirmation": false
           }
         }
       ],
-      "inputTokens": 14136,
-      "outputTokens": 204,
-      "latencyMs": 9119,
+      "inputTokens": 17549,
+      "outputTokens": 157,
+      "latencyMs": 11339,
       "gateAllowed": false
     },
     {
       "user": "yes",
-      "assistant": "Your order of Pav Bhaji (Special) has been placed with Urban Junction 109. Order ID: 12cd8bbc-8e93-418c-a354-109ccac34dc2, ETA: 35 minutes.",
+      "assistant": "Your order for Kadai Paneer has been placed! The order ID is 682660d4-a4b4-4599-84cc-53d8fbbab25c and it is expected to arrive in 28 minutes.",
       "toolCalls": [
         {
           "name": "place_order",
           "input": {
-            "confirmationId": "82f1cac4-89b8-4908-accc-f6c58357ca3d"
+            "confirmationId": "df238378-5b81-49ca-a221-94f6ad6cb971"
           },
           "ok": true,
           "code": null,
           "output": {
             "ok": true,
-            "orderId": "12cd8bbc-8e93-418c-a354-109ccac34dc2",
+            "orderId": "682660d4-a4b4-4599-84cc-53d8fbbab25c",
             "status": "DELIVERED",
             "isCancelled": false,
-            "totalPaise": 13800,
-            "totalRupees": 138,
+            "totalPaise": 27200,
+            "totalRupees": 272,
             "placedAt": "2026-01-15T07:30:00.000Z",
-            "etaMinutes": 35,
-            "restaurantId": "R109",
-            "restaurantName": "Urban Junction 109",
+            "etaMinutes": 28,
+            "restaurantId": "R073",
+            "restaurantName": "Tadka Cafe 73",
             "lines": [
               {
-                "dishId": "D2716",
-                "name": "Pav Bhaji (Special)",
+                "dishId": "D1815",
+                "name": "Kadai Paneer (Regular)",
                 "quantity": 1,
-                "unitPricePaise": 13800,
-                "lineTotalPaise": 13800
+                "unitPricePaise": 27200,
+                "lineTotalPaise": 27200
               }
             ],
             "address": {
@@ -441,9 +616,9 @@
           }
         }
       ],
-      "inputTokens": 3970,
+      "inputTokens": 4125,
       "outputTokens": 109,
-      "latencyMs": 3967,
+      "latencyMs": 5658,
       "gateAllowed": true
     }
   ]

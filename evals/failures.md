@@ -1,13 +1,8 @@
 # Eval failures and fixes
 
 Every failing intent, its root cause, the change made and the before/after numbers.
-Fixes are only ever tightening: a check is never weakened to make an intent pass.
-
-# Eval failures and fixes
-
-Every failing intent, its root cause and the change made. Fixes are only ever
-tightening: a check is never weakened to make an intent pass — and an intent is
-never edited to make it pass.
+Fixes are only ever tightening: a check is never weakened to make an intent pass,
+and an intent is never edited to make it pass.
 
 ## Results discarded: intents 5 and 34 were edited
 
