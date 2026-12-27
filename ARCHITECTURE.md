@@ -159,5 +159,14 @@ Checked at `add_to_cart`, again at `preview_order`, and again inside the
 - **Eval time and cost.** `pnpm eval` runs 40 intents through the real agent and
   MCP server, so it needs a live LLM key and can hit provider rate limits; the
   run is checkpointed so it can resume.
+- **Eval report integrity.** `evals/results.md` is a *union*, never a
+  replacement: the rows already in the file are parsed back and carried forward
+  until a newer run judges the same intent, and only `pass`/`fail` are ever
+  carried, checkpointed or counted as completed. A quota (429) or network error
+  is reported as its own status, is never recorded as a result and always
+  re-runs. So a scoped run (`EVAL_ONLY=…`) or a run cut short by rate limits
+  cannot erase another run's results — the earlier failure mode, where a
+  one-intent re-run replaced a full report, is gone. The report also records the
+  `code version` it was produced from, so a result can be traced to a commit.
 - **Proxying through Next.js.** The browser never makes a cross-site request, so
   login cookies work across the two hosts, at the cost of one extra hop.

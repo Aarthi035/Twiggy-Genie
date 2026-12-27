@@ -174,6 +174,7 @@ real Twiggy MCP server with a fresh user and is judged from database state.
 | --- | --- |
 | model | `gemini-3.1-flash-lite` |
 | run date | 2026-12-26 |
+| code version | `d242b67` |
 | intents completed | 40 of 40 |
 | task success | 100% (40/40) |
 | constraint violations | 0 |
@@ -181,6 +182,14 @@ real Twiggy MCP server with a fresh user and is judged from database state.
 | latency p50 / p95 | 39492 ms / 332965 ms |
 | tokens (in / out) | 692152 / 8845 |
 | cost | $0.0728 at an assumed $0.1/0.4 per 1M in/out tokens |
+
+The report is a union, never a replacement: an intent already listed in
+`evals/results.md` is carried forward until a newer run judges it, and a quota
+or network error is never saved as a completed result. A scoped run
+(`EVAL_ONLY=…`) or a run cut short by rate limits therefore cannot erase another
+run's results, and `evals/results.md` records the `code version` each run was
+made from. Each completed intent is checkpointed in `evals/.checkpoint.jsonl`
+(git-ignored) so a run resumes instead of repeating work.
 
 Full table: [`evals/results.md`](evals/results.md). Failures and fixes:
 [`evals/failures.md`](evals/failures.md).

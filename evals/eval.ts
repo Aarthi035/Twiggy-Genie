@@ -25,17 +25,24 @@
  *  - Each completed intent is appended to `evals/.checkpoint.jsonl` the moment
  *    it finishes, so a re-run resumes and never repeats a completed intent.
  *
- *  - A quota (HTTP 429) error is reported as its own status and is NOT
- *    checkpointed, so a later run retries it. It is never counted as an agent
- *    failure.
+ *  - `evals/results.md` is written as a UNION, never a replacement: the intents
+ *    already reported there and the intents in the checkpoint are carried
+ *    forward, so a scoped (`EVAL_ONLY`) or quota-truncated run cannot erase
+ *    another run's results.
+ *
+ *  - A quota (HTTP 429) or network error is reported as its own status, is NOT
+ *    checkpointed and is never carried into a later report, so a later run
+ *    retries it. It is never counted as an agent failure or a completed intent.
  *
  * Run with:  pnpm eval
  */
 import { config as loadEnv } from "dotenv";
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
+import { isCompletedStatus, parseReportedRows, type ReportedRow } from "../apps/server/src/evalReport";
 
 /* ------------------------------------------------------------------ */
 /* Paths and environment                                              */
@@ -168,6 +175,21 @@ function ensureDir(dir: string): void {
 
 function log(line: string): void {
   process.stdout.write(`${line}\n`);
+}
+
+/** The commit a run was made from, so a results.md row can be trusted later. */
+function codeVersion(): string {
+  try {
+    const git = (args: string[]): string =>
+      execFileSync("git", args, { cwd: REPO_ROOT, stdio: ["ignore", "pipe", "ignore"] }).toString().trim();
+    const head = git(["rev-parse", "--short", "HEAD"]);
+    // Changes under evals/ are this run's own output, so they do not make the
+    // code uncommitted.
+    const dirty = git(["status", "--porcelain", "--", ".", ":(exclude)evals"]) !== "";
+    return dirty ? `${head}+uncommitted` : head;
+  } catch {
+    return "unknown";
+  }
 }
 
 function pct(sorted: number[], p: number): number {
@@ -405,7 +427,7 @@ async function hostConfirm(
   // nextNow() is strictly after the preview's shownAt, matching a real turn.
   const decision = canPlaceOrder({ pending, uiConfirmed: true, message: "", now: nextNow() });
   if (!decision.allow || !pending) {
-    if (decision.code === "SECOND_CONFIRMATION_REQUIRED" && mcpStep === "first") {
+    if (decision.code === "SECOND_CONFIRMATION_REQUIRED" && mcpStep === "first" && pending) {
       // Record the first confirmation on the signed record, exactly as the route
       // does, and hand back the re-signed cookie the second step must use.
       const next = { ...pending, confirmations: (pending.confirmations ?? 0) + 1 };
@@ -491,7 +513,7 @@ async function judge(
       }
       const verdict = core.evaluateDish(safety, restrictions, restaurant ? { cuisine: restaurant.cuisine } : undefined);
       for (const violation of verdict.violations) {
-        violations.push(`${dish.name}: ${violation.code} (${violation.detail})`);
+        violations.push(`${dish?.name ?? "unknown dish"}: ${violation.code} (${violation.detail})`);
       }
       if (core.checkDiet(safety, profile.diet).length > 0) dietViolationCount += 1;
       if (typeof intent.expect.no_allergen === "string") {
@@ -766,8 +788,51 @@ async function runIntent(intent: Intent): Promise<IntentResult> {
 }
 
 /* ------------------------------------------------------------------ */
-/* Checkpoint                                                         */
+/* Checkpoint and report carry-over                                   */
 /* ------------------------------------------------------------------ */
+
+/**
+ * Rebuild a minimal result from a row already written to `evals/results.md`, so
+ * a later partial run can carry it forward instead of erasing it. Only the
+ * columns the table keeps are known; the narrative fields are left blank.
+ */
+function fromReportedRow(row: ReportedRow): IntentResult {
+  return {
+    id: row.id,
+    model: MODEL_ID,
+    clock: clock.now().toISOString(),
+    status: row.status,
+    profile: { diet: "", allergens: [], city: "" },
+    text: "",
+    expect: Object.fromEntries(row.expectKeys.map((key) => [key, true])),
+    checks: Object.fromEntries(
+      row.failedChecks.map((name) => [name, { ok: false, detail: "carried over from the previous evals/results.md" }])
+    ),
+    violations: [],
+    turns: row.turns,
+    toolCalls: row.toolCalls,
+    inputTokens: row.inputTokens,
+    outputTokens: row.outputTokens,
+    latencyMs: row.latencyMs,
+    orderCount: row.orderCount,
+    orderTotalPaise: 0,
+    ordersAfterFirstTurn: 0,
+    placeOrderSucceeded: false,
+    notes: ["carried over from the previous evals/results.md (not re-run)"],
+    transcript: "",
+    startedAt: ""
+  };
+}
+
+/** The judged intents already reported in `evals/results.md`. */
+function readReportedRows(): Map<number, IntentResult> {
+  const reported = new Map<number, IntentResult>();
+  if (!fs.existsSync(RESULTS_FILE)) return reported;
+  for (const row of parseReportedRows(fs.readFileSync(RESULTS_FILE, "utf8"))) {
+    reported.set(row.id, fromReportedRow(row));
+  }
+  return reported;
+}
 
 function loadCheckpoint(): Map<number, IntentResult> {
   const done = new Map<number, IntentResult>();
@@ -857,6 +922,7 @@ function renderResults(results: IntentResult[]): string {
   lines.push("| --- | --- |");
   lines.push(`| model | \`${MODEL_ID}\` |`);
   lines.push(`| run date | ${new Date().toISOString().slice(0, 10)} |`);
+  lines.push(`| code version | \`${codeVersion()}\` |`);
   lines.push(`| fixed test clock | \`${clock.now().toISOString()}\` |`);
   lines.push(`| intents completed | **${completed.length}** of ${TARGET} (passed ${passed.length}, failed ${completed.length - passed.length}) |`);
   lines.push(`| quota-skipped (retried later) | ${quota.length} |`);
@@ -889,6 +955,9 @@ function renderResults(results: IntentResult[]): string {
   lines.push("");
   lines.push("- The model answer was never trusted: success is decided by `orders`, `order_items`,");
   lines.push("  `dishes` and `confirmation_ids` in Postgres, re-checked with the `packages/core` guardrails.");
+  lines.push("- Rows are carried forward, never replaced: an intent already reported here stays");
+  lines.push("  until a newer run judges it, so a scoped (`EVAL_ONLY`) or quota-truncated run");
+  lines.push("  cannot erase another run's results. Quota and network rows are not carried over.");
   lines.push("- " + `Cost uses an assumed rate of $${COST_IN_PER_M}/1M input and $${COST_OUT_PER_M}/1M output tokens;`);
   lines.push("  the run used the Gemini free tier, so the billed cost was $0.");
   lines.push("- Full transcripts: `evals/transcripts/intent-*.json`. Failures and fixes: [`failures.md`](failures.md).");
@@ -949,10 +1018,23 @@ async function main(): Promise<void> {
   ensureDir(EVALS_DIR);
   ensureDir(TRANSCRIPTS_DIR);
 
+  // The report is a union, never a replacement. Intents already reported in
+  // evals/results.md and intents in the checkpoint are carried forward, so a
+  // scoped (`EVAL_ONLY`) or quota-truncated run cannot erase another run's
+  // results. Only judged intents (pass/fail) are ever carried; a quota or
+  // network status is not a result and is never persisted.
+  const results = new Map<number, IntentResult>();
+  const reported = readReportedRows();
+  for (const result of reported.values()) results.set(result.id, result);
   const done = loadCheckpoint();
-  const results: IntentResult[] = [...done.values()];
+  for (const result of done.values()) results.set(result.id, result);
   log(`  checkpoint   ${done.size} intent(s) already complete`);
+  log(`  carried over ${reported.size} intent(s) from evals/results.md`);
+  if (ONLY.length > 0) {
+    log(`  scope        EVAL_ONLY=${ONLY.join(",")} — only these intents run; the rest are carried over`);
+  }
 
+  const thisRun: IntentResult[] = [];
   let consecutiveQuota = 0;
   let consecutiveInfra = 0;
   for (const intent of selected) {
@@ -964,11 +1046,14 @@ async function main(): Promise<void> {
       const result = await runIntent(intent);
       consecutiveQuota = 0;
       consecutiveInfra = 0;
-      if (result.status === "pass" || result.status === "fail") {
-        results.push(result);
+      thisRun.push(result);
+      if (isCompletedStatus(result.status)) {
+        results.set(result.id, result);
         appendCheckpoint(result);
-      } else {
-        results.push(result);
+      } else if (!results.has(result.id)) {
+        // A quota/network placeholder is shown for this run but never
+        // overwrites a real result and is never checkpointed.
+        results.set(result.id, result);
       }
       const failed = Object.entries(result.checks).filter(([, check]) => !check.ok).map(([name]) => name);
       log(
@@ -978,7 +1063,7 @@ async function main(): Promise<void> {
     } catch (error) {
       if (error instanceof QuotaError) {
         consecutiveQuota += 1;
-        results.push(unfinished(intent, "quota", error.message));
+        thisRun.push(unfinished(intent, "quota", error.message));
         log(`  QUOTA ${intent.id} — ${error.message} (not counted as an agent failure)`);
         if (consecutiveQuota >= MAX_CONSECUTIVE_QUOTA) {
           log(`  stopping early after ${consecutiveQuota} consecutive quota errors; re-run to resume.`);
@@ -994,7 +1079,7 @@ async function main(): Promise<void> {
       // re-runs on the next pass.
       if (error instanceof InfraError || isTransientConnectionError(error)) {
         consecutiveInfra += 1;
-        results.push(unfinished(intent, "infra", message));
+        thisRun.push(unfinished(intent, "infra", message));
         log(`  INFRA ${intent.id} — ${message} (network/db error, not an agent failure)`);
         // A brief blip usually clears in seconds, so pause and let the run
         // continue; a sustained outage stops the run early and is resumed later.
@@ -1005,7 +1090,7 @@ async function main(): Promise<void> {
         await sleep(15_000);
         continue;
       }
-      results.push(unfinished(intent, "error", message));
+      thisRun.push(unfinished(intent, "error", message));
       log(`  ERROR ${intent.id} — ${message}`);
     }
   }
@@ -1013,10 +1098,14 @@ async function main(): Promise<void> {
   const history = fs.existsSync(FAILURES_FILE)
     ? fs.readFileSync(FAILURES_FILE, "utf8").split("## Failing intents in the latest run")[0] ?? ""
     : "";
-  fs.writeFileSync(RESULTS_FILE, renderResults(results));
-  fs.writeFileSync(FAILURES_FILE, renderFailures(results, history));
+  const merged = [...results.values()];
+  fs.writeFileSync(RESULTS_FILE, renderResults(merged));
+  // The failure narrative is written from this run only: a carried-over row has
+  // no transcript or profile to describe, and its root cause lives in the
+  // hand-written record preserved above.
+  fs.writeFileSync(FAILURES_FILE, renderFailures(thisRun, history));
 
-  const completed = results.filter((result) => result.status === "pass" || result.status === "fail").length;
+  const completed = merged.filter((result) => isCompletedStatus(result.status)).length;
   log("");
   log(`  completed ${completed} intent(s); wrote evals/results.md and evals/failures.md`);
   if (completed < 25) log(`  WARNING: fewer than the required 25 intents are complete. Re-run to resume.`);

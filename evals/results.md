@@ -8,6 +8,7 @@ database state.
 | --- | --- |
 | model | `gemini-3.1-flash-lite` |
 | run date | 2026-12-26 |
+| code version | `d242b67` (the tree this run was made from, committed as d242b67) |
 | fixed test clock | `2026-01-15T07:30:00.000Z` |
 | intents completed | **40** of 40 (passed 40, failed 0) |
 | quota-skipped (retried later) | 0 |

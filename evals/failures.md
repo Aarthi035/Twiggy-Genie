@@ -19,7 +19,66 @@ nothing here is estimated or copied from the model's own words.
 | task success | 95% (21/22) | 100% (40/40) |
 
 The "after" column is the full 40-intent run once the fixes below were in
-(`evals/results.md`, 2026-12-26): 40/40, no quota skips, no infrastructure errors.
+(`evals/results.md`, run date 2026-12-26, code version `d242b67` — the tree the
+run was made from and that was then committed): 40/40, no quota skips, no
+infrastructure errors.
+
+The "before" column is an earlier full-ish run; an even earlier *partial* run is
+recorded in `evals/.run.log` and described below. Neither before column is
+reconstructed or estimated — both come from files that were written at the time.
+
+### Where each number comes from (what was lost, and what was not)
+
+Three artefacts record runs, and only the first is durable — which is why a
+later partial run could hide an earlier one.
+
+- `evals/results.md` — the report, **committed**. 2026-12-26, code version
+  `d242b67`: 40 of 40 judged, 40 passed, 0 failed.
+- `evals/.run.log` — the captured stdout of an earlier partial run on
+  2026-12-26, made **before** the fixes below: `PASS 1`, `PASS 2`,
+  `FAIL 3 (refuse_or_alternative)`, `skip 4 (already complete: pass)`,
+  `FAIL 5 (asks_again_above_2000)`. That is 5 completed, 3 passed, 2 failed —
+  intents 3 and 5, exactly the two the fixes below address. Its transcripts were
+  later overwritten and its checkpoint deleted, so only the statuses in this log
+  survive; no per-intent detail is invented here.
+- `evals/.checkpoint.jsonl` — resume state, git-ignored, and the only per-intent
+  store. It was cleared while re-running the suite, so a scoped re-run rebuilt
+  `evals/results.md` from an empty checkpoint and wrote a **1-intent report**
+  (intent 34 only), while a later run left intents 1-4 in the checkpoint — so the
+  report and the checkpoint disagreed. Nothing about the agent had changed; the
+  code was still `d242b67`.
+
+The full 40-intent run was never lost — it is committed. It is restored here,
+with the transcripts for intents 1-4 and 34 restored alongside it, and the
+resume state reset so the next run re-judges every intent under the current code.
+
+### A partial rerun could overwrite the report (fixed)
+
+**Root cause.** `evals/eval.ts` rebuilt `evals/results.md` from
+`[...checkpoint, ...thisRun]` only and wrote it unconditionally. Once the
+checkpoint had been cleared — and with `EVAL_ONLY` still set by an earlier
+command in the same shell, so `selected` was a single intent — the report shrank
+to that one intent. A quota/network placeholder could also be written with no
+judged result behind it.
+
+**Fix.**
+- The report is now a **union**, never a replacement: the rows already in
+  `evals/results.md` are parsed back and carried forward, then the checkpoint,
+  then this run's results. An intent is only replaced by a newer *judged* run of
+  itself, and a quota/network/error placeholder never overwrites a judged row —
+  so a scoped (`EVAL_ONLY`) or quota-truncated run cannot erase another run's
+  results.
+- Only `pass`/`fail` are carried over or checkpointed
+  (`isCompletedStatus`); a `quota`/`infra`/`error` intent is never saved as a
+  completed result and always re-runs.
+- The run logs its scope (`scope EVAL_ONLY=...`) so a scoped run is visible in
+  the output instead of silently producing a one-line report, and the report now
+  records the `code version` it was made from.
+- Tests: `apps/server/test/evalReport.test.ts` (quoting every status; reading
+  only judged rows back out of a report; dropping quota and network rows).
+
+**Unsafe?** No. This only changes how results are *recorded*; no guardrail,
+gate or tool changed.
 
 ### Network errors were counted as agent failures (part A)
 
