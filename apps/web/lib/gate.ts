@@ -38,6 +38,9 @@ export function classifyTurn(message: string): TurnKind {
   const text = normalise(message);
   if (text === "") return "request";
 
+  // "ok don't order" or "ok, what's the total?" is not a yes
+  if (/\b(no|not|don['’]?t|cancel|stop|never|later)\b/.test(text) || message.includes("?")) return "request";
+
   const looksLikeConfirm = CONFIRM_PATTERN.test(text);
   const looksLikeEdit = EDIT_PATTERN.test(text);
 
